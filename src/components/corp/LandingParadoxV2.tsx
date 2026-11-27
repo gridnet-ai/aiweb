@@ -20,6 +20,48 @@ import { PRIVACY_PATH, TERMS_PATH, OS_PATH, PHONE_CHECKOUT_URL } from '@/lib/cor
 import { SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { AIWEB_AI_NUMBER_EXAMPLE, AIWEB_CALL_FAQS } from '@/lib/siteSeo';
 import { WelcomeCloudCarousel } from '@/components/WelcomeCloudCarousel';
+import { HowItWorksLoopDiagram } from '@/components/HowItWorksLoopDiagram';
+import '@/pitchdeck/prosper.css';
+
+const LANDING_HIW_STEPS = [
+  {
+    id: 'open',
+    title: 'Open AIWEB Browser',
+    detail: 'Start with a familiar browser.',
+    icon: {
+      src: '/corporate/browser/aiweb-browser-hiw-open-icon.png',
+      alt: 'MacBook showing AIWEB Browser with AIWEB Phone dialer.',
+    },
+  },
+  {
+    id: 'publish',
+    title: 'Create + publish',
+    detail: 'an AIWEB Page. Tell people and AI what you offer.',
+    icon: {
+      src: '/images/promo/browser-window-mark-check.svg',
+      alt: 'Browser window with green check.',
+    },
+  },
+  {
+    id: 'discover',
+    title: 'People + AI agents find it',
+    detail: 'HITS track activity. AIWEB Phone receives calls.',
+    signals: ['Human', 'AI', 'Search', 'Page signals'],
+    icon: {
+      src: '/corporate/browser/aiweb-browser-hiw-hits-icon.png',
+      alt: 'MacBook showing HITS dashboard.',
+    },
+  },
+  {
+    id: 'review',
+    title: 'Review + improve',
+    detail: 'Use HITS to see what’s happening. Update this page or publish another.',
+    icon: {
+      src: '/images/promo/browser-window-mark-plus.svg',
+      alt: 'Browser window with plus.',
+    },
+  },
+] as const;
 
 type LandingPage = 'home' | 'os' | 'plugin';
 
@@ -344,6 +386,175 @@ function HeroPhoneDialAnimation({ number = AIWEB_AI_NUMBER_EXAMPLE }: { number?:
         <span className={`lv2p-hero-phone-dial-caret${phase === 'hold' ? ' is-idle' : ''}`} />
       </span>
     </p>
+  );
+}
+
+function HeroCoverBrand() {
+  return (
+    <section id="cover" className="lv2p-cover" aria-label="AIWEB cover">
+      <div className="lv2p-cover-brand">
+        <h1 className="lv2p-cover-headline">Super Practical</h1>
+        <p className="lv2p-cover-tagline">
+          Solutions for the agentic web every business needs.
+        </p>
+      </div>
+      <div className="lv2p-cover-visual">
+        <div className="lv2p-cover-phone-pair">
+          <img
+            className="lv2p-cover-backdrop"
+            src="/corporate/browser/aiweb-browser-hits-dashboard.png"
+            alt="HITS dashboard — Human & Intelligent Traffic Signals over time."
+          />
+          <figure className="lv2p-cover-laptop-wrap">
+            <img
+              className="lv2p-cover-laptop"
+              src="/corporate/browser/aiweb-browser-discover-macbook.png"
+              alt="MacBook showing AIWEB Browser with AIWEB Phone dialer open beside a chat workspace."
+            />
+            <figcaption className="lv2p-cover-laptop-label">AIWEB Browser</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LandingDiffusionGap() {
+  return (
+    <section
+      id="diffusion-gap"
+      className="lv2p-pitch-section lv2p-pitch-diffusion"
+      aria-label="The Diffusion Gap"
+    >
+      <div className="prosper-problem-biz-copy">
+        <h2 className="prosper-problem-biz-headline">
+          <span className="prosper-problem-biz-headline-line">The Diffusion Gap</span>
+        </h2>
+        <p className="prosper-problem-biz-lede">
+          AI capabilities are being created faster than they’re spreading through the market. As
+          foundation models advance faster than companies can adopt them, the opportunity for
+          application-layer businesses grows.
+        </p>
+        <p className="prosper-problem-biz-lede-attribution">
+          Sequoia partner Pat Grady, during the AI Ascent 2026 keynote.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function LandingSolution() {
+  return (
+    <section
+      id="solution"
+      className="lv2p-pitch-section lv2p-pitch-solution"
+      aria-label="The solution"
+    >
+      <div className="prosper-solution-biz-copy">
+        <ul className="prosper-solution-biz-lede-points">
+          <li className="prosper-solution-biz-lede-point--defined">
+            <div className="prosper-solution-biz-lede-point-row">
+              <img
+                className="prosper-solution-biz-lede-icon"
+                src="/brand/browser/icon/aiweb-browser-mark.png"
+                alt=""
+                aria-hidden
+              />
+              <span>AIWEB Browser — Google Chrome for AI.</span>
+            </div>
+            <p className="prosper-solution-biz-definition">
+              <span className="prosper-solution-biz-definition-term">AIWEB Browser</span>
+              <span className="prosper-solution-biz-definition-pos">noun</span>
+              <span className="prosper-solution-biz-definition-body">
+                the browser for surfing the AI web — a familiar way for people and AI agents to
+                find, open, and use AIWEB Pages.
+              </span>
+            </p>
+          </li>
+        </ul>
+      </div>
+      <figure className="prosper-solution-biz-visual prosper-solution-biz-visual--laptop">
+        <span className="prosper-solution-biz-phone-wrap prosper-solution-biz-phone-wrap--laptop">
+          <img
+            src="/corporate/browser/aiweb-browser-solution-macbook.png"
+            alt="MacBook showing AIWEB Browser with AIWEB Phone dialer open beside a chat workspace."
+          />
+        </span>
+        <figcaption className="prosper-solution-biz-visual-label">
+          <img
+            className="prosper-solution-biz-visual-label-icon"
+            src="/brand/browser/icon/aiweb-browser-mark.png"
+            alt=""
+            aria-hidden
+          />
+          <span>AI Web Browser</span>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
+function LandingHitsProduct() {
+  return (
+    <section
+      id="hits"
+      className="lv2p-pitch-section lv2p-pitch-hits"
+      aria-label="HITS product"
+    >
+      <div className="prosper-solution-biz-copy">
+        <ul className="prosper-solution-biz-lede-points">
+          <li className="prosper-solution-biz-lede-point--defined">
+            <div className="prosper-solution-biz-lede-point-row">
+              <span className="prosper-solution-biz-lede-icon prosper-solution-biz-lede-icon--hits" aria-hidden>
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 20v-7M12 20V8M19 20V3"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <span>HITS — Google Analytics for AI.</span>
+            </div>
+            <p className="prosper-solution-biz-definition">
+              <span className="prosper-solution-biz-definition-term">HITS</span>
+              <span className="prosper-solution-biz-definition-pos">noun</span>
+              <span className="prosper-solution-biz-definition-body">
+                Human and Intelligence Traffic Signals — analytics for the AI web, measuring how
+                people, search engines, and AI agents find and visit a business’s pages.
+              </span>
+            </p>
+          </li>
+        </ul>
+      </div>
+      <figure className="prosper-solution-biz-visual prosper-solution-biz-visual--laptop">
+        <span className="prosper-solution-biz-phone-wrap prosper-solution-biz-phone-wrap--laptop">
+          <img
+            src="/corporate/browser/aiweb-browser-hits-macbook.png"
+            alt="MacBook showing HITS — Human & Intelligent Traffic Signals dashboard over time."
+          />
+        </span>
+      </figure>
+    </section>
+  );
+}
+
+function LandingHowItWorks() {
+  return (
+    <section
+      id="how-it-works"
+      className="lv2p-pitch-section lv2p-pitch-hiw"
+      aria-label="How it works"
+    >
+      <h2 className="lv2p-pitch-hiw-title">How it works</h2>
+      <HowItWorksLoopDiagram
+        markerId="lv2p-hiw-arrow"
+        center={{ title: 'AIWEB', subtitle: 'Super practical AI' }}
+        steps={LANDING_HIW_STEPS}
+      />
+    </section>
   );
 }
 
@@ -1241,6 +1452,11 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
 
   return (
     <div className="lv2p">
+      <HeroCoverBrand />
+      <LandingDiffusionGap />
+      <LandingSolution />
+      <LandingHitsProduct />
+      <LandingHowItWorks />
       <section id="hero" className="lv2p-hero">
         <HeroPhoneBrand />
       </section>

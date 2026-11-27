@@ -539,7 +539,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.55rem;
+  gap: 0.65rem 0.95rem;
   margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
@@ -550,52 +550,46 @@
   place-items: center;
   margin: 0;
   width: auto;
-  min-width: 2.4rem;
-  height: 2.4rem;
-  padding: 0.3rem 0.4rem;
-  border: 1px solid rgba(11, 11, 12, 0.08);
-  border-radius: 0.65rem;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  overflow: hidden;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .prosper-founder-tag img {
   display: block;
   width: auto;
-  max-width: 4.25rem;
-  height: 1.7rem;
+  max-width: 6.5rem;
+  height: 2.65rem;
   object-fit: contain;
   object-position: center;
 }
 
-.prosper-founder-tag--army,
-.prosper-founder-tag--founder-institute,
-.prosper-founder-tag--va {
-  padding: 0.22rem;
-}
-
 .prosper-founder-tag--army img,
 .prosper-founder-tag--founder-institute img {
-  width: 1.85rem;
+  width: 2.85rem;
   max-width: none;
-  height: 1.85rem;
+  height: 2.85rem;
 }
 
 .prosper-founder-tag--va img {
-  width: 2.35rem;
+  width: 3.5rem;
   max-width: none;
-  height: 1.85rem;
+  height: 2.85rem;
 }
 
 .prosper-founder-tag--7eleven img {
-  height: 1.85rem;
-  max-width: 2.1rem;
+  height: 2.85rem;
+  max-width: 3.2rem;
 }
 
 .prosper-founder-tag--papa-johns img {
-  height: 1.75rem;
-  max-width: 2.35rem;
+  height: 2.7rem;
+  max-width: 3.6rem;
 }
 
 /* Business problem — mockup layout */
@@ -638,6 +632,18 @@
   font-weight: 500;
   line-height: 1.45;
   color: var(--pd-ink, #0b0b0c);
+  text-wrap: pretty;
+}
+
+.prosper-problem-biz-lede-attribution {
+  margin: 0.75rem 0 0;
+  max-width: 28rem;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: clamp(0.88rem, 1.6vw, 0.98rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--pd-ink, #0b0b0c) 62%, transparent);
   text-wrap: pretty;
 }
 
@@ -916,6 +922,295 @@
 
 .prosper-slide--howitworks-chat {
   gap: clamp(0.5rem, 1.4vh, 0.85rem);
+}
+
+.prosper-slide--howitworks-diagram {
+  gap: clamp(0.75rem, 2vh, 1.25rem);
+}
+
+.prosper-hiw-diagram {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: clamp(0.5rem, 2vh, 1.25rem) clamp(0.75rem, 2vw, 1.5rem);
+  box-sizing: border-box;
+}
+
+.prosper-hiw-diagram--image img {
+  display: block;
+  width: min(100%, 56rem);
+  height: auto;
+  max-height: min(72vh, calc(100dvh - 10rem), 34rem);
+  object-fit: contain;
+  object-position: center;
+}
+
+.prosper-hiw-loop {
+  --hiw-ink: #163a6b;
+  --hiw-mute: #5b6f8c;
+  --hiw-blue: #2f6fed;
+  --hiw-center: #dce9ff;
+  --hiw-card: #ffffff;
+  --hiw-card-border: rgba(47, 111, 237, 0.16);
+  position: relative;
+  flex: 1 1 auto;
+  width: min(100%, 46rem);
+  aspect-ratio: 1 / 1;
+  max-height: min(78vh, calc(100dvh - 9rem), 38rem);
+  margin: 0 auto;
+  color: var(--hiw-blue);
+}
+
+.prosper-hiw-loop-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.prosper-hiw-loop-ring-fill {
+  color: var(--hiw-center);
+}
+
+.prosper-hiw-loop-arc {
+  color: var(--hiw-blue);
+  opacity: 0.9;
+}
+
+.prosper-hiw-loop-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: min(34%, 9.5rem);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.75rem;
+  border-radius: 999px;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.prosper-hiw-loop-center-title {
+  margin: 0;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--hiw-ink);
+}
+
+.prosper-hiw-loop-center-subtitle {
+  margin: 0;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: clamp(0.68rem, 1.2vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--hiw-mute);
+}
+
+.prosper-hiw-loop-steps {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prosper-hiw-loop-step {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: min(40%, 14.5rem);
+  z-index: 2;
+}
+
+.prosper-hiw-loop-step--top {
+  top: 1.5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.prosper-hiw-loop-step--right {
+  top: 50%;
+  right: 1%;
+  transform: translateY(-50%);
+}
+
+.prosper-hiw-loop-step--bottom {
+  bottom: 1.5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.prosper-hiw-loop-step--left {
+  top: 50%;
+  left: 1%;
+  transform: translateY(-50%);
+}
+
+.prosper-hiw-loop-step-icon {
+  display: block;
+  width: min(100%, 6.75rem);
+  height: auto;
+  max-height: 3.85rem;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(11, 11, 12, 0.16));
+}
+
+.prosper-hiw-loop-step-icon--mark {
+  width: 5.3rem;
+  height: auto;
+  max-height: 4rem;
+  border-radius: 0;
+  object-fit: contain;
+  box-shadow: none;
+  filter: none;
+}
+
+.prosper-hiw-loop-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--hiw-card-border);
+  border-radius: 0.95rem;
+  background: var(--hiw-card);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 10px 28px rgba(22, 58, 107, 0.08);
+  box-sizing: border-box;
+}
+
+.prosper-hiw-loop-step-index {
+  flex: 0 0 auto;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: 0.05rem;
+  border-radius: 999px;
+  background: var(--hiw-blue);
+  color: #fff;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.45rem;
+  text-align: center;
+}
+
+.prosper-hiw-loop-step-copy {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.prosper-hiw-loop-step-title {
+  margin: 0;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: clamp(0.78rem, 1.25vw, 0.9rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--hiw-ink);
+}
+
+.prosper-hiw-loop-step-detail {
+  margin: 0;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: clamp(0.74rem, 1.15vw, 0.84rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--hiw-mute);
+  text-wrap: pretty;
+}
+
+.prosper-hiw-loop-step-signals {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+  margin: 0.2rem 0 0;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--hiw-mute);
+}
+
+.prosper-hiw-loop-step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.prosper-hiw-dot {
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+}
+
+.prosper-hiw-dot--human { background: #f5c518; }
+.prosper-hiw-dot--ai { background: #7c5cff; }
+.prosper-hiw-dot--search { background: #2f6fed; }
+.prosper-hiw-dot--page { background: #19b38a; }
+
+@media (max-width: 720px) {
+  .prosper-hiw-loop {
+    width: min(100%, 24rem);
+    max-height: none;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0.35rem 0.5rem 0.75rem;
+  }
+
+  .prosper-hiw-loop-ring,
+  .prosper-hiw-loop-center {
+    display: none;
+  }
+
+  .prosper-hiw-loop-steps {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .prosper-hiw-loop-step,
+  .prosper-hiw-loop-step--top,
+  .prosper-hiw-loop-step--right,
+  .prosper-hiw-loop-step--bottom,
+  .prosper-hiw-loop-step--left {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+
+  .prosper-hiw-loop-step-icon {
+    max-height: 5.25rem;
+    width: min(100%, 9rem);
+  }
 }
 
 .prosper-hiw-chat {
@@ -1638,6 +1933,39 @@
   justify-content: center;
 }
 
+.prosper-root #pd-product .prosper-product-visual--story {
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+  justify-self: center;
+  align-self: center;
+  width: min(100%, 56rem);
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+}
+
+.prosper-root #pd-product .prosper-product-visual--story img {
+  width: 100%;
+  height: auto;
+  max-height: min(58vh, calc(100dvh - 12rem), 34rem);
+  object-fit: contain;
+  object-position: center;
+}
+
+.prosper-root #pd-product .prosper-product-visual--laptop {
+  width: min(100%, 58rem);
+}
+
+.prosper-root #pd-product .prosper-product-visual--laptop img {
+  max-height: min(72vh, calc(100dvh - 9rem), 40rem);
+}
+
+.prosper-root #pd-product .prosper-slide--product:not(:has(.prosper-product-copy)):not(:has(.prosper-title--product-slot)) {
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  padding-top: clamp(0.75rem, 2vh, 1.25rem);
+}
+
 .prosper-root #pd-product .prosper-product-compat {
   position: absolute;
   left: clamp(1.25rem, 4vw, 2.5rem);
@@ -1848,14 +2176,22 @@
 }
 
 /* Business solution — mockup layout */
+.prosper-root #pd-product .prosper-slide--solution-business,
 .prosper-root #pd-solution .prosper-slide--solution-business {
   --solution-biz-blue: #007aff;
+  display: grid;
   grid-template-columns: minmax(0, 30rem) minmax(14rem, 20rem);
   grid-template-rows: minmax(0, 1fr) auto;
   justify-content: center;
   column-gap: clamp(1rem, 2.2vw, 1.85rem);
   row-gap: clamp(1rem, 2.5vh, 1.75rem);
   align-items: center;
+  padding-bottom: 0;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business:has(.prosper-solution-biz-visual--laptop),
+.prosper-root #pd-solution .prosper-slide--solution-business:has(.prosper-solution-biz-visual--laptop) {
+  grid-template-columns: minmax(0, 24rem) minmax(28rem, 1fr);
 }
 
 .prosper-solution-biz-copy {
@@ -1916,6 +2252,108 @@
   text-wrap: pretty;
 }
 
+.prosper-solution-biz-copy > .prosper-solution-biz-lede:first-child {
+  margin-top: 0;
+}
+
+.prosper-solution-biz-copy > .prosper-solution-biz-lede-points:first-child {
+  margin-top: 0;
+}
+
+.prosper-solution-biz-lede-points {
+  margin: 1.15rem 0 0;
+  padding: 0;
+  max-width: 32rem;
+  list-style: none;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: clamp(1.02rem, 2vw, 1.2rem);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--pd-ink, #0b0b0c);
+}
+
+.prosper-solution-biz-lede-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.prosper-solution-biz-lede-points li > span {
+  white-space: nowrap;
+}
+
+.prosper-solution-biz-lede-point-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.prosper-solution-biz-lede-point-row > span {
+  white-space: nowrap;
+}
+
+.prosper-solution-biz-lede-points li.prosper-solution-biz-lede-point--defined {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.prosper-solution-biz-definition {
+  margin: 0;
+  max-width: 24rem;
+  padding-left: 0.1rem;
+  font-family: var(--pd-serif, Georgia, 'Times New Roman', serif);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--pd-mute, #5f5e5a);
+  text-wrap: pretty;
+}
+
+.prosper-solution-biz-definition-term {
+  display: inline;
+  margin-right: 0.35rem;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--pd-ink, #0b0b0c);
+}
+
+.prosper-solution-biz-definition-pos {
+  display: inline;
+  margin-right: 0.45rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--pd-mute, #5f5e5a);
+}
+
+.prosper-solution-biz-definition-body {
+  display: inline;
+}
+
+.prosper-solution-biz-lede-points li + li {
+  margin-top: 0.75rem;
+}
+
+.prosper-solution-biz-lede-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: contain;
+}
+
+.prosper-solution-biz-lede-icon--hits {
+  color: var(--solution-biz-blue, #007aff);
+}
+
+.prosper-solution-biz-lede-icon--hits svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .prosper-solution-biz-visual {
   grid-column: 2;
   grid-row: 1;
@@ -1923,6 +2361,45 @@
   justify-self: start;
   align-self: center;
   width: min(100%, 20rem);
+}
+
+.prosper-solution-biz-visual--laptop {
+  width: min(100%, 100%);
+  max-width: none;
+}
+
+.prosper-solution-biz-visual-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0.65rem 0 0;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--pd-ink, #0b0b0c);
+  white-space: nowrap;
+}
+
+.prosper-solution-biz-visual-label-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+}
+
+.prosper-solution-biz-visual-label-icon--hits {
+  color: var(--solution-biz-blue, #007aff);
+}
+
+.prosper-solution-biz-visual-label-icon--hits svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .prosper-solution-biz-phone-wrap {
@@ -1955,9 +2432,81 @@
   );
 }
 
+.prosper-solution-biz-phone-wrap--laptop img {
+  width: 100%;
+  max-height: min(72vh, calc(100dvh - 8rem), 42rem);
+  object-fit: contain;
+  object-position: center;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business .prosper-product-compat,
 .prosper-root #pd-solution .prosper-slide--solution-business .prosper-product-compat {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
   grid-column: 1 / -1;
   grid-row: 2;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+  padding-left: 0;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business .prosper-product-compat-badges,
+.prosper-root #pd-solution .prosper-slide--solution-business .prosper-product-compat-badges {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  margin-left: 0;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business .prosper-note--plugin,
+.prosper-root #pd-solution .prosper-slide--solution-business .prosper-note--plugin {
+  margin-right: 0;
+  flex: 0 0 auto;
+  gap: 0.4rem;
+  padding: 0.28rem 0.55rem 0.28rem 0.28rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business .prosper-note-plugin-icon,
+.prosper-root #pd-solution .prosper-slide--solution-business .prosper-note-plugin-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.28rem;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business .prosper-product-compat-also,
+.prosper-root #pd-solution .prosper-slide--solution-business .prosper-product-compat-also {
+  gap: 0.4rem;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business .prosper-product-compat-label,
+.prosper-root #pd-solution .prosper-slide--solution-business .prosper-product-compat-label {
+  white-space: nowrap;
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+}
+
+.prosper-root #pd-product .prosper-slide--solution-business .prosper-product-compat-also .prosper-assistant,
+.prosper-root #pd-solution .prosper-slide--solution-business .prosper-product-compat-also .prosper-assistant {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
 }
 
 /* Founder: fit one viewport — no inner scrollbar. */
@@ -2305,6 +2854,20 @@
   white-space: nowrap;
 }
 
+.prosper-note--plugin.prosper-note--microsoft {
+  border-color: color-mix(in srgb, #00a4ef 32%, transparent);
+  background:
+    linear-gradient(180deg, rgba(0, 164, 239, 0.08), rgba(0, 164, 239, 0.03)),
+    #fff;
+}
+
+.prosper-note--plugin.prosper-note--microsoft .prosper-note-plugin-icon {
+  border-radius: 0.28rem;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: none;
+}
+
 .prosper-note-plugin-icon {
   display: block;
   flex: 0 0 auto;
@@ -2313,6 +2876,15 @@
   border-radius: 0.48rem;
   object-fit: cover;
   box-shadow: 0 1px 2px rgba(11, 11, 12, 0.12);
+}
+
+.prosper-product-compat-badges {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
 }
 
 .prosper-product-compat-also {
@@ -2328,6 +2900,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--pd-mute, #5f5e5a);
+  white-space: nowrap;
 }
 
 .prosper-product-compat-also .prosper-assistant-row {
@@ -2520,6 +3093,7 @@
   min-height: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 .prosper-cover--business .prosper-cover-phone-pair {
@@ -2533,6 +3107,13 @@
   max-width: min(100%, 64rem);
   margin: 0 auto;
   padding: 0 0 clamp(2.5rem, 6vh, 4rem);
+  overflow: visible;
+}
+
+.prosper-root #pd-cover:has(.prosper-cover-phone-pair--with-backdrop),
+.prosper-root #pd-cover:has(.prosper-cover-phone-pair--with-backdrop) .pd-panel-inner,
+.prosper-root #pd-cover:has(.prosper-cover-phone-pair--with-backdrop) .prosper-cover--business {
+  overflow: visible;
 }
 
 .prosper-cover--business .prosper-cover-phone {
@@ -2551,6 +3132,43 @@
   width: auto;
   max-width: min(18.5rem, 28%);
   height: var(--cover-phone-h);
+}
+
+.prosper-cover--business .prosper-cover-phone--send.prosper-cover-phone--laptop {
+  flex: 0 1 auto;
+  width: min(68rem, 100%);
+  max-width: min(68rem, 100%);
+  height: auto;
+  max-height: min(calc(var(--cover-phone-h) * 2), 90vh);
+  object-position: center;
+}
+
+.prosper-cover--business .prosper-cover-phone-pair--with-backdrop {
+  max-width: min(100%, 72rem);
+}
+
+.prosper-cover--business .prosper-cover-backdrop {
+  position: absolute;
+  z-index: 0;
+  top: 4%;
+  left: 42%;
+  right: auto;
+  width: min(54%, 30rem);
+  height: auto;
+  max-height: min(72%, calc(var(--cover-phone-h) * 1.2));
+  object-fit: contain;
+  object-position: center top;
+  border-radius: 0.55rem;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  transform: translate(0, -6%) rotate(1deg);
+  pointer-events: none;
+}
+
+.prosper-cover--business .prosper-cover-phone-pair--with-backdrop .prosper-cover-phone--laptop {
+  position: relative;
+  z-index: 2;
+  margin-top: 18%;
+  margin-right: 8%;
 }
 
 .prosper-cover--business .prosper-cover-phone-wrap--receive {
@@ -2677,10 +3295,29 @@
   position: relative;
   z-index: 1;
   flex: 0 0 auto;
-  display: grid;
-  gap: 0.55rem;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
   padding-bottom: 0.15rem;
+}
+
+.prosper-cover-stage {
+  margin: 0;
+  margin-left: auto;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(11, 11, 12, 0.12);
+  border-radius: 999px;
+  background: rgba(11, 11, 12, 0.04);
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--pd-ink, #0b0b0c);
+  white-space: nowrap;
 }
 
 .prosper-cover-partners {
@@ -3583,6 +4220,101 @@ html.prosper-exec-html body {
   white-space: nowrap;
 }
 
+.prosper-roadmap-track {
+  display: grid;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+}
+
+.prosper-roadmap-track--traction {
+  margin-bottom: 0.55rem;
+  gap: 0.35rem;
+}
+
+.prosper-roadmap-track-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.prosper-roadmap-track-label {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--roadmap-blue, #0866ff);
+}
+
+.prosper-roadmap-traction-summary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  margin: 0;
+  font-family: var(--pd-sans, 'Segoe UI', sans-serif);
+  color: var(--pd-ink, #0b0b0c);
+}
+
+.prosper-roadmap-traction-summary-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pd-mute, #5f5e5a);
+}
+
+.prosper-roadmap-traction-summary-value {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--roadmap-blue, #0866ff);
+}
+
+.prosper-roadmap-traction-summary-detail {
+  font-size: 0.72rem;
+  font-weight: 550;
+  color: var(--pd-mute, #5f5e5a);
+}
+
+.prosper-roadmap-traction-points {
+  margin: 0.35rem 0 0;
+  padding: 0.55rem 0.6rem;
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+  width: 100%;
+  max-width: 15rem;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--roadmap-blue, #0866ff) 18%, transparent);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(8, 102, 255, 0.06);
+}
+
+.prosper-roadmap-traction-points li {
+  font-size: 0.68rem;
+  font-weight: 550;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--pd-mute, #5f5e5a);
+  text-wrap: pretty;
+}
+
+.prosper-roadmap-node--current .prosper-roadmap-traction-points {
+  border-color: color-mix(in srgb, var(--roadmap-blue, #0866ff) 40%, transparent);
+  background: color-mix(in srgb, var(--roadmap-blue, #0866ff) 6%, #fff);
+}
+
+.prosper-roadmap-node--current .prosper-roadmap-traction-points li {
+  color: var(--pd-ink, #0b0b0c);
+  font-weight: 600;
+}
+
 .prosper-roadmap-timeline {
   position: relative;
   display: grid;
@@ -3853,17 +4585,28 @@ html.prosper-exec-html body {
 
 .prosper-funds-estimate {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.65rem 1.15rem;
   margin: 0.15rem 0;
   padding: 0.85rem 1rem;
   border-radius: 1rem;
   background: rgba(0, 122, 255, 0.08);
 }
 
+.prosper-funds-estimate-main {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: start;
+  flex: 0 0 auto;
+}
+
+.prosper-funds-estimate-main .prosper-funds-estimate-value {
+  margin-bottom: 0.15rem;
+}
+
 .prosper-funds-estimate-value {
   margin: 0;
-  flex: 0 0 auto;
   font-size: clamp(1.85rem, 3.4vw, 2.45rem);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -3871,23 +4614,30 @@ html.prosper-exec-html body {
   color: var(--funds-blue);
 }
 
-.prosper-funds-estimate-copy {
-  display: grid;
-  gap: 0.15rem;
-  min-width: 0;
-}
-
 .prosper-funds-estimate-label {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 750;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--pd-ink, #0b0b0c);
+  white-space: nowrap;
+}
+
+.prosper-funds-estimate-sublabel {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--pd-mute, #5f5e5a);
+  white-space: nowrap;
 }
 
 .prosper-funds-estimate-detail {
   margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: clamp(0.88rem, 1.4vw, 0.98rem);
   font-weight: 550;
   line-height: 1.3;
@@ -3904,14 +4654,35 @@ html.prosper-exec-html body {
   gap: 0.75rem;
 }
 
+.prosper-funds-timeline-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.85rem;
+  flex: 0 0 auto;
+}
+
 .prosper-funds-timeline-label {
   margin: 0;
-  flex: 0 0 auto;
   font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--funds-blue);
+}
+
+.prosper-funds-timeline-link {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--funds-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.prosper-funds-timeline-link:hover {
+  opacity: 0.85;
 }
 
 .prosper-funds-events {
@@ -4576,6 +5347,25 @@ html.prosper-exec-html body {
     max-width: min(9.5rem, 38%);
   }
 
+  .prosper-cover--business .prosper-cover-phone--send.prosper-cover-phone--laptop {
+    width: min(100%, 96%);
+    max-width: min(100%, 96%);
+    height: auto;
+    max-height: min(56vh, 23rem);
+  }
+
+  .prosper-cover--business .prosper-cover-backdrop {
+    top: 2%;
+    left: 36%;
+    width: min(58%, 16rem);
+    transform: translate(0, -4%) rotate(0.8deg);
+  }
+
+  .prosper-cover--business .prosper-cover-phone-pair--with-backdrop .prosper-cover-phone--laptop {
+    margin-top: 12%;
+    margin-right: 4%;
+  }
+
   .prosper-cover--business .prosper-cover-phone-wrap--receive {
     width: min(100%, 62%);
   }
@@ -4604,6 +5394,7 @@ html.prosper-exec-html body {
     gap: 0.9rem;
   }
 
+  .prosper-root #pd-product:has(.prosper-slide--solution-business) .pd-panel-inner,
   .prosper-root #pd-solution:has(.prosper-slide--solution-business) .pd-panel-inner {
     display: flex;
     flex-direction: column;
@@ -4612,6 +5403,7 @@ html.prosper-exec-html body {
     overflow: hidden;
   }
 
+  .prosper-root #pd-product .prosper-slide--solution-business,
   .prosper-root #pd-solution .prosper-slide--solution-business {
     position: relative;
     display: flex;
@@ -4640,6 +5432,11 @@ html.prosper-exec-html body {
     margin: 0 auto;
   }
 
+  .prosper-solution-biz-visual--laptop {
+    width: min(100%, 44rem);
+  }
+
+  .prosper-root #pd-product .prosper-slide--solution-business .prosper-product-compat,
   .prosper-root #pd-solution .prosper-slide--solution-business .prosper-product-compat {
     position: absolute;
     left: 0;
@@ -4781,6 +5578,13 @@ html.prosper-exec-html body {
   .prosper-root #pd-solution .prosper-product-compat-also {
     justify-items: start;
     flex-wrap: wrap;
+  }
+
+  .prosper-root #pd-product .prosper-product-compat-badges,
+  .prosper-root #pd-solution .prosper-product-compat-badges {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
   }
 
   .prosper-root #pd-product .prosper-note--plugin,

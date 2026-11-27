@@ -9,7 +9,9 @@ import {
   HOME_PATH,
   PAGE_PATH,
   PHONE_ANDROID_PATH,
+  PHONE_HITS_URL,
   PHONE_IOS_PATH,
+  PHONE_PATH,
   PHONE_SITE_URL,
   PLUGIN_PATH,
 } from '@/lib/corpSiteRoutes';
@@ -40,6 +42,24 @@ function NavAndroidIcon() {
   return (
     <svg className="lv2p-nav-item-icon" viewBox="0 0 24 24" aria-hidden fill="currentColor">
       <path d="M17.59 9.48 19.43 6.3a.6.6 0 0 0-.26-.85.62.62 0 0 0-.83.22l-1.88 3.24a11.4 11.4 0 0 0-8.92 0L5.66 5.67a.62.62 0 0 0-.83-.22.6.6 0 0 0-.26.85l1.84 3.18C4.3 11.04 2.8 14.04 2.8 17.5h18.4c0-3.46-1.5-6.46-3.61-8.02ZM7.5 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" />
+    </svg>
+  );
+}
+
+/** Phone dialer HITS mark — rising bars from the app icon set. */
+function NavHitsIcon() {
+  return (
+    <svg
+      className="lv2p-nav-item-icon"
+      viewBox="0 0 24 24"
+      aria-hidden
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 20v-7M12 20V8M19 20V3" />
     </svg>
   );
 }
@@ -107,10 +127,10 @@ export function LandingNavV2() {
         aria-label="Menu"
         aria-hidden={!open}
       >
-        <a className="lv2p-nav-item" href={PHONE_SITE_URL}>
+        <Link className="lv2p-nav-item" to={PHONE_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Phone
-        </a>
+        </Link>
         <Link className="lv2p-nav-item" to={BROWSER_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser
@@ -119,6 +139,10 @@ export function LandingNavV2() {
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Page
         </Link>
+        <a className="lv2p-nav-item" href={PHONE_HITS_URL}>
+          <NavHitsIcon />
+          HITS
+        </a>
         <Link className="lv2p-nav-item" to={PLUGIN_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Plugin
@@ -175,10 +199,10 @@ export function LandingNavV2() {
         />
       </Link>
       <nav className="lv2p-nav-links" aria-label="Landing">
-        <a className="lv2p-nav-item" href={PHONE_SITE_URL}>
+        <Link className="lv2p-nav-item" to={PHONE_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Phone
-        </a>
+        </Link>
         <Link className="lv2p-nav-item" to={BROWSER_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser
@@ -187,6 +211,10 @@ export function LandingNavV2() {
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Page
         </Link>
+        <a className="lv2p-nav-item" href={PHONE_HITS_URL}>
+          <NavHitsIcon />
+          HITS
+        </a>
         <Link className="lv2p-nav-item" to={PLUGIN_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Plugin

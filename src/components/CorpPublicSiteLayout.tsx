@@ -5,6 +5,7 @@ import {
   GEEKDOM_PATH,
   HOME_PATH,
   PAGE_PATH,
+  PHONE_PATH,
   PLUGIN_PATH,
 } from '@/lib/corpSiteRoutes';
 import { CorpSiteFooter } from '@/components/corp/CorpSiteFooter';
@@ -23,6 +24,7 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
   const isClassicHome = pathname === '/classic';
   const isThemeableHome =
     pathname === HOME_PATH ||
+    pathname === PHONE_PATH ||
     pathname === PLUGIN_PATH ||
     pathname === BROWSER_PATH ||
     pathname === PAGE_PATH ||

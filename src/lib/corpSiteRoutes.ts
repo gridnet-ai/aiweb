@@ -8,8 +8,12 @@ export const PHONE_SITE_URL = 'https://phone.theaiwebcompany.com';
  * Prefer PHONE_SITE_URL for new CTAs.
  */
 export const MAIL_SITE_URL = PHONE_SITE_URL;
+/** Company-site Phone marketing page (homepage content). */
+export const PHONE_PATH = '/phone';
 /** Conversations / Calls inbox on Phone. */
 export const PHONE_INBOX_URL = `${PHONE_SITE_URL}/inbox`;
+/** HITS analytics on Phone. */
+export const PHONE_HITS_URL = `${PHONE_SITE_URL}/hits`;
 /** Company-site platform onboarding pages (marketing → Phone host). */
 export const PHONE_IOS_PATH = '/phone/ios';
 export const PHONE_ANDROID_PATH = '/phone/android';

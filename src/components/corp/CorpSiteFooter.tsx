@@ -5,7 +5,8 @@ import {
   CORP_NAV_LINKS,
   HOME_PATH,
   PAGE_PATH,
-  PHONE_SITE_URL,
+  PHONE_HITS_URL,
+  PHONE_PATH,
   PLUGIN_PATH,
   PRIVACY_PATH,
   SUPPORT_PATH,
@@ -73,13 +74,16 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
               <h2 className="corp-site-footer-heading">Products</h2>
               <ul className="corp-site-footer-list">
                 <li>
-                  <a href={PHONE_SITE_URL}>Phone</a>
+                  <Link to={PHONE_PATH}>Phone</Link>
                 </li>
                 <li>
                   <Link to={BROWSER_PATH}>Browser</Link>
                 </li>
                 <li>
                   <Link to={PAGE_PATH}>Page</Link>
+                </li>
+                <li>
+                  <a href={PHONE_HITS_URL}>HITS</a>
                 </li>
                 <li>
                   <Link to={PLUGIN_PATH}>Plugin</Link>

@@ -10,6 +10,7 @@ import { InvestorsPage } from '@/pages/InvestorsPage';
 import { NewsIndexPage } from '@/pages/NewsIndexPage';
 import { NewsPostPage } from '@/pages/NewsPostPage';
 import { OverviewPage } from '@/pages/OverviewPage';
+import { BrowserPitchDeckPage } from '@/pitchdeck/BrowserPitchDeckPage';
 import { BusinessPitchDeckPage } from '@/pitchdeck/BusinessPitchDeckPage';
 import { PitchDeckIndexPage } from '@/pitchdeck/PitchDeckIndexPage';
 import { ProsperPitchDeckPage } from '@/pitchdeck/ProsperPitchDeckPage';
@@ -33,6 +34,7 @@ import { AiwebPageProductPage } from '@/pages/AiwebPageProductPage';
 import { GeekdomPage } from '@/pages/GeekdomPage';
 import { PhoneAndroidPage } from '@/pages/PhoneAndroidPage';
 import { PhoneIosPage } from '@/pages/PhoneIosPage';
+import { PhonePage } from '@/pages/PhonePage';
 
 export default function App() {
   const { pathname } = useLocation();
@@ -53,6 +55,7 @@ export default function App() {
       <Routes>
         <Route path="/pitchdeck" element={<PitchDeckIndexPage />} />
         <Route path="/pitchdeck/business" element={<BusinessPitchDeckPage />} />
+        <Route path="/pitchdeck/browser" element={<BrowserPitchDeckPage />} />
         <Route path="/pitchdeck/health" element={<ProsperPitchDeckPage />} />
         <Route path="/pitchdeck/*" element={<Navigate to="/pitchdeck" replace />} />
       </Routes>
@@ -75,6 +78,7 @@ export default function App() {
         <Route path="/browser" element={<BrowserPage />} />
         <Route path="/page" element={<AiwebPageProductPage />} />
         <Route path="/geekdom" element={<GeekdomPage />} />
+        <Route path="/phone" element={<PhonePage />} />
         <Route path="/phone/ios" element={<PhoneIosPage />} />
         <Route path="/phone/android" element={<PhoneAndroidPage />} />
         <Route path="/classic" element={<HomePage />} />

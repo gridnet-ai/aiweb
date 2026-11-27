@@ -1,4 +1,5 @@
 import {
+  AppWindow,
   Briefcase,
   HeartPulse,
   Home,
@@ -24,6 +25,7 @@ export type IndustryVertical = {
 /** Shared industry marks — landing “Find your industry” + /pitchdeck grid. */
 export const INDUSTRY_VERTICALS: readonly IndustryVertical[] = [
   { id: 'business', label: 'Business', Icon: Briefcase, pitchDeckTo: '/pitchdeck/business' },
+  { id: 'browser', label: 'Browser', Icon: AppWindow, pitchDeckTo: '/pitchdeck/browser' },
   { id: 'healthcare', label: 'Healthcare', Icon: HeartPulse, pitchDeckTo: '/pitchdeck/health' },
   { id: 'finance', label: 'Finance', Icon: Landmark },
   { id: 'insurance', label: 'Insurance', Icon: Shield },

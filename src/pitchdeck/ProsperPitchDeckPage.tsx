@@ -9,6 +9,11 @@ import {
   ProsperHowItWorksChat,
   ProsperPhoneExampleTitle,
 } from '@/pitchdeck/ProsperHowItWorksChat';
+import {
+  HowItWorksLoopDiagram,
+  type HowItWorksLoopCenter,
+  type HowItWorksLoopStep,
+} from '@/components/HowItWorksLoopDiagram';
 import '@/pages/pitchdeck.css';
 import '@/pitchdeck/prosper.css';
 
@@ -163,6 +168,15 @@ function FounderHighlightIcon({ kind }: { kind: string }) {
           />
         </svg>
       );
+    case 'art':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden>
+          <path
+            fill="currentColor"
+            d="M7.5 3.5A3.5 3.5 0 0 0 4 7v.5c0 1.4.8 2.3 1.7 3.2.7.7 1.3 1.3 1.3 2.3v1.5h2V12c0-1.4-.8-2.3-1.7-3.2-.7-.7-1.3-1.3-1.3-2.3V7a1.5 1.5 0 0 1 3 0c0 .4-.1.7-.4 1.1l1.5 1.1c.5-.7.9-1.5.9-2.2A3.5 3.5 0 0 0 7.5 3.5zm8.2 1.2-1.3 1.3 3.6 3.6 1.3-1.3a1.5 1.5 0 0 0-2.1-2.1 1.5 1.5 0 0 0-.5.5zM13.2 7.2 5 15.4V19h3.6l8.2-8.2-3.6-3.6zM4 20.5h16v2H4v-2z"
+          />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 24 24" aria-hidden>
@@ -233,7 +247,8 @@ function buildVerticalSlides(
       lede: string;
       note: string;
       timelineLabel: string;
-      estimate: { value: string; label: string; detail: string };
+      timelineUrl?: string;
+      estimate: { value: string; label: string; sublabel?: string; detail: string };
       events: readonly { id: string; city: string; date: string }[];
     };
     return {
@@ -245,17 +260,32 @@ function buildVerticalSlides(
             <h1 className="prosper-title">{funds.title}</h1>
             <p className="prosper-funds-lede">{funds.lede}</p>
             <div className="prosper-funds-estimate">
-              <p className="prosper-funds-estimate-value">{funds.estimate.value}</p>
-              <div className="prosper-funds-estimate-copy">
+              <div className="prosper-funds-estimate-main">
+                <p className="prosper-funds-estimate-value">{funds.estimate.value}</p>
                 <p className="prosper-funds-estimate-label">{funds.estimate.label}</p>
-                <p className="prosper-funds-estimate-detail">{funds.estimate.detail}</p>
+                {funds.estimate.sublabel ? (
+                  <p className="prosper-funds-estimate-sublabel">{funds.estimate.sublabel}</p>
+                ) : null}
               </div>
+              <p className="prosper-funds-estimate-detail">{funds.estimate.detail}</p>
             </div>
             <p className="prosper-funds-note">{funds.note}</p>
           </header>
 
           <div className="prosper-funds-timeline" aria-label={funds.timelineLabel}>
-            <p className="prosper-funds-timeline-label">{funds.timelineLabel}</p>
+            <div className="prosper-funds-timeline-heading">
+              <p className="prosper-funds-timeline-label">{funds.timelineLabel}</p>
+              {funds.timelineUrl ? (
+                <a
+                  className="prosper-funds-timeline-link"
+                  href={funds.timelineUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {funds.timelineUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                </a>
+              ) : null}
+            </div>
             <ol className="prosper-funds-events">
               {funds.events.map((event, index) => (
                 <li key={event.id} className="prosper-funds-event">
@@ -281,26 +311,50 @@ function buildVerticalSlides(
       'partners' in slide && Array.isArray(slide.partners)
         ? (slide.partners as { id: string; label: string; src: string }[])
         : [];
+    const stage =
+      'stage' in slide && typeof slide.stage === 'string' ? slide.stage : '';
     const tagline = 'tagline' in slide && typeof slide.tagline === 'string' ? slide.tagline : '';
     const loop = 'loop' in slide ? (slide.loop as ProductLoopData) : null;
 
     const headline =
       'headline' in slide && typeof slide.headline === 'string' ? slide.headline : '';
-    const coverCard =
-      loop && 'backdrop' in loop.receive && loop.receive.backdrop
-        ? loop.receive.backdrop
-        : null;
     const coverReceive =
-      'coverReceive' in slide &&
-      slide.coverReceive &&
-      typeof slide.coverReceive === 'object' &&
-      'src' in slide.coverReceive &&
-      typeof (slide.coverReceive as { src: unknown }).src === 'string'
-        ? (slide.coverReceive as { src: string; alt: string })
+      'coverReceive' in slide
+        ? slide.coverReceive &&
+          typeof slide.coverReceive === 'object' &&
+          'src' in slide.coverReceive &&
+          typeof (slide.coverReceive as { src: unknown }).src === 'string'
+          ? (slide.coverReceive as { src: string; alt: string })
+          : null
         : loop
           ? { src: loop.receive.src, alt: loop.receive.alt }
           : null;
+    const coverCard =
+      coverReceive && loop && 'backdrop' in loop.receive && loop.receive.backdrop
+        ? loop.receive.backdrop
+        : null;
+    const coverSend =
+      'coverSend' in slide &&
+      slide.coverSend &&
+      typeof slide.coverSend === 'object' &&
+      'src' in slide.coverSend &&
+      typeof (slide.coverSend as { src: unknown }).src === 'string'
+        ? (slide.coverSend as { src: string; alt: string })
+        : loop
+          ? { src: loop.send.src, alt: loop.send.alt }
+          : null;
+    const coverBackdrop =
+      'coverBackdrop' in slide &&
+      slide.coverBackdrop &&
+      typeof slide.coverBackdrop === 'object' &&
+      'src' in slide.coverBackdrop &&
+      typeof (slide.coverBackdrop as { src: unknown }).src === 'string'
+        ? (slide.coverBackdrop as { src: string; alt: string })
+        : null;
     const isBusinessCover = accentTone === 'business';
+    const coverSendIsLaptop = Boolean(
+      coverSend?.src && /macbook|laptop/i.test(coverSend.src),
+    );
 
     return {
       id: slide.id,
@@ -338,12 +392,33 @@ function buildVerticalSlides(
           {loop ? (
             isBusinessCover ? (
               <div className="prosper-cover-visual">
-                <div className="prosper-cover-phone-pair">
-                  <img
-                    className="prosper-cover-phone prosper-cover-phone--send"
-                    src={loop.send.src}
-                    alt={loop.send.alt}
-                  />
+                <div
+                  className={[
+                    'prosper-cover-phone-pair',
+                    coverBackdrop ? 'prosper-cover-phone-pair--with-backdrop' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                >
+                  {coverBackdrop ? (
+                    <img
+                      className="prosper-cover-backdrop"
+                      src={coverBackdrop.src}
+                      alt={coverBackdrop.alt}
+                    />
+                  ) : null}
+                  {coverSend ? (
+                    <img
+                      className={[
+                        'prosper-cover-phone prosper-cover-phone--send',
+                        coverSendIsLaptop ? 'prosper-cover-phone--laptop' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      src={coverSend.src}
+                      alt={coverSend.alt}
+                    />
+                  ) : null}
                   {coverReceive ? (
                     <span className="prosper-cover-phone-wrap prosper-cover-phone-wrap--receive">
                       <img
@@ -380,6 +455,7 @@ function buildVerticalSlides(
                 </li>
               ))}
             </ul>
+            {stage ? <p className="prosper-cover-stage">{stage}</p> : null}
           </div>
         </div>
       ),
@@ -468,6 +544,10 @@ function buildVerticalSlides(
     const lede = slide.lede as string;
     const ledeStat =
       'ledeStat' in slide && typeof slide.ledeStat === 'string' ? slide.ledeStat : '';
+    const ledeAttribution =
+      'ledeAttribution' in slide && typeof slide.ledeAttribution === 'string'
+        ? slide.ledeAttribution
+        : '';
     const prompt = slide.prompt as string;
     return {
       id: slide.id,
@@ -477,7 +557,9 @@ function buildVerticalSlides(
           <div className="prosper-problem-biz-copy">
             <h1 className="prosper-problem-biz-headline">
               <span className="prosper-problem-biz-headline-line">{headline}</span>
-              <span className="prosper-problem-biz-headline-accent">{headlineAccent}</span>
+              {headlineAccent ? (
+                <span className="prosper-problem-biz-headline-accent">{headlineAccent}</span>
+              ) : null}
             </h1>
             <p className="prosper-problem-biz-lede">
               {ledeStat ? (
@@ -486,6 +568,9 @@ function buildVerticalSlides(
               {ledeStat ? ' ' : null}
               {lede}
             </p>
+            {ledeAttribution ? (
+              <p className="prosper-problem-biz-lede-attribution">{ledeAttribution}</p>
+            ) : null}
           </div>
           <div className="prosper-problem-biz-visual" aria-hidden>
             <div className="prosper-problem-biz-card prosper-problem-biz-card--prompt">
@@ -578,7 +663,7 @@ function buildVerticalSlides(
   }
 
   if (
-    slide.id === 'solution' &&
+    (slide.id === 'solution' || slide.id === 'product') &&
     'layout' in slide &&
     slide.layout === 'business' &&
     'headlineBefore' in slide &&
@@ -589,35 +674,288 @@ function buildVerticalSlides(
     'note' in slide &&
     'visual' in slide
   ) {
-    const number = slide.number as { areaCode: string; digits: string };
-    const visual = slide.visual as { src: string; alt: string };
+    const number =
+      slide.number &&
+      typeof slide.number === 'object' &&
+      'areaCode' in slide.number &&
+      'digits' in slide.number
+        ? (slide.number as { areaCode: string; digits: string })
+        : null;
+    const visual = slide.visual as {
+      src: string;
+      alt: string;
+      kind?: string;
+      label?: string;
+      labelIcon?: string;
+    };
+    const visualIsLaptop = visual.kind === 'laptop' || /macbook|laptop/i.test(visual.src);
     const headlineBefore = slide.headlineBefore as string;
     const headlineAccent = slide.headlineAccent as string;
     const headlineAfter = slide.headlineAfter as string;
     const lede = slide.lede as string;
+    const ledePoints =
+      'ledePoints' in slide && Array.isArray(slide.ledePoints)
+        ? (slide.ledePoints as readonly (
+            | string
+            | {
+                icon?: string;
+                text: string;
+                definition?: { term: string; pos?: string; body: string };
+              }
+          )[])
+        : [];
+    const hasHeadline = Boolean(
+      headlineBefore.trim() || headlineAccent.trim() || headlineAfter.trim(),
+    );
     return {
       id: slide.id,
       section: slide.section,
       render: () => (
         <div className="pd-stack prosper-slide prosper-slide--product prosper-slide--solution-business">
           <div className="prosper-solution-biz-copy">
-            <h1 className="prosper-solution-biz-headline">
-              <span>{headlineBefore}</span>
-              <span className="prosper-solution-biz-headline-accent">{headlineAccent}</span>
-              <span>{headlineAfter}</span>
-            </h1>
-            <p className="prosper-solution-biz-number" aria-label={`${number.areaCode}-${number.digits}`}>
-              <span className="prosper-solution-biz-number-area">{number.areaCode}</span>
-              <span className="prosper-solution-biz-number-sep">-</span>
-              <span className="prosper-solution-biz-number-digits">{number.digits}</span>
-            </p>
-            <p className="prosper-solution-biz-lede">{lede}</p>
+            {hasHeadline ? (
+              <h1 className="prosper-solution-biz-headline">
+                <span>{headlineBefore}</span>
+                <span className="prosper-solution-biz-headline-accent">{headlineAccent}</span>
+                <span>{headlineAfter}</span>
+              </h1>
+            ) : null}
+            {number ? (
+              <p className="prosper-solution-biz-number" aria-label={`${number.areaCode}-${number.digits}`}>
+                <span className="prosper-solution-biz-number-area">{number.areaCode}</span>
+                <span className="prosper-solution-biz-number-sep">-</span>
+                <span className="prosper-solution-biz-number-digits">{number.digits}</span>
+              </p>
+            ) : null}
+            {lede ? <p className="prosper-solution-biz-lede">{lede}</p> : null}
+            {ledePoints.length > 0 ? (
+              <ul className="prosper-solution-biz-lede-points">
+                {ledePoints.map((point) => {
+                  const text = typeof point === 'string' ? point : point.text;
+                  const icon = typeof point === 'string' ? '' : point.icon || '';
+                  const definition =
+                    typeof point === 'string' ? undefined : point.definition;
+                  return (
+                    <li
+                      key={text}
+                      className={definition ? 'prosper-solution-biz-lede-point--defined' : ''}
+                    >
+                      <div className="prosper-solution-biz-lede-point-row">
+                        {icon === 'browser' ? (
+                          <img
+                            className="prosper-solution-biz-lede-icon"
+                            src="/brand/browser/icon/aiweb-browser-mark.png"
+                            alt=""
+                            aria-hidden
+                          />
+                        ) : null}
+                        {icon === 'hits' ? (
+                          <span className="prosper-solution-biz-lede-icon prosper-solution-biz-lede-icon--hits" aria-hidden>
+                            <svg viewBox="0 0 24 24" fill="none">
+                              <path
+                                d="M5 20v-7M12 20V8M19 20V3"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </span>
+                        ) : null}
+                        <span>{text}</span>
+                      </div>
+                      {definition ? (
+                        <p className="prosper-solution-biz-definition">
+                          <span className="prosper-solution-biz-definition-term">
+                            {definition.term}
+                          </span>
+                          {definition.pos ? (
+                            <span className="prosper-solution-biz-definition-pos">
+                              {definition.pos}
+                            </span>
+                          ) : null}
+                          <span className="prosper-solution-biz-definition-body">
+                            {definition.body}
+                          </span>
+                        </p>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
           </div>
-          <figure className="prosper-solution-biz-visual">
-            <span className="prosper-solution-biz-phone-wrap">
+          <figure
+            className={[
+              'prosper-solution-biz-visual',
+              visualIsLaptop ? 'prosper-solution-biz-visual--laptop' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            <span
+              className={[
+                'prosper-solution-biz-phone-wrap',
+                visualIsLaptop ? 'prosper-solution-biz-phone-wrap--laptop' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
               <img src={visual.src} alt={visual.alt} />
             </span>
+            {visual.label ? (
+              <figcaption className="prosper-solution-biz-visual-label">
+                {visual.labelIcon === 'browser' ? (
+                  <img
+                    className="prosper-solution-biz-visual-label-icon"
+                    src="/brand/browser/icon/aiweb-browser-mark.png"
+                    alt=""
+                    aria-hidden
+                  />
+                ) : null}
+                {visual.labelIcon === 'hits' ? (
+                  <span
+                    className="prosper-solution-biz-visual-label-icon prosper-solution-biz-visual-label-icon--hits"
+                    aria-hidden
+                  >
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M5 20v-7M12 20V8M19 20V3"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                ) : null}
+                <span>{visual.label}</span>
+              </figcaption>
+            ) : null}
           </figure>
+          {'noteIcon' in slide && slide.noteIcon ? (
+            <div className="prosper-product-compat">
+              <div className="prosper-product-compat-badges">
+                {'statusNotes' in slide &&
+                Array.isArray(slide.statusNotes) &&
+                slide.statusNotes.length
+                  ? slide.statusNotes.map(
+                      (statusNote: {
+                        text: string;
+                        tone?: string;
+                        icon: { src: string; label?: string };
+                      }) => (
+                        <p
+                          key={statusNote.text}
+                          className={[
+                            'prosper-note',
+                            'prosper-note--plugin',
+                            statusNote.tone
+                              ? `prosper-note--${statusNote.tone}`
+                              : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
+                        >
+                          <img
+                            className="prosper-note-plugin-icon"
+                            src={statusNote.icon.src}
+                            alt=""
+                            aria-hidden
+                          />
+                          <span>{statusNote.text}</span>
+                        </p>
+                      ),
+                    )
+                  : null}
+                <p className="prosper-note prosper-note--plugin">
+                  <img
+                    className="prosper-note-plugin-icon"
+                    src={slide.noteIcon.src}
+                    alt=""
+                    aria-hidden
+                  />
+                  <span>{slide.note}</span>
+                </p>
+              </div>
+              {'compatible' in slide && slide.compatible?.length ? (
+                <div className="prosper-product-compat-also">
+                  <p className="prosper-product-compat-label">Also compatible with</p>
+                  <AssistantLogoRow assistants={slide.compatible} />
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      ),
+    };
+  }
+
+  if (
+    (slide.id === 'product' || slide.id === 'solution') &&
+    'note' in slide &&
+    ('lede' in slide || 'visual' in slide || 'loop' in slide)
+  ) {
+    const hasProductCopy =
+      ('mascot' in slide && slide.mascot) ||
+      ('lede' in slide && Boolean(slide.lede)) ||
+      (!('noteIcon' in slide && slide.noteIcon) && 'note' in slide && slide.note);
+    const hasProductTitle =
+      ('phoneParts' in slide && slide.phoneParts) ||
+      ('lede' in slide && Boolean(slide.lede));
+    return {
+      id: slide.id,
+      section: slide.section,
+      render: () => (
+        <div className="pd-stack prosper-slide prosper-slide--product">
+          {hasProductTitle ? (
+            'phoneParts' in slide && slide.phoneParts ? (
+              <ProsperPhoneExampleTitle
+                as="h1"
+                example={{
+                  title: slide.title,
+                  ...slide.phoneParts,
+                }}
+                className="prosper-title--product-slot"
+              />
+            ) : (
+              <h1 className="prosper-title prosper-title--product prosper-title--product-slot">
+                {slide.title}
+              </h1>
+            )
+          ) : null}
+          {hasProductCopy ? (
+            <div className="prosper-product-copy">
+              {'mascot' in slide && slide.mascot ? (
+                <figure className="prosper-product-mascot">
+                  <img src={slide.mascot.src} alt={slide.mascot.alt} />
+                </figure>
+              ) : null}
+              {'lede' in slide && slide.lede ? (
+                <p className="prosper-lede">{slide.lede}</p>
+              ) : null}
+              {!('noteIcon' in slide && slide.noteIcon) && 'note' in slide ? (
+                <p className="prosper-note">{slide.note}</p>
+              ) : null}
+            </div>
+          ) : null}
+          {'visual' in slide && slide.visual ? (
+            <figure
+              className={[
+                'prosper-product-visual',
+                'prosper-product-visual--story',
+                'kind' in slide.visual && slide.visual.kind === 'laptop'
+                  ? 'prosper-product-visual--laptop'
+                  : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              <img src={slide.visual.src} alt={slide.visual.alt} />
+            </figure>
+          ) : 'loop' in slide && slide.loop ? (
+            <ProductLoop loop={slide.loop} />
+          ) : null}
           {'noteIcon' in slide && slide.noteIcon ? (
             <div className="prosper-product-compat">
               <p className="prosper-note prosper-note--plugin">
@@ -642,66 +980,28 @@ function buildVerticalSlides(
     };
   }
 
-  if (
-    (slide.id === 'product' || slide.id === 'solution') &&
-    'lede' in slide &&
-    'note' in slide
-  ) {
+  if (slide.id === 'howitworks' && 'diagram' in slide && slide.diagram) {
+    const diagram = slide.diagram as {
+      kind?: string;
+      center?: HowItWorksLoopCenter;
+      steps?: readonly HowItWorksLoopStep[];
+      src?: string;
+      alt?: string;
+    };
     return {
       id: slide.id,
       section: slide.section,
       render: () => (
-        <div className="pd-stack prosper-slide prosper-slide--product">
-          {'phoneParts' in slide && slide.phoneParts ? (
-            <ProsperPhoneExampleTitle
-              as="h1"
-              example={{
-                title: slide.title,
-                ...slide.phoneParts,
-              }}
-              className="prosper-title--product-slot"
-            />
-          ) : (
-            <h1 className="prosper-title prosper-title--product prosper-title--product-slot">
-              {slide.title}
-            </h1>
-          )}
-          <div className="prosper-product-copy">
-            {'mascot' in slide && slide.mascot ? (
-              <figure className="prosper-product-mascot">
-                <img src={slide.mascot.src} alt={slide.mascot.alt} />
-              </figure>
-            ) : null}
-            <p className="prosper-lede">{slide.lede}</p>
-            {!('noteIcon' in slide && slide.noteIcon) ? (
-              <p className="prosper-note">{slide.note}</p>
-            ) : null}
-          </div>
-          {'visual' in slide && slide.visual ? (
-            <figure className="prosper-product-visual prosper-product-visual--story">
-              <img src={slide.visual.src} alt={slide.visual.alt} />
+        <div className="pd-stack prosper-slide prosper-slide--howitworks prosper-slide--howitworks-diagram">
+          <header className="prosper-sta-head">
+            <h1 className="prosper-title">{slide.title}</h1>
+          </header>
+          {diagram.kind === 'loop' && diagram.steps?.length ? (
+            <HowItWorksLoopDiagram center={diagram.center} steps={diagram.steps} />
+          ) : diagram.src ? (
+            <figure className="prosper-hiw-diagram prosper-hiw-diagram--image">
+              <img src={diagram.src} alt={diagram.alt || ''} />
             </figure>
-          ) : 'loop' in slide && slide.loop ? (
-            <ProductLoop loop={slide.loop} />
-          ) : null}
-          {'noteIcon' in slide && slide.noteIcon ? (
-            <div className="prosper-product-compat">
-              <p className="prosper-note prosper-note--plugin">
-                <img
-                  className="prosper-note-plugin-icon"
-                  src={slide.noteIcon.src}
-                  alt=""
-                  aria-hidden
-                />
-                <span>{slide.note}</span>
-              </p>
-              {'compatible' in slide && slide.compatible?.length ? (
-                <div className="prosper-product-compat-also">
-                  <p className="prosper-product-compat-label">Also compatible with</p>
-                  <AssistantLogoRow assistants={slide.compatible} />
-                </div>
-              ) : null}
-            </div>
           ) : null}
         </div>
       ),
@@ -969,6 +1269,22 @@ function buildVerticalSlides(
   }
 
   if (slide.id === 'roadmap' && 'phases' in slide && 'trustGates' in slide) {
+    const traction =
+      'traction' in slide &&
+      slide.traction &&
+      typeof slide.traction === 'object' &&
+      'nodes' in slide.traction
+        ? (slide.traction as {
+            label?: string;
+            summary?: { label: string; value: string; detail: string };
+            nodes: readonly {
+              id: string;
+              when: string;
+              current?: boolean;
+              points?: readonly string[];
+            }[];
+          })
+        : null;
     return {
       id: slide.id,
       section: slide.section,
@@ -980,21 +1296,71 @@ function buildVerticalSlides(
           </header>
 
           <div className="prosper-roadmap-body">
-            <ol className="prosper-roadmap-timeline" aria-label="Roadmap timeline">
-              {slide.phases.map((phase) => (
-                <li
-                  key={phase.id}
-                  className={
-                    phase.current
-                      ? 'prosper-roadmap-node prosper-roadmap-node--current'
-                      : 'prosper-roadmap-node'
-                  }
-                >
-                  <span className="prosper-roadmap-dot" aria-hidden />
-                  <span className="prosper-roadmap-when">{phase.when}</span>
-                </li>
-              ))}
-            </ol>
+            {traction?.nodes?.length ? (
+              <div className="prosper-roadmap-track prosper-roadmap-track--traction">
+                <div className="prosper-roadmap-track-head">
+                  {traction.label ? (
+                    <p className="prosper-roadmap-track-label">{traction.label}</p>
+                  ) : null}
+                  {traction.summary ? (
+                    <p className="prosper-roadmap-traction-summary">
+                      <span className="prosper-roadmap-traction-summary-label">
+                        {traction.summary.label}
+                      </span>
+                      <strong className="prosper-roadmap-traction-summary-value">
+                        {traction.summary.value}
+                      </strong>
+                      {traction.summary.detail ? (
+                        <span className="prosper-roadmap-traction-summary-detail">
+                          {traction.summary.detail}
+                        </span>
+                      ) : null}
+                    </p>
+                  ) : null}
+                </div>
+                <ol className="prosper-roadmap-timeline" aria-label="Traction timeline">
+                  {traction.nodes.map((node) => (
+                    <li
+                      key={node.id}
+                      className={
+                        node.current
+                          ? 'prosper-roadmap-node prosper-roadmap-node--current'
+                          : 'prosper-roadmap-node'
+                      }
+                    >
+                      <span className="prosper-roadmap-dot" aria-hidden />
+                      <span className="prosper-roadmap-when">{node.when}</span>
+                      {node.points?.length ? (
+                        <ul className="prosper-roadmap-traction-points">
+                          {node.points.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+
+            <div className="prosper-roadmap-track prosper-roadmap-track--roadmap">
+              <p className="prosper-roadmap-track-label">Roadmap</p>
+              <ol className="prosper-roadmap-timeline" aria-label="Roadmap timeline">
+                {slide.phases.map((phase) => (
+                  <li
+                    key={phase.id}
+                    className={
+                      phase.current
+                        ? 'prosper-roadmap-node prosper-roadmap-node--current'
+                        : 'prosper-roadmap-node'
+                    }
+                  >
+                    <span className="prosper-roadmap-dot" aria-hidden />
+                    <span className="prosper-roadmap-when">{phase.when}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
             <ol className="prosper-roadmap-phases" aria-label="Roadmap phases">
               {slide.phases.map((phase) => (
