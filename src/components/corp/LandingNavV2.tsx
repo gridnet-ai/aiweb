@@ -3,9 +3,11 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { applyLandingTheme, useLandingTheme } from '@/hooks/useLandingTheme';
 import {
+  AIWH_PATH,
   BROWSER_DOWNLOAD_URL,
   BROWSER_PATH,
   GEEKDOM_PATH,
+  HARNESS_PATH,
   HITS_PATH,
   HOME_PATH,
   PAGE_PATH,
@@ -15,6 +17,8 @@ import {
   PHONE_SITE_URL,
   PLUGIN_PATH,
 } from '@/lib/corpSiteRoutes';
+import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
+import { HarnessMark } from '@/components/corp/HarnessMark';
 import {
   detectPhonePlatform,
   phoneDownloadTarget,
@@ -77,6 +81,9 @@ export function LandingNavV2() {
     location.pathname === PLUGIN_PATH ||
     location.pathname === BROWSER_PATH ||
     location.pathname === PAGE_PATH ||
+    location.pathname === HITS_PATH ||
+    location.pathname === AIWH_PATH ||
+    location.pathname === HARNESS_PATH ||
     location.pathname === GEEKDOM_PATH;
 
   useEffect(() => {
@@ -142,6 +149,14 @@ export function LandingNavV2() {
         <Link className="lv2p-nav-item" to={HITS_PATH} onClick={() => setOpen(false)}>
           <NavHitsIcon />
           HITS
+        </Link>
+        <Link className="lv2p-nav-item" to={AIWH_PATH} onClick={() => setOpen(false)}>
+          <AiWhMeterIcon className="lv2p-nav-item-icon" value={0.4} max={1} size={18} />
+          aiWh
+        </Link>
+        <Link className="lv2p-nav-item" to={HARNESS_PATH} onClick={() => setOpen(false)}>
+          <HarnessMark className="lv2p-nav-item-icon" size={17} />
+          Harness
         </Link>
         <Link className="lv2p-nav-item" to={PLUGIN_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
@@ -214,6 +229,14 @@ export function LandingNavV2() {
         <Link className="lv2p-nav-item" to={HITS_PATH}>
           <NavHitsIcon />
           HITS
+        </Link>
+        <Link className="lv2p-nav-item" to={AIWH_PATH}>
+          <AiWhMeterIcon className="lv2p-nav-item-icon" value={0.4} max={1} size={18} />
+          aiWh
+        </Link>
+        <Link className="lv2p-nav-item" to={HARNESS_PATH}>
+          <HarnessMark className="lv2p-nav-item-icon" size={17} />
+          Harness
         </Link>
         <Link className="lv2p-nav-item" to={PLUGIN_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />

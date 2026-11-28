@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { CORP_CONTACTS, SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import {
+  AIWH_PATH,
   BROWSER_PATH,
   CORP_NAV_LINKS,
+  HARNESS_PATH,
   HITS_PATH,
   HOME_PATH,
   PAGE_PATH,
@@ -84,6 +86,12 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
                 </li>
                 <li>
                   <Link to={HITS_PATH}>HITS</Link>
+                </li>
+                <li>
+                  <Link to={AIWH_PATH}>aiWh</Link>
+                </li>
+                <li>
+                  <Link to={HARNESS_PATH}>Harness</Link>
                 </li>
                 <li>
                   <Link to={PLUGIN_PATH}>Plugin</Link>

@@ -411,7 +411,6 @@ function HeroCoverBrand() {
               src="/corporate/browser/aiweb-browser-discover-macbook.png"
               alt="MacBook showing AIWEB Browser with AIWEB Phone dialer open beside a chat workspace."
             />
-            <figcaption className="lv2p-cover-laptop-label">AIWEB Browser</figcaption>
           </figure>
         </div>
       </div>
@@ -554,6 +553,52 @@ function LandingHowItWorks() {
         center={{ title: 'AIWEB', subtitle: 'Super practical AI' }}
         steps={LANDING_HIW_STEPS}
       />
+    </section>
+  );
+}
+
+const LANDING_AUDIENCES = [
+  {
+    id: 'business',
+    title: 'Business',
+    detail: 'Publish pages, meter AI work, and take Calls from assistants — in one browser.',
+  },
+  {
+    id: 'students',
+    title: 'Students',
+    detail: 'Research with General or Jobs harnesses and see aiWh as you study.',
+  },
+  {
+    id: 'government',
+    title: 'Government',
+    detail: 'Keep answers in verified domains — Legal and Medical packs when you need them.',
+  },
+  {
+    id: 'home',
+    title: 'Home',
+    detail: 'A familiar browser for everyday AI — clear, practical, and metered.',
+  },
+] as const;
+
+function LandingAudiences() {
+  return (
+    <section
+      id="audiences"
+      className="browser-mkt-audiences lv2p-audiences"
+      aria-label="Who AIWEB Browser is for"
+    >
+      <h2 className="browser-mkt-section-title">Built for every practical desk</h2>
+      <p className="browser-mkt-section-lede">
+        One download for business, campus, civic teams, and home — same Harness, same meter.
+      </p>
+      <ul className="browser-mkt-audience-list">
+        {LANDING_AUDIENCES.map((item) => (
+          <li key={item.id} className={`browser-mkt-audience browser-mkt-audience--${item.id}`}>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -1457,6 +1502,7 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
       <LandingSolution />
       <LandingHitsProduct />
       <LandingHowItWorks />
+      <LandingAudiences />
       <section id="hero" className="lv2p-hero">
         <HeroPhoneBrand />
       </section>
