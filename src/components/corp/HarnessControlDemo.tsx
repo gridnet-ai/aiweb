@@ -168,44 +168,46 @@ export function HarnessControlDemo({ className }: HarnessControlDemoProps) {
         role="listbox"
         aria-hidden={!open}
       >
-        {DOMAIN_OPTIONS.map((opt) => {
-          const selected = selection.kind === 'domain' && selection.id === opt.id;
-          return (
-            <div
-              key={opt.id}
-              role="option"
-              aria-selected={selected}
-              className={`harness-demo-option${selected ? ' harness-demo-option--selected' : ''}`}
-            >
-              <span className="harness-demo-option-copy">
+        <div className="harness-demo-menu-inner">
+          {DOMAIN_OPTIONS.map((opt) => {
+            const selected = selection.kind === 'domain' && selection.id === opt.id;
+            return (
+              <div
+                key={opt.id}
+                role="option"
+                aria-selected={selected}
+                className={`harness-demo-option${selected ? ' harness-demo-option--selected' : ''}`}
+              >
+                <span className="harness-demo-option-copy">
+                  <span className="harness-demo-option-label">{opt.label}</span>
+                  <span className="harness-demo-option-detail">{opt.detail}</span>
+                </span>
+                {selected ? <CheckIcon /> : <span className="harness-demo-check-spacer" aria-hidden />}
+              </div>
+            );
+          })}
+
+          <div className="harness-demo-location-rule" role="presentation">
+            <p className="harness-demo-location-heading">Location</p>
+          </div>
+
+          {LOCATION_OPTIONS.map((opt) => {
+            const selected = selection.kind === 'location' && selection.id === opt.id;
+            return (
+              <div
+                key={opt.id}
+                role="option"
+                aria-selected={selected}
+                className={`harness-demo-option harness-demo-option--location${
+                  selected ? ' harness-demo-option--selected' : ''
+                }`}
+              >
                 <span className="harness-demo-option-label">{opt.label}</span>
-                <span className="harness-demo-option-detail">{opt.detail}</span>
-              </span>
-              {selected ? <CheckIcon /> : <span className="harness-demo-check-spacer" aria-hidden />}
-            </div>
-          );
-        })}
-
-        <div className="harness-demo-location-rule" role="presentation">
-          <p className="harness-demo-location-heading">Location</p>
+                {selected ? <CheckIcon /> : <span className="harness-demo-check-spacer" aria-hidden />}
+              </div>
+            );
+          })}
         </div>
-
-        {LOCATION_OPTIONS.map((opt) => {
-          const selected = selection.kind === 'location' && selection.id === opt.id;
-          return (
-            <div
-              key={opt.id}
-              role="option"
-              aria-selected={selected}
-              className={`harness-demo-option harness-demo-option--location${
-                selected ? ' harness-demo-option--selected' : ''
-              }`}
-            >
-              <span className="harness-demo-option-label">{opt.label}</span>
-              {selected ? <CheckIcon /> : <span className="harness-demo-check-spacer" aria-hidden />}
-            </div>
-          );
-        })}
       </div>
     </div>
   );
