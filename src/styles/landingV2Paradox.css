@@ -5352,6 +5352,11 @@
   text-wrap: balance;
 }
 
+.harness-mkt-headline-accent {
+  display: block;
+  color: #e11d48;
+}
+
 .harness-mkt-support {
   margin: 0.95rem 0 0;
   max-width: 26rem;

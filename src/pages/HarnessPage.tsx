@@ -116,6 +116,7 @@ export function HarnessPage() {
               <p className="harness-mkt-brand">Harness</p>
             </div>
             <h1 className="harness-mkt-headline">
+              <span className="harness-mkt-headline-accent">Reduce AI slop.</span>
               Choose the context behind the answer.
             </h1>
             <p className="harness-mkt-support">
