@@ -106,7 +106,7 @@ export function HitsPage() {
         <section className="hits-mkt-hero" aria-label="HITS">
           <div className="hits-mkt-hero-copy">
             <p className="hits-mkt-brand">HITS</p>
-            <h1 className="hits-mkt-headline">Google Analytics for AI.</h1>
+            <h1 className="hits-mkt-headline">The Google Analytics for AI.</h1>
             <p className="hits-mkt-support">
               HITS gives you the tools to understand discovery on the AI web — and improve how
               people, search, and agents find your business.
