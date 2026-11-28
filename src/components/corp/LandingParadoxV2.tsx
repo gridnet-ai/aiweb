@@ -479,15 +479,6 @@ function LandingSolution() {
             alt="MacBook showing AIWEB Browser with AIWEB Phone dialer open beside a chat workspace."
           />
         </span>
-        <figcaption className="prosper-solution-biz-visual-label">
-          <img
-            className="prosper-solution-biz-visual-label-icon"
-            src="/brand/browser/icon/aiweb-browser-mark.png"
-            alt=""
-            aria-hidden
-          />
-          <span>AI Web Browser</span>
-        </figcaption>
       </figure>
     </section>
   );
