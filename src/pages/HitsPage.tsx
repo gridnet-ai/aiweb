@@ -142,7 +142,7 @@ export function HitsPage() {
                   />
                 </svg>
               </span>
-              <span className="hits-mkt-define-tagline">HITS — Google Analytics for AI.</span>
+              <span className="hits-mkt-define-tagline">HITS</span>
             </div>
             <p className="prosper-solution-biz-definition hits-mkt-definition">
               <span className="prosper-solution-biz-definition-term">HITS</span>
