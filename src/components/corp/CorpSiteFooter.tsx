@@ -3,9 +3,9 @@ import { CORP_CONTACTS, SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import {
   BROWSER_PATH,
   CORP_NAV_LINKS,
+  HITS_PATH,
   HOME_PATH,
   PAGE_PATH,
-  PHONE_HITS_URL,
   PHONE_PATH,
   PLUGIN_PATH,
   PRIVACY_PATH,
@@ -83,7 +83,7 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
                   <Link to={PAGE_PATH}>Page</Link>
                 </li>
                 <li>
-                  <a href={PHONE_HITS_URL}>HITS</a>
+                  <Link to={HITS_PATH}>HITS</Link>
                 </li>
                 <li>
                   <Link to={PLUGIN_PATH}>Plugin</Link>

@@ -6,10 +6,10 @@ import {
   BROWSER_DOWNLOAD_URL,
   BROWSER_PATH,
   GEEKDOM_PATH,
+  HITS_PATH,
   HOME_PATH,
   PAGE_PATH,
   PHONE_ANDROID_PATH,
-  PHONE_HITS_URL,
   PHONE_IOS_PATH,
   PHONE_PATH,
   PHONE_SITE_URL,
@@ -139,10 +139,10 @@ export function LandingNavV2() {
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Page
         </Link>
-        <a className="lv2p-nav-item" href={PHONE_HITS_URL}>
+        <Link className="lv2p-nav-item" to={HITS_PATH} onClick={() => setOpen(false)}>
           <NavHitsIcon />
           HITS
-        </a>
+        </Link>
         <Link className="lv2p-nav-item" to={PLUGIN_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Plugin
@@ -211,10 +211,10 @@ export function LandingNavV2() {
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Page
         </Link>
-        <a className="lv2p-nav-item" href={PHONE_HITS_URL}>
+        <Link className="lv2p-nav-item" to={HITS_PATH}>
           <NavHitsIcon />
           HITS
-        </a>
+        </Link>
         <Link className="lv2p-nav-item" to={PLUGIN_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Plugin

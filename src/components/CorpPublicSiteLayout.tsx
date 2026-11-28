@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import {
   BROWSER_PATH,
   GEEKDOM_PATH,
+  HITS_PATH,
   HOME_PATH,
   PAGE_PATH,
   PHONE_PATH,
@@ -28,6 +29,7 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
     pathname === PLUGIN_PATH ||
     pathname === BROWSER_PATH ||
     pathname === PAGE_PATH ||
+    pathname === HITS_PATH ||
     pathname === GEEKDOM_PATH;
   const isDarkHome = isThemeableHome ? isDark : false;
 
