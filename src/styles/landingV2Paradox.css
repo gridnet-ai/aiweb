@@ -77,6 +77,10 @@
   gap: 0.4rem;
 }
 
+.lv2p-nav-item--icon {
+  gap: 0;
+}
+
 .lv2p-nav-item-icon {
   display: block;
   width: 1.05rem;
