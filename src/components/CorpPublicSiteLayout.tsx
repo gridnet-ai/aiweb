@@ -12,6 +12,7 @@ import {
   PLUGIN_PATH,
   SEARCH_PATH,
 } from '@/lib/corpSiteRoutes';
+import { BrowserLaunchWaitlistProvider } from '@/components/corp/BrowserLaunchWaitlist';
 import { CorpSiteFooter } from '@/components/corp/CorpSiteFooter';
 import { applyLandingTheme, useLandingTheme } from '@/hooks/useLandingTheme';
 import '@/styles/marketing.css';
@@ -50,14 +51,16 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
   }, [isThemeableHome, theme]);
 
   return (
-    <div
-      className={[
-        'marketing-site flex min-h-screen flex-col font-marketing text-marketing-ink',
-        isClassicHome ? 'bg-[var(--pwa-stage-bg,#eceae6)]' : isDarkHome ? 'bg-black' : 'bg-white',
-      ].join(' ')}
-    >
-      <main className="flex min-w-0 flex-1 flex-col overflow-x-clip">{children}</main>
-      <CorpSiteFooter dark={isDarkHome} />
-    </div>
+    <BrowserLaunchWaitlistProvider>
+      <div
+        className={[
+          'marketing-site flex min-h-screen flex-col font-marketing text-marketing-ink',
+          isClassicHome ? 'bg-[var(--pwa-stage-bg,#eceae6)]' : isDarkHome ? 'bg-black' : 'bg-white',
+        ].join(' ')}
+      >
+        <main className="flex min-w-0 flex-1 flex-col overflow-x-clip">{children}</main>
+        <CorpSiteFooter dark={isDarkHome} />
+      </div>
+    </BrowserLaunchWaitlistProvider>
   );
 }

@@ -1,11 +1,17 @@
 /**
- * Local Stripe Checkout API for Vite dev (`npm run dev:api`).
- * Uses Stripe REST (no SDK) so install stays light.
+ * Local API for Vite dev (`npm run dev:api`).
+ * - Legacy Stripe checkout stubs
+ * - Browser launch waitlist via Gmail SMTP (Google App Password)
  */
 import http from 'node:http';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const nodemailer = require('../functions/node_modules/nodemailer');
 
 const PORT = Number(process.env.API_PORT || 8787);
-const SITE_ORIGIN = process.env.SITE_ORIGIN || 'http://localhost:5174';
+const SITE_ORIGIN = process.env.SITE_ORIGIN || 'http://localhost:5173';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const PRICE_BY_PLAN = {
   business_500: process.env.STRIPE_PRICE_BUSINESS_500 || 'price_1USLPKDSe2OspJOfHSKBL8Wb',
@@ -29,6 +35,52 @@ function readBody(req) {
     req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
     req.on('error', reject);
   });
+}
+
+function json(res, status, body) {
+  res.writeHead(status, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(body));
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function sendHtmlEmail({ to, subject, text, html, context }) {
+  const host = (process.env.SMTP_HOST || 'smtp.gmail.com').trim();
+  const user = (process.env.SMTP_USER || '').trim();
+  const pass = process.env.SMTP_PASS || '';
+  const from = (process.env.SMTP_FROM || user || 'support@theaiwebcompany.com').trim();
+  if (!user || !pass) {
+    console.warn('[smtpMail] SMTP not configured — skipping email.', { context, to });
+    return { sent: false, reason: 'smtp_unconfigured' };
+  }
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+  });
+  try {
+    await transporter.sendMail({
+      from: `AIWEB <${from}>`,
+      replyTo: from,
+      to,
+      subject,
+      text,
+      html,
+    });
+    return { sent: true };
+  } catch (err) {
+    console.warn('[smtpMail] send failed', context, err instanceof Error ? err.message : err);
+    return { sent: false, reason: 'smtp_failed' };
+  }
 }
 
 async function createCheckoutSession({ planId, priceId, secret }) {
@@ -61,6 +113,74 @@ async function createCheckoutSession({ planId, priceId, secret }) {
   return data;
 }
 
+async function handleBrowserLaunchWaitlist(body) {
+  const email = String(body.email || '')
+    .trim()
+    .toLowerCase();
+  const source = String(body.source || 'website')
+    .trim()
+    .slice(0, 120);
+  const page = String(body.page || '')
+    .trim()
+    .slice(0, 240);
+
+  if (!email || !EMAIL_RE.test(email)) {
+    return { status: 400, body: { error: 'A valid email is required.' } };
+  }
+
+  const notifyTo = (process.env.SMTP_FROM || 'support@theaiwebcompany.com').trim();
+  const detailLines = [
+    `Email: ${email}`,
+    source ? `Source: ${source}` : '',
+    page ? `Page: ${page}` : '',
+    `When: ${new Date().toISOString()}`,
+  ].filter(Boolean);
+  const text = ['New Browser launch signup.', '', ...detailLines].join('\n');
+  const html = `<p><strong>New Browser launch signup</strong></p><ul>${detailLines
+    .map((line) => `<li>${escapeHtml(line)}</li>`)
+    .join('')}</ul>`;
+
+  const notify = await sendHtmlEmail({
+    to: notifyTo,
+    subject: 'AIWEB Browser launch waitlist',
+    text,
+    html,
+    context: 'browser-launch-waitlist-notify',
+  });
+
+  if (!notify.sent) {
+    return {
+      status: notify.reason === 'smtp_unconfigured' ? 503 : 502,
+      body: {
+        error:
+          notify.reason === 'smtp_unconfigured'
+            ? 'Waitlist email is not configured yet.'
+            : 'Could not send waitlist signup. Try again shortly.',
+      },
+    };
+  }
+
+  void sendHtmlEmail({
+    to: email,
+    subject: 'You’re on the AIWEB Browser launch list',
+    text: [
+      'Thanks for signing up.',
+      '',
+      'We’ll email you when AIWEB Browser is ready to download with a signed installer.',
+      '',
+      '— AIWEB',
+    ].join('\n'),
+    html: [
+      '<p>Thanks for signing up.</p>',
+      '<p>We’ll email you when AIWEB Browser is ready to download with a signed installer.</p>',
+      '<p>— AIWEB</p>',
+    ].join(''),
+    context: 'browser-launch-waitlist-confirm',
+  });
+
+  return { status: 200, body: { ok: true } };
+}
+
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', SITE_ORIGIN);
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -73,6 +193,20 @@ const server = http.createServer(async (req, res) => {
   }
 
   const url = new URL(req.url || '/', `http://localhost:${PORT}`);
+
+  if (req.method === 'POST' && url.pathname === '/api/browser-launch-waitlist') {
+    try {
+      const raw = await readBody(req);
+      const body = raw ? JSON.parse(raw) : {};
+      const result = await handleBrowserLaunchWaitlist(body);
+      json(res, result.status, result.body);
+    } catch (err) {
+      console.error(err);
+      json(res, 500, { error: err instanceof Error ? err.message : 'Waitlist failed' });
+    }
+    return;
+  }
+
   if (req.method === 'POST' && url.pathname === '/api/create-checkout-session') {
     try {
       const raw = await readBody(req);
@@ -82,31 +216,26 @@ const server = http.createServer(async (req, res) => {
       const secret = process.env.STRIPE_SECRET_KEY;
 
       if (!secret) {
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'STRIPE_SECRET_KEY is not set' }));
+        json(res, 500, { error: 'STRIPE_SECRET_KEY is not set' });
         return;
       }
       if (!priceId) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Unknown plan or missing STRIPE_PRICE_* env' }));
+        json(res, 400, { error: 'Unknown plan or missing STRIPE_PRICE_* env' });
         return;
       }
 
       const session = await createCheckoutSession({ planId, priceId, secret });
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ url: session.url }));
+      json(res, 200, { url: session.url });
     } catch (err) {
       console.error(err);
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: err instanceof Error ? err.message : 'Checkout failed' }));
+      json(res, 500, { error: err instanceof Error ? err.message : 'Checkout failed' });
     }
     return;
   }
 
-  res.writeHead(404, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({ error: 'Not found' }));
+  json(res, 404, { error: 'Not found' });
 });
 
 server.listen(PORT, () => {
-  console.log(`Stripe API listening on http://localhost:${PORT}`);
+  console.log(`Corp API listening on http://localhost:${PORT}`);
 });

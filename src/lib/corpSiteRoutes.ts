@@ -35,6 +35,7 @@ export const BROWSER_PATH = '/browser';
 /**
  * Windows installer zip on this site (`public/downloads/`).
  * Preferred `.exe` path needs Firebase Blaze — Spark forbids hosting executables.
+ * Until code signing ships, CTAs open the launch waitlist (`BROWSER_DOWNLOAD_LIVE`).
  */
 export const BROWSER_DOWNLOAD_URL =
   'https://www.theaiwebcompany.com/downloads/AIWEB-Browser-Setup-win-x64.zip';

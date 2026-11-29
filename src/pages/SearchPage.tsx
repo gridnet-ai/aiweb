@@ -1,7 +1,8 @@
+import { BrowserDownloadCta } from '@/components/corp/BrowserLaunchWaitlist';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { useLandingTheme } from '@/hooks/useLandingTheme';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
-import { BROWSER_DOWNLOAD_URL, BROWSER_PATH, SEARCH_PATH } from '@/lib/corpSiteRoutes';
+import { BROWSER_PATH, SEARCH_PATH } from '@/lib/corpSiteRoutes';
 import { Link } from 'react-router-dom';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
@@ -109,13 +110,9 @@ export function SearchPage() {
               videos, and follow-up paths — formally Big Search, now live in the AIWEB Browser.
             </p>
             <div className="search-mkt-cta-row">
-              <a
-                className="search-mkt-download"
-                href={BROWSER_DOWNLOAD_URL}
-                download="AIWEB-Browser-Setup-win-x64.zip"
-              >
+              <BrowserDownloadCta className="search-mkt-download" source="search-hero">
                 Get the AIWEB Browser
-              </a>
+              </BrowserDownloadCta>
               <a className="search-mkt-inpage" href="#search-how">
                 See how it works
               </a>
@@ -169,13 +166,9 @@ export function SearchPage() {
             with the next useful question.
           </p>
           <div className="search-mkt-cta-row search-mkt-cta-row--center">
-            <a
-              className="search-mkt-download"
-              href={BROWSER_DOWNLOAD_URL}
-              download="AIWEB-Browser-Setup-win-x64.zip"
-            >
+            <BrowserDownloadCta className="search-mkt-download" source="search-close">
               Get the AIWEB Browser
-            </a>
+            </BrowserDownloadCta>
             <Link className="search-mkt-inpage" to={BROWSER_PATH}>
               Explore AIWEB Browser
             </Link>

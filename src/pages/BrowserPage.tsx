@@ -1,11 +1,11 @@
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
+import { BrowserDownloadCta } from '@/components/corp/BrowserLaunchWaitlist';
 import { HarnessMark } from '@/components/corp/HarnessMark';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { useLandingTheme } from '@/hooks/useLandingTheme';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
 import {
   AIWH_PATH,
-  BROWSER_DOWNLOAD_URL,
   BROWSER_PATH,
   HARNESS_PATH,
   HITS_PATH,
@@ -158,13 +158,9 @@ export function BrowserPage() {
               Pages and HITS for the AI web every business needs.
             </p>
             <div className="browser-mkt-cta-row">
-              <a
-                className="browser-mkt-download"
-                href={BROWSER_DOWNLOAD_URL}
-                download="AIWEB-Browser-Setup-win-x64.zip"
-              >
+              <BrowserDownloadCta className="browser-mkt-download" source="browser-hero">
                 Download
-              </a>
+              </BrowserDownloadCta>
               <a className="browser-mkt-inpage" href="#browser-harness">
                 See Harness
               </a>
@@ -276,13 +272,9 @@ export function BrowserPage() {
             Harness is the switch. aiWh is the meter. Download AIWEB Browser and make AI super
             practical.
           </p>
-          <a
-            className="browser-mkt-download"
-            href={BROWSER_DOWNLOAD_URL}
-            download="AIWEB-Browser-Setup-win-x64.zip"
-          >
+          <BrowserDownloadCta className="browser-mkt-download" source="browser-close">
             Download
-          </a>
+          </BrowserDownloadCta>
         </section>
       </main>
     </div>

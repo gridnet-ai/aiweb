@@ -19,12 +19,23 @@ import {
   SEARCH_PATH,
 } from '@/lib/corpSiteRoutes';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
+import { useBrowserDownloadAction } from '@/components/corp/BrowserLaunchWaitlist';
 import { HarnessMark } from '@/components/corp/HarnessMark';
+import { BROWSER_DOWNLOAD_LIVE } from '@/lib/browserLaunchWaitlist';
 import {
   detectPhonePlatform,
   phoneDownloadTarget,
 } from '@/lib/detectPhonePlatform';
 import { trackPhoneInstallEvent } from '@/lib/phoneInstallAnalytics';
+
+const BROWSER_WAITLIST_NAV_PATHS = new Set([
+  BROWSER_PATH,
+  SEARCH_PATH,
+  PAGE_PATH,
+  HITS_PATH,
+  AIWH_PATH,
+  HARNESS_PATH,
+]);
 
 export const AGENCY_PILOT_HREF =
   'mailto:support@theaiwebcompany.com?subject=Agency%20pilot%20application';
@@ -74,6 +85,7 @@ export function LandingNavV2() {
   const location = useLocation();
   const drawerId = useId();
   const { isLight, toggle } = useLandingTheme();
+  const openBrowserWaitlist = useBrowserDownloadAction('nav-download');
   const [downloadHref, setDownloadHref] = useState(
     () => phoneDownloadTarget('other').href,
   );
@@ -93,15 +105,17 @@ export function LandingNavV2() {
     applyLandingTheme(isLight ? 'light' : 'dark');
   }, [isLight, themeable]);
 
-  const onBrowserPage = location.pathname === BROWSER_PATH;
+  const onBrowserFamilyPage = BROWSER_WAITLIST_NAV_PATHS.has(location.pathname);
 
   useEffect(() => {
-    if (onBrowserPage) {
-      setDownloadHref(BROWSER_DOWNLOAD_URL);
+    if (onBrowserFamilyPage) {
+      setDownloadHref(
+        BROWSER_DOWNLOAD_LIVE ? BROWSER_DOWNLOAD_URL : '#browser-launch-waitlist',
+      );
       return;
     }
     setDownloadHref(phoneDownloadTarget(detectPhonePlatform()).href);
-  }, [onBrowserPage]);
+  }, [onBrowserFamilyPage]);
 
   useEffect(() => {
     setOpen(false);
@@ -269,10 +283,20 @@ export function LandingNavV2() {
         <a
           className="lv2p-nav-try"
           href={downloadHref}
-          aria-label={onBrowserPage ? 'Download AIWEB Browser' : 'Download the app'}
-          download={onBrowserPage ? 'AIWEB-Browser-Setup-win-x64.zip' : undefined}
+          aria-label={
+            onBrowserFamilyPage ? 'Get notified about AIWEB Browser' : 'Download the app'
+          }
+          aria-haspopup={onBrowserFamilyPage && !BROWSER_DOWNLOAD_LIVE ? 'dialog' : undefined}
+          download={
+            onBrowserFamilyPage && BROWSER_DOWNLOAD_LIVE
+              ? 'AIWEB-Browser-Setup-win-x64.zip'
+              : undefined
+          }
           onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-            if (onBrowserPage) return;
+            if (onBrowserFamilyPage) {
+              if (!BROWSER_DOWNLOAD_LIVE) openBrowserWaitlist(event);
+              return;
+            }
             const target = phoneDownloadTarget(detectPhonePlatform());
             trackPhoneInstallEvent({
               event: 'phone_install_download_click',

@@ -5,9 +5,14 @@
  * Live Stripe URL (hostname on this site): POST /api/stripe/webhook
  * Forwards the raw Stripe payload to Publisher, which verifies the signature
  * and writes plan status. Corporate Firebase is Spark and cannot hold Stripe secrets.
+ *
+ * Browser launch waitlist: POST /api/browser-launch-waitlist
+ * Notifies support@ via Gmail SMTP (Google App Password) until the signed
+ * Browser installer is public.
  */
 import { onRequest } from 'firebase-functions/v2/https';
 import { defineString } from 'firebase-functions/params';
+import { sendHtmlEmail, smtpFrom } from './lib/smtpMail';
 
 const siteOrigin = defineString('SITE_ORIGIN', {
   default: 'https://www.theaiwebcompany.com',
@@ -17,12 +22,107 @@ const publisherWebhook = defineString('PUBLISHER_STRIPE_WEBHOOK_URL', {
   default: 'https://publisher.theaiwebcompany.com/api/stripe/webhook',
 });
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function isStripeWebhookPath(path: string): boolean {
   return (
     path === '/api/stripe/webhook' ||
     path === '/stripe/webhook' ||
     path.endsWith('/api/stripe/webhook')
   );
+}
+
+function isWaitlistPath(path: string): boolean {
+  return (
+    path === '/api/browser-launch-waitlist' ||
+    path === '/browser-launch-waitlist' ||
+    path.endsWith('/api/browser-launch-waitlist')
+  );
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function handleBrowserLaunchWaitlist(
+  req: { body?: unknown },
+  res: {
+    status: (code: number) => { json: (body: unknown) => void };
+  },
+): Promise<void> {
+  const body =
+    req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+  const email = String(body.email ?? '')
+    .trim()
+    .toLowerCase();
+  const source = String(body.source ?? 'website')
+    .trim()
+    .slice(0, 120);
+  const page = String(body.page ?? '')
+    .trim()
+    .slice(0, 240);
+
+  if (!email || !EMAIL_RE.test(email)) {
+    res.status(400).json({ error: 'A valid email is required.' });
+    return;
+  }
+
+  const notifyTo = (smtpFrom.value().trim() || 'support@theaiwebcompany.com').trim();
+  const subject = 'AIWEB Browser launch waitlist';
+  const detailLines = [
+    `Email: ${email}`,
+    source ? `Source: ${source}` : '',
+    page ? `Page: ${page}` : '',
+    `When: ${new Date().toISOString()}`,
+  ].filter(Boolean);
+  const text = ['New Browser launch signup.', '', ...detailLines].join('\n');
+  const html = `<p><strong>New Browser launch signup</strong></p><ul>${detailLines
+    .map((line) => `<li>${escapeHtml(line)}</li>`)
+    .join('')}</ul>`;
+
+  const notify = await sendHtmlEmail({
+    to: notifyTo,
+    subject,
+    text,
+    html,
+    context: 'browser-launch-waitlist-notify',
+  });
+
+  if (!notify.sent) {
+    const status = notify.reason === 'smtp_unconfigured' ? 503 : 502;
+    res.status(status).json({
+      error:
+        notify.reason === 'smtp_unconfigured'
+          ? 'Waitlist email is not configured yet.'
+          : 'Could not send waitlist signup. Try again shortly.',
+    });
+    return;
+  }
+
+  // Best-effort confirmation to the subscriber — signup already recorded via support inbox.
+  void sendHtmlEmail({
+    to: email,
+    subject: 'You’re on the AIWEB Browser launch list',
+    text: [
+      'Thanks for signing up.',
+      '',
+      'We’ll email you when AIWEB Browser is ready to download with a signed installer.',
+      '',
+      '— AIWEB',
+    ].join('\n'),
+    html: [
+      '<p>Thanks for signing up.</p>',
+      '<p>We’ll email you when AIWEB Browser is ready to download with a signed installer.</p>',
+      '<p>— AIWEB</p>',
+    ].join(''),
+    context: 'browser-launch-waitlist-confirm',
+  });
+
+  res.status(200).json({ ok: true });
 }
 
 export const api = onRequest(
@@ -80,6 +180,11 @@ export const api = onRequest(
 
     if (req.method === 'OPTIONS') {
       res.status(204).send('');
+      return;
+    }
+
+    if (req.method === 'POST' && isWaitlistPath(path)) {
+      await handleBrowserLaunchWaitlist(req, res);
       return;
     }
 

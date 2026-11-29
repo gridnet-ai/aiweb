@@ -1,7 +1,8 @@
+import { BrowserDownloadCta } from '@/components/corp/BrowserLaunchWaitlist';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { useLandingTheme } from '@/hooks/useLandingTheme';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
-import { BROWSER_DOWNLOAD_URL, BROWSER_PATH, PAGE_PATH } from '@/lib/corpSiteRoutes';
+import { BROWSER_PATH, PAGE_PATH } from '@/lib/corpSiteRoutes';
 import { Link } from 'react-router-dom';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
@@ -125,13 +126,9 @@ export function AiwebPageProductPage() {
               next actions in one place. Pages is the blue toolbar button that opens the Publisher.
             </p>
             <div className="page-mkt-cta-row">
-              <a
-                className="page-mkt-download"
-                href={BROWSER_DOWNLOAD_URL}
-                download="AIWEB-Browser-Setup-win-x64.zip"
-              >
+              <BrowserDownloadCta className="page-mkt-download" source="page-hero">
                 Open AIWEB Browser
-              </a>
+              </BrowserDownloadCta>
               <a className="page-mkt-inpage" href="#page-how">
                 Explore the Publisher
               </a>
@@ -186,13 +183,9 @@ export function AiwebPageProductPage() {
             AIWEB Browser.
           </p>
           <div className="page-mkt-cta-row page-mkt-cta-row--center">
-            <a
-              className="page-mkt-download"
-              href={BROWSER_DOWNLOAD_URL}
-              download="AIWEB-Browser-Setup-win-x64.zip"
-            >
+            <BrowserDownloadCta className="page-mkt-download" source="page-close">
               Open AIWEB Browser
-            </a>
+            </BrowserDownloadCta>
             <Link className="page-mkt-inpage" to={BROWSER_PATH}>
               Explore AIWEB Browser
             </Link>
