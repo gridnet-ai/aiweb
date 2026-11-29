@@ -4816,6 +4816,33 @@
   animation: aiwh-mkt-rise 0.7s ease-out both;
 }
 
+/* Homepage embed: hold entrance until the section scrolls into view */
+.lv2p .aiwh-mkt-hero .aiwh-mkt-hero-copy,
+.lv2p .aiwh-mkt-hero .aiwh-mkt-hero-visual {
+  animation: none;
+  opacity: 0;
+  transform: translateY(1.1rem);
+}
+
+.lv2p .aiwh-mkt-hero.is-inview .aiwh-mkt-hero-copy {
+  animation: aiwh-mkt-rise 0.7s ease-out both;
+}
+
+.lv2p .aiwh-mkt-hero.is-inview .aiwh-mkt-hero-visual {
+  animation: aiwh-mkt-drift 0.85s ease-out 0.08s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv2p .aiwh-mkt-hero .aiwh-mkt-hero-copy,
+  .lv2p .aiwh-mkt-hero .aiwh-mkt-hero-visual,
+  .lv2p .aiwh-mkt-hero.is-inview .aiwh-mkt-hero-copy,
+  .lv2p .aiwh-mkt-hero.is-inview .aiwh-mkt-hero-visual {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .aiwh-mkt-brand-row {
   display: inline-flex;
   align-items: center;
@@ -4881,6 +4908,10 @@
   content: '↓';
   font-size: 0.9em;
   line-height: 1;
+}
+
+.aiwh-mkt-inpage--page::after {
+  content: '→';
 }
 
 .aiwh-mkt-inpage:hover {

@@ -16,11 +16,12 @@ import { CHATGPT_AIWEB_PLUGIN_HREF } from '@/components/corp/LandingNavV2';
 import { PhoneInstallCards } from '@/components/corp/PhoneInstallCards';
 import { businessCheckoutUrl } from '@/lib/stripeCheckout';
 import { PublisherPricingTable } from '@/components/corp/PublisherPricingTable';
-import { PRIVACY_PATH, TERMS_PATH, OS_PATH, PHONE_CHECKOUT_URL } from '@/lib/corpSiteRoutes';
+import { PRIVACY_PATH, TERMS_PATH, OS_PATH, PHONE_CHECKOUT_URL, AIWH_PATH } from '@/lib/corpSiteRoutes';
 import { SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { AIWEB_AI_NUMBER_EXAMPLE, AIWEB_CALL_FAQS } from '@/lib/siteSeo';
 import { WelcomeCloudCarousel } from '@/components/WelcomeCloudCarousel';
 import { HowItWorksLoopDiagram } from '@/components/HowItWorksLoopDiagram';
+import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
 import '@/pitchdeck/prosper.css';
 
 const LANDING_HIW_STEPS = [
@@ -528,6 +529,92 @@ function LandingHitsProduct() {
         </span>
       </figure>
     </section>
+  );
+}
+
+function LandingAiWhProduct() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [meterValue, setMeterValue] = useState(0);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    const target = 26;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setMeterValue(target);
+      return;
+    }
+    let frame = 0;
+    const duration = 1400;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setMeterValue(target * eased);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView]);
+
+  return (
+    <div className="aiwh-mkt">
+      <section
+        ref={sectionRef}
+        id="aiwh"
+        className={`aiwh-mkt-hero${inView ? ' is-inview' : ''}`}
+        aria-label="aiWh"
+      >
+        <div className="aiwh-mkt-hero-copy">
+          <div className="aiwh-mkt-brand-row">
+            <AiWhMeterIcon
+              className="aiwh-mkt-brand-meter"
+              value={meterValue}
+              max={50}
+              size={56}
+            />
+            <p className="aiwh-mkt-brand">aiWh</p>
+          </div>
+          <h2 className="aiwh-mkt-headline">
+            AI is becoming a utility.
+            <br />
+            We built the meter for AI.
+          </h2>
+          <p className="aiwh-mkt-support">Your home or business on one meter.</p>
+          <div className="aiwh-mkt-cta-row">
+            <Link className="aiwh-mkt-inpage aiwh-mkt-inpage--page" to={AIWH_PATH}>
+              Learn more
+            </Link>
+          </div>
+        </div>
+
+        <figure className="aiwh-mkt-hero-visual">
+          <img
+            src="/brand/aiwh/aiwh-hero-macbook.png"
+            alt="MacBook showing AIWEB Browser with the aiWh meter and This session shortcuts."
+          />
+        </figure>
+      </section>
+    </div>
   );
 }
 
@@ -1492,6 +1579,7 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
       <LandingDiffusionGap />
       <LandingSolution />
       <LandingHitsProduct />
+      <LandingAiWhProduct />
       <LandingHowItWorks />
       <LandingAudiences />
       <section id="hero" className="lv2p-hero">
