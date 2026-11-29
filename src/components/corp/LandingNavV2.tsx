@@ -154,13 +154,13 @@ export function LandingNavV2() {
         aria-label="Menu"
         aria-hidden={!open}
       >
-        <Link className="lv2p-nav-item" to={PHONE_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Phone
-        </Link>
         <Link className="lv2p-nav-item" to={BROWSER_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser
+        </Link>
+        <Link className="lv2p-nav-item" to={PHONE_PATH} onClick={() => setOpen(false)}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          Phone
         </Link>
         <Link className="lv2p-nav-item" to={SEARCH_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
@@ -234,13 +234,13 @@ export function LandingNavV2() {
         />
       </Link>
       <nav className="lv2p-nav-links" aria-label="Landing">
-        <Link className="lv2p-nav-item" to={PHONE_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Phone
-        </Link>
         <Link className="lv2p-nav-item" to={BROWSER_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser
+        </Link>
+        <Link className="lv2p-nav-item" to={PHONE_PATH}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          Phone
         </Link>
         <Link className="lv2p-nav-item" to={SEARCH_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
