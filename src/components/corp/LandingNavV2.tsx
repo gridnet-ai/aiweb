@@ -186,21 +186,13 @@ export function LandingNavV2() {
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Plugin
         </Link>
-        <Link
-          className="lv2p-nav-item lv2p-nav-item--icon"
-          to={PHONE_IOS_PATH}
-          aria-label="iOS"
-          onClick={() => setOpen(false)}
-        >
+        <Link className="lv2p-nav-item" to={PHONE_IOS_PATH} onClick={() => setOpen(false)}>
           <NavAppleIcon />
+          iOS
         </Link>
-        <Link
-          className="lv2p-nav-item lv2p-nav-item--icon"
-          to={PHONE_ANDROID_PATH}
-          aria-label="Android"
-          onClick={() => setOpen(false)}
-        >
+        <Link className="lv2p-nav-item" to={PHONE_ANDROID_PATH} onClick={() => setOpen(false)}>
           <NavAndroidIcon />
+          Android
         </Link>
 
         {themeable ? (
