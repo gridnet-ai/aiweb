@@ -7347,12 +7347,22 @@
 }
 
 .browser-waitlist-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0 0 0.35rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.72;
+}
+
+.browser-waitlist-eyebrow-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .browser-waitlist-dialog h2 {

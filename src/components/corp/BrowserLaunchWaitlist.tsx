@@ -155,18 +155,25 @@ export function BrowserLaunchWaitlistProvider({ children }: { children: ReactNod
               {status === 'done' ? (
                 <div className="browser-waitlist-done">
                   <h2 id={titleId}>You’re on the list</h2>
-                  <p>We’ll email you when AIWEB Browser launches with a signed installer.</p>
+                  <p>We’ll email you when AIWEB Browser download opens.</p>
                   <button type="button" className="browser-waitlist-submit" onClick={close}>
                     Close
                   </button>
                 </div>
               ) : (
                 <>
-                  <p className="browser-waitlist-eyebrow">AIWEB Browser</p>
+                  <p className="browser-waitlist-eyebrow">
+                    <img
+                      className="browser-waitlist-eyebrow-icon"
+                      src="/brand/browser/icon/aiweb-browser-mark.png"
+                      alt=""
+                      aria-hidden
+                    />
+                    <span>Browser</span>
+                  </p>
                   <h2 id={titleId}>Be the first to know when we launch</h2>
                   <p className="browser-waitlist-lede">
-                    The Windows build is ready — we’re finishing code signing. Leave your email and
-                    we’ll notify you the moment download opens.
+                    Leave your email and we’ll notify you the moment download opens.
                   </p>
                   <form className="browser-waitlist-form" onSubmit={onSubmit}>
                     <label className="sr-only" htmlFor={`${titleId}-email`}>

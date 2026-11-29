@@ -106,16 +106,20 @@ export function LandingNavV2() {
   }, [isLight, themeable]);
 
   const onBrowserFamilyPage = BROWSER_WAITLIST_NAV_PATHS.has(location.pathname);
+  /** Until Browser signing ships, every Download CTA opens the launch waitlist. */
+  const useBrowserWaitlist = !BROWSER_DOWNLOAD_LIVE;
 
   useEffect(() => {
+    if (useBrowserWaitlist) {
+      setDownloadHref('#browser-launch-waitlist');
+      return;
+    }
     if (onBrowserFamilyPage) {
-      setDownloadHref(
-        BROWSER_DOWNLOAD_LIVE ? BROWSER_DOWNLOAD_URL : '#browser-launch-waitlist',
-      );
+      setDownloadHref(BROWSER_DOWNLOAD_URL);
       return;
     }
     setDownloadHref(phoneDownloadTarget(detectPhonePlatform()).href);
-  }, [onBrowserFamilyPage]);
+  }, [onBrowserFamilyPage, useBrowserWaitlist]);
 
   useEffect(() => {
     setOpen(false);
@@ -284,19 +288,24 @@ export function LandingNavV2() {
           className="lv2p-nav-try"
           href={downloadHref}
           aria-label={
-            onBrowserFamilyPage ? 'Get notified about AIWEB Browser' : 'Download the app'
+            useBrowserWaitlist
+              ? 'Get notified about AIWEB Browser'
+              : onBrowserFamilyPage
+                ? 'Download AIWEB Browser'
+                : 'Download the app'
           }
-          aria-haspopup={onBrowserFamilyPage && !BROWSER_DOWNLOAD_LIVE ? 'dialog' : undefined}
+          aria-haspopup={useBrowserWaitlist ? 'dialog' : undefined}
           download={
-            onBrowserFamilyPage && BROWSER_DOWNLOAD_LIVE
+            !useBrowserWaitlist && onBrowserFamilyPage
               ? 'AIWEB-Browser-Setup-win-x64.zip'
               : undefined
           }
           onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-            if (onBrowserFamilyPage) {
-              if (!BROWSER_DOWNLOAD_LIVE) openBrowserWaitlist(event);
+            if (useBrowserWaitlist) {
+              openBrowserWaitlist(event);
               return;
             }
+            if (onBrowserFamilyPage) return;
             const target = phoneDownloadTarget(detectPhonePlatform());
             trackPhoneInstallEvent({
               event: 'phone_install_download_click',

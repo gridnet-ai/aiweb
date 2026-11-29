@@ -1,6 +1,9 @@
 import {
   AppWindow,
   Briefcase,
+  Building2,
+  Clapperboard,
+  GraduationCap,
   HeartPulse,
   Home,
   Landmark,
@@ -9,6 +12,7 @@ import {
   Package,
   Scale,
   Shield,
+  ShoppingBag,
   Truck,
   UtensilsCrossed,
   type LucideIcon,
@@ -36,4 +40,8 @@ export const INDUSTRY_VERTICALS: readonly IndustryVertical[] = [
   { id: 'real-estate', label: 'Real Estate', Icon: Home },
   { id: 'restaurant', label: 'Restaurant', Icon: UtensilsCrossed },
   { id: 'marketing', label: 'Marketing', Icon: Megaphone },
+  { id: 'government', label: 'Government', Icon: Building2 },
+  { id: 'education', label: 'Education', Icon: GraduationCap },
+  { id: 'cpg', label: 'CPG', Icon: ShoppingBag },
+  { id: 'creator', label: 'Creator', Icon: Clapperboard },
 ] as const;
