@@ -16,6 +16,7 @@ import {
   PHONE_PATH,
   PHONE_SITE_URL,
   PLUGIN_PATH,
+  SEARCH_PATH,
 } from '@/lib/corpSiteRoutes';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
 import { HarnessMark } from '@/components/corp/HarnessMark';
@@ -80,6 +81,7 @@ export function LandingNavV2() {
     location.pathname === HOME_PATH ||
     location.pathname === PLUGIN_PATH ||
     location.pathname === BROWSER_PATH ||
+    location.pathname === SEARCH_PATH ||
     location.pathname === PAGE_PATH ||
     location.pathname === HITS_PATH ||
     location.pathname === AIWH_PATH ||
@@ -141,6 +143,10 @@ export function LandingNavV2() {
         <Link className="lv2p-nav-item" to={BROWSER_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser
+        </Link>
+        <Link className="lv2p-nav-item" to={SEARCH_PATH} onClick={() => setOpen(false)}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          Search
         </Link>
         <Link className="lv2p-nav-item" to={PAGE_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
@@ -221,6 +227,10 @@ export function LandingNavV2() {
         <Link className="lv2p-nav-item" to={BROWSER_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser
+        </Link>
+        <Link className="lv2p-nav-item" to={SEARCH_PATH}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          Search
         </Link>
         <Link className="lv2p-nav-item" to={PAGE_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />

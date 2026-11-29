@@ -10,6 +10,7 @@ import {
   PAGE_PATH,
   PHONE_PATH,
   PLUGIN_PATH,
+  SEARCH_PATH,
 } from '@/lib/corpSiteRoutes';
 import { CorpSiteFooter } from '@/components/corp/CorpSiteFooter';
 import { applyLandingTheme, useLandingTheme } from '@/hooks/useLandingTheme';
@@ -30,6 +31,7 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
     pathname === PHONE_PATH ||
     pathname === PLUGIN_PATH ||
     pathname === BROWSER_PATH ||
+    pathname === SEARCH_PATH ||
     pathname === PAGE_PATH ||
     pathname === HITS_PATH ||
     pathname === AIWH_PATH ||

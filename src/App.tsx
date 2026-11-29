@@ -30,6 +30,7 @@ import { HomePageV2 } from '@/pages/HomePageV2';
 import { OsPage } from '@/pages/OsPage';
 import { PluginPage } from '@/pages/PluginPage';
 import { BrowserPage } from '@/pages/BrowserPage';
+import { SearchPage } from '@/pages/SearchPage';
 import { AiwebPageProductPage } from '@/pages/AiwebPageProductPage';
 import { HitsPage } from '@/pages/HitsPage';
 import { AiWhPage } from '@/pages/AiWhPage';
@@ -79,6 +80,7 @@ export default function App() {
         <Route path="/os" element={<OsPage />} />
         <Route path="/plugin" element={<PluginPage />} />
         <Route path="/browser" element={<BrowserPage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/page" element={<AiwebPageProductPage />} />
         <Route path="/hits" element={<HitsPage />} />
         <Route path="/aiwh" element={<AiWhPage />} />

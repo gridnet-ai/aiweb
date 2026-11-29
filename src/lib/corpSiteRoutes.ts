@@ -38,6 +38,8 @@ export const BROWSER_PATH = '/browser';
  */
 export const BROWSER_DOWNLOAD_URL =
   'https://www.theaiwebcompany.com/downloads/AIWEB-Browser-Setup-win-x64.zip';
+/** Marketing page for AIWEB Search (Big Search in the Browser). */
+export const SEARCH_PATH = '/search';
 /** Marketing page for AIWEB Page. */
 export const PAGE_PATH = '/page';
 /** Marketing page for aiWh — AI watt-hour meter. */

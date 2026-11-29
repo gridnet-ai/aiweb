@@ -11,6 +11,7 @@ import {
   PHONE_PATH,
   PLUGIN_PATH,
   PRIVACY_PATH,
+  SEARCH_PATH,
   SUPPORT_PATH,
   TERMS_PATH,
 } from '@/lib/corpSiteRoutes';
@@ -80,6 +81,9 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
                 </li>
                 <li>
                   <Link to={BROWSER_PATH}>Browser</Link>
+                </li>
+                <li>
+                  <Link to={SEARCH_PATH}>Search</Link>
                 </li>
                 <li>
                   <Link to={PAGE_PATH}>Page</Link>
