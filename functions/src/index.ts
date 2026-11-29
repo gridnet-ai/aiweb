@@ -104,20 +104,32 @@ async function handleBrowserLaunchWaitlist(
   }
 
   // Best-effort confirmation to the subscriber — signup already recorded via support inbox.
+  const browserUrl = 'https://www.theaiwebcompany.com/browser';
   void sendHtmlEmail({
     to: email,
-    subject: 'You’re on the AIWEB Browser launch list',
+    subject: 'You’re on the list — AIWEB Browser',
     text: [
-      'Thanks for signing up.',
+      'Thanks for joining the AIWEB Browser launch list.',
       '',
-      'We’ll email you when AIWEB Browser is ready to download with a signed installer.',
+      'We’re finishing code signing for the Windows installer. The moment download opens, we’ll email you so you can install with a signed build.',
       '',
-      '— AIWEB',
+      'AIWEB Browser is Google Chrome for AI — Harness for domains, aiWh for metering, Pages and HITS for the AI web.',
+      '',
+      `Learn more: ${browserUrl}`,
+      '',
+      'Questions? Reply to this email or write support@theaiwebcompany.com.',
+      '',
+      '— The AIWEB team',
     ].join('\n'),
     html: [
-      '<p>Thanks for signing up.</p>',
-      '<p>We’ll email you when AIWEB Browser is ready to download with a signed installer.</p>',
-      '<p>— AIWEB</p>',
+      '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:16px;line-height:1.5;color:#14181e;max-width:32rem;">',
+      '<p style="margin:0 0 1rem;">Thanks for joining the <strong>AIWEB Browser</strong> launch list.</p>',
+      '<p style="margin:0 0 1rem;">We’re finishing code signing for the Windows installer. The moment download opens, we’ll email you so you can install with a signed build.</p>',
+      '<p style="margin:0 0 1rem;">AIWEB Browser is Google Chrome for AI — Harness for domains, aiWh for metering, Pages and HITS for the AI web.</p>',
+      `<p style="margin:0 0 1rem;"><a href="${browserUrl}" style="color:#14181e;">See AIWEB Browser</a></p>`,
+      '<p style="margin:0 0 1rem;">Questions? Reply to this email or write <a href="mailto:support@theaiwebcompany.com" style="color:#14181e;">support@theaiwebcompany.com</a>.</p>',
+      '<p style="margin:0;">— The AIWEB team</p>',
+      '</div>',
     ].join(''),
     context: 'browser-launch-waitlist-confirm',
   });
