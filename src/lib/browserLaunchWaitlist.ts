@@ -5,6 +5,9 @@
  */
 export const BROWSER_DOWNLOAD_LIVE = false;
 
+/** Same-origin corp API (`functions` on aiweb-7e40e). Local Vite proxies to `api/dev-server.mjs`. */
+export const BROWSER_LAUNCH_WAITLIST_URL = '/api/browser-launch-waitlist';
+
 export type BrowserLaunchWaitlistPayload = {
   email: string;
   source?: string;
@@ -20,7 +23,7 @@ export async function submitBrowserLaunchWaitlist(
   }
 
   try {
-    const res = await fetch('/api/browser-launch-waitlist', {
+    const res = await fetch(BROWSER_LAUNCH_WAITLIST_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
