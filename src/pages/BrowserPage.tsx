@@ -141,7 +141,7 @@ export function BrowserPage() {
   useMarketingPageSeo({
     title: 'AIWEB Browser — Google Chrome for AI',
     description:
-      'Download AIWEB Browser. Harness switches domains on the browser bar. Meter AI with aiWh. Publish pages, track HITS, and take Calls.',
+      'Super practical AI in a familiar browser — Harness, aiWh, Pages, HITS, and Phone. Be the first to know when AIWEB Browser download opens.',
     canonicalPath: BROWSER_PATH,
   });
 

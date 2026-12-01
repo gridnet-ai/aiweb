@@ -1,8 +1,11 @@
 {
-  "version": "1.2",
-  "product": "AIWEB Phone",
+  "version": "1.3",
+  "product": "AIWEB",
+  "tagline": "AIWEB | Super Practical",
   "organization": "AI Web Company",
-  "summary": "AIWEB Phone gives you an AI Number on the AIWEB. Prompt any AI assistant with @AIWEB and that number (example: @AIWEB AI-123-456-789-000) to send an AIWEB Call — an asynchronous message delivered to AIWEB Phone. Not a telephone call. Starting with ChatGPT, Muse, and assistants broadly.",
+  "summary": "AIWEB builds Super Practical solutions for the agentic web every business needs. AIWEB Browser is Google Chrome for AI — with Harness, aiWh, Pages, HITS, Search, and AIWEB Phone so people and AI assistants can find, open, and Call a business.",
+  "productLoop": "Open AIWEB Browser. Create + publish a Page. People and AI agents find it. Review with HITS and improve.",
+  "phoneLoop": "Get AI Number. Share AI-. Prompt @AIWEB. Receive Calls in Phone.",
   "addressing": {
     "mention": "@AIWEB",
     "publicScheme": "AI",
@@ -12,7 +15,12 @@
     "protocolScheme": "IRL",
     "canonicalPath": "/irl/{digits}",
     "digits": 12,
-    "accepts": ["AI-", "IRL-", "AIS-", "IRLS-"],
+    "accepts": [
+      "AI-",
+      "IRL-",
+      "AIS-",
+      "IRLS-"
+    ],
     "notes": [
       "AI- is the customer-facing AI Number (vanity).",
       "IRL / /irl/{digits} is the underlying routing address for the same twelve digits.",
@@ -41,10 +49,21 @@
     "call": {
       "enabled": true,
       "mode": "asynchronous",
-      "mediaTypes": ["text/plain"],
+      "mediaTypes": [
+        "text/plain"
+      ],
       "requiresUserConfirmation": true,
-      "tools": ["search_directory", "prepare_call", "send_call", "get_receipt"],
-      "not": ["pstn", "sms", "911"]
+      "tools": [
+        "search_directory",
+        "prepare_call",
+        "send_call",
+        "get_receipt"
+      ],
+      "not": [
+        "pstn",
+        "sms",
+        "911"
+      ]
     },
     "phone": {
       "enabled": true,
@@ -61,6 +80,13 @@
   },
   "surfaces": {
     "company": "https://www.theaiwebcompany.com/",
+    "browser": "https://www.theaiwebcompany.com/browser",
+    "search": "https://www.theaiwebcompany.com/search",
+    "page": "https://www.theaiwebcompany.com/page",
+    "hits": "https://www.theaiwebcompany.com/hits",
+    "aiwh": "https://www.theaiwebcompany.com/aiwh",
+    "harness": "https://www.theaiwebcompany.com/harness",
+    "plugin": "https://www.theaiwebcompany.com/plugin",
     "phone": "https://phone.theaiwebcompany.com",
     "mail": "https://phone.theaiwebcompany.com",
     "pricing": "https://www.theaiwebcompany.com/pricing#phone",
@@ -68,10 +94,15 @@
     "llms": "https://www.theaiwebcompany.com/llms.txt"
   },
   "entities": {
+    "browser": "AIWEB Browser: Google Chrome for AI — the familiar browser for the agentic web",
+    "harness": "Harness: domain control on the AIWEB Browser bar (General, Legal, Medical, Jobs, Location)",
+    "aiWh": "aiWh: the AI watt-hour — a simple meter for AI activity",
+    "hits": "HITS: Human and Intelligence Traffic Signals — analytics for the AI web",
+    "search": "AIWEB Search: one practical search across AI models and the web",
     "phone": "AIWEB Phone: product that issues your AI Number after payment",
     "aiNumber": "AI Number: public-facing 12-digit address formatted AI-###-###-###-###",
     "irl": "IRL: underlying routing address (/irl/{digits}); AI- is the customer-facing vanity prefix for the same digits",
-    "page": "AIWEB Page: callable identity",
+    "page": "AIWEB Page: practical page for people and AI — a callable identity",
     "directory": "AIWEB Directory: public discovery layer",
     "call": "AIWEB Call: asynchronous message from an AI assistant to an AIWEB identity — not a PSTN telephone call",
     "mail": "AIWEB Phone inbox: Conversations for inbound Calls (Mail UI parks to Phone)",

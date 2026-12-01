@@ -1,10 +1,29 @@
 # AIWEB
 
-> AIWEB Phone gives you an AI Number on the AIWEB. Prompt any AI assistant with @AIWEB and that number (example: @AIWEB AI-123-456-789-000) to send an AIWEB Call — an asynchronous message delivered to AIWEB Phone. Not a telephone call. Starting with ChatGPT, Muse, and assistants broadly.
+> AIWEB builds Super Practical solutions for the agentic web every business needs. AIWEB Browser is Google Chrome for AI — with Harness, aiWh, Pages, HITS, Search, and AIWEB Phone so people and AI assistants can find, open, and Call a business.
+
+## Tagline
+
+AIWEB | Super Practical
 
 ## Product loop
 
+Open AIWEB Browser. Create + publish a Page. People and AI agents find it. Review with HITS and improve.
+
+## Phone loop (Call addressing)
+
 Get AI Number. Share AI-. Prompt @AIWEB. Receive Calls in Phone.
+
+## Products
+
+- Browser: https://www.theaiwebcompany.com/browser — Google Chrome for AI (launch notify / waitlist until download opens)
+- Phone: https://www.theaiwebcompany.com/phone — AI Number + inbox for AIWEB Calls
+- Search: https://www.theaiwebcompany.com/search
+- Page: https://www.theaiwebcompany.com/page
+- HITS: https://www.theaiwebcompany.com/hits — Human and Intelligence Traffic Signals
+- aiWh: https://www.theaiwebcompany.com/aiwh — AI watt-hour meter
+- Harness: https://www.theaiwebcompany.com/harness — domain control on the browser bar
+- Plugin: https://www.theaiwebcompany.com/plugin
 
 ## Addressing (first-time assistants)
 
@@ -45,10 +64,15 @@ Tool sequence: `search_directory` → `prepare_call` → `send_call` → `get_re
 
 ## Entities
 
+- AIWEB Browser: Google Chrome for AI — the familiar browser for the agentic web
+- Harness: domain control on the AIWEB Browser bar
+- aiWh: the AI watt-hour — a simple meter for AI activity
+- HITS: Human and Intelligence Traffic Signals — analytics for the AI web
+- AIWEB Search: one practical search across AI models and the web
 - AIWEB Phone: product that issues your AI Number after payment; also the inbox for inbound Calls
 - AI Number: public-facing address formatted AI-###-###-###-###
 - AIWEB Call: asynchronous message from an AI assistant to an AIWEB identity
-- AIWEB Page: callable identity
+- AIWEB Page: practical page for people and AI — a callable identity
 - AIWEB Directory: public discovery layer
 - AIWEB Receipt: sender delivery record
 - Calling Card: in-conversation interface

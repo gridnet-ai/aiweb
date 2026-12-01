@@ -2,11 +2,11 @@ import { AI_WEB_COMPANY_BRAND, SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { PHONE_CHECKOUT_URL, PHONE_SITE_URL } from '@/lib/corpSiteRoutes';
 import { AIWEB_MCP_URL } from '@/lib/whitepaperMachine';
 
-export const OG_IMAGE_PATH = '/og-image.png?v=3';
+export const OG_IMAGE_PATH = '/og-image.png?v=4';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_ALT = 'AI Web Company — cloud mark';
+export const OG_IMAGE_ALT = 'AIWEB — Super Practical solutions for the agentic web';
 export const SITE_ICON_PATH = '/icons/favicon-cloud.png';
 
 export const SITE_NAME = AI_WEB_COMPANY_BRAND.name;
@@ -25,21 +25,24 @@ export const AIWEB_IRL_EXAMPLE = AIWEB_AI_NUMBER_EXAMPLE;
 export const AIWEB_IRL_FORMAT = AIWEB_AI_NUMBER_FORMAT;
 
 /**
- * Canonical GEO description — use everywhere (site, ChatGPT listing, docs).
- * Explains Phone + Call so traditional search and first-time assistants understand the network.
+ * Canonical GEO description — company + product suite for search, assistants, and share cards.
  */
 export const SITE_CANONICAL_DESCRIPTION =
-  'AIWEB Phone gives you an AI Number on the AIWEB. Prompt any AI assistant with @AIWEB and that number (example: @AIWEB AI-123-456-789-000) to send an AIWEB Call — an asynchronous message delivered to AIWEB Phone. Not a telephone call. Starting with ChatGPT, Muse, and assistants broadly.';
+  'AIWEB builds Super Practical solutions for the agentic web every business needs. AIWEB Browser is Google Chrome for AI — with Harness, aiWh, Pages, HITS, Search, and AIWEB Phone so people and AI assistants can find, open, and Call a business.';
 
 /** Homepage / default title */
-export const SITE_TAGLINE = 'AIWEB Phone | Your AI phone number';
+export const SITE_TAGLINE = 'AIWEB | Super Practical';
 
 /** Homepage meta description */
 export const SITE_SUBHEADLINE =
-  'Get your AI phone number (AI-###-###-###-###). Just prompt your AI assistant @AIWEB plus the number — example @AIWEB AI-123-456-789-000 — to Call someone. They answer in AIWEB Phone.';
+  'Solutions for the agentic web every business needs. AIWEB Browser, Phone, Pages, HITS, Search, Harness, and aiWh — super practical AI.';
 
-/** Website positioning — product loop */
+/** Website positioning — product loop on the company site */
 export const SITE_PRODUCT_LOOP =
+  'Open AIWEB Browser. Create + publish a Page. People and AI agents find it. Review with HITS and improve.';
+
+/** Phone addressing loop (Call / AEO surfaces). */
+export const SITE_PHONE_LOOP =
   'Get AI Number. Share AI-. Prompt @AIWEB. Receive Calls in Phone.';
 
 export const DEFAULT_PAGE_TITLE = SITE_TAGLINE;
@@ -48,26 +51,22 @@ export const DEFAULT_PAGE_DESCRIPTION = SITE_SUBHEADLINE;
 
 export const DEFAULT_KEYWORDS = [
   'AIWEB',
+  'Super Practical',
+  'AIWEB Browser',
+  'Google Chrome for AI',
+  'agentic web',
   'AIWEB Phone',
+  'AIWEB Search',
+  'AIWEB Page',
+  'HITS',
+  'aiWh',
+  'Harness',
   'AI Number',
-  'AI phone number',
   'AIWEB Call',
-  'AIWEB inbox',
-  'AI-###-###-###-###',
   '@AIWEB',
-  'prompt AIWEB',
-  'Call from ChatGPT',
-  'Call from Muse',
-  'message from AI assistant',
-  'DM for ChatGPT',
-  'AI phone book',
   'AI business directory',
   'callable AIWEB identity',
-  'Voice over AI',
-  'ChatGPT messaging',
-  'become discoverable in AI assistants',
-  'AIWEB Directory',
-  'AIWEB Pages',
+  'ChatGPT',
   'San Antonio AI',
 ].join(', ');
 
@@ -76,10 +75,15 @@ export const DEFAULT_ROBOTS =
 
 /** GEO entity definitions — keep consistent across surfaces. */
 export const AIWEB_ENTITIES = {
+  browser: 'AIWEB Browser: Google Chrome for AI — the familiar browser for the agentic web',
+  harness: 'Harness: domain control on the AIWEB Browser bar (General, Legal, Medical, Jobs, Location)',
+  aiWh: 'aiWh: the AI watt-hour — a simple meter for AI activity',
+  hits: 'HITS: Human and Intelligence Traffic Signals — analytics for the AI web',
+  search: 'AIWEB Search: one practical search across AI models and the web',
   phone: 'AIWEB Phone: product that issues your AI Number after payment',
   aiNumber: 'AI Number: public-facing 12-digit address formatted AI-###-###-###-###',
   irl: 'IRL: underlying routing address (/irl/{digits}); AI- is the customer-facing vanity prefix for the same digits',
-  page: 'AIWEB Page: callable identity',
+  page: 'AIWEB Page: practical page for people and AI — a callable identity',
   directory: 'AIWEB Directory: public discovery layer',
   call: 'AIWEB Call: asynchronous message from an AI assistant to an AIWEB identity — not a PSTN telephone call',
   mail: 'AIWEB Phone inbox: Conversations for inbound Calls (Mail UI parks to Phone)',
@@ -89,9 +93,19 @@ export const AIWEB_ENTITIES = {
 
 /**
  * Homepage FAQ answers for AEO (+ FAQPage schema).
- * Written so first-time assistants and traditional search can learn how Phone works.
+ * Company positioning first; Phone addressing follows for assistants that Call.
  */
 export const AIWEB_CALL_FAQS = [
+  {
+    question: 'What is AIWEB?',
+    answer:
+      'AIWEB builds Super Practical solutions for the agentic web every business needs — AIWEB Browser (Google Chrome for AI), Phone, Pages, HITS, Search, Harness, and aiWh.',
+  },
+  {
+    question: 'What is AIWEB Browser?',
+    answer:
+      'AIWEB Browser is Google Chrome for AI — a familiar browser with Harness for domains, aiWh for metering, Pages for publishing, HITS for analytics, and Search for practical answers. Join the launch list on theaiwebcompany.com to be notified when download opens.',
+  },
   {
     question: 'What is AIWEB Phone?',
     answer:
@@ -138,10 +152,13 @@ export const AIWEB_CALL_FAQS = [
  * Public vanity: AI-###. Canonical route: /irl/{digits}.
  */
 export const AIWEB_VCAP = {
-  version: '1.2',
-  product: 'AIWEB Phone',
+  version: '1.3',
+  product: 'AIWEB',
+  tagline: SITE_TAGLINE,
   organization: SITE_NAME,
   summary: SITE_CANONICAL_DESCRIPTION,
+  productLoop: SITE_PRODUCT_LOOP,
+  phoneLoop: SITE_PHONE_LOOP,
   addressing: {
     mention: '@AIWEB',
     publicScheme: 'AI',
@@ -200,6 +217,13 @@ export const AIWEB_VCAP = {
   },
   surfaces: {
     company: `${SITE_ORIGIN}/`,
+    browser: `${SITE_ORIGIN}/browser`,
+    search: `${SITE_ORIGIN}/search`,
+    page: `${SITE_ORIGIN}/page`,
+    hits: `${SITE_ORIGIN}/hits`,
+    aiwh: `${SITE_ORIGIN}/aiwh`,
+    harness: `${SITE_ORIGIN}/harness`,
+    plugin: `${SITE_ORIGIN}/plugin`,
     phone: PHONE_SITE_URL,
     /** Parks to Phone; kept for older agents that still look for mail. */
     mail: PHONE_SITE_URL,
@@ -258,13 +282,36 @@ export function softwareApplicationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    '@id': `${SITE_ORIGIN}/#aiweb-browser`,
+    name: 'AIWEB Browser',
+    alternateName: ['Google Chrome for AI', 'Super Practical'],
+    applicationCategory: 'BrowserApplication',
+    operatingSystem: 'Windows',
+    url: `${SITE_ORIGIN}/browser`,
+    description:
+      'AIWEB Browser is Google Chrome for AI — Harness for domains, aiWh for metering, Pages, HITS, Search, and Phone. Join the launch list to be notified when download opens.',
+    featureList: [
+      'Familiar browser for the agentic web',
+      'Harness domain control on the browser bar',
+      'aiWh meter for AI activity',
+      'AIWEB Pages, HITS, Search, and Phone',
+    ],
+    creator: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function phoneSoftwareApplicationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
     '@id': `${SITE_ORIGIN}/#aiweb-phone`,
     name: 'AIWEB Phone',
     alternateName: ['AI Number', 'AIWEB Call'],
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
-    url: `${SITE_ORIGIN}/`,
-    description: SITE_CANONICAL_DESCRIPTION,
+    url: `${SITE_ORIGIN}/phone`,
+    description:
+      'AIWEB Phone gives you an AI Number on the AIWEB. Prompt any AI assistant with @AIWEB and that number to send an AIWEB Call — an asynchronous message delivered to AIWEB Phone.',
     featureList: [
       'AI Number on the AIWEB',
       'Call via @AIWEB + AI Number from AI assistants',
@@ -282,6 +329,25 @@ export function softwareApplicationJsonLd() {
         'Monthly AIWEB Phone subscription. AI Number issued after payment. Lookup key aiweb_phone_monthly.',
     },
     creator: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function productSuiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${SITE_ORIGIN}/#product-suite`,
+    name: 'AIWEB Super Practical product suite',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'AIWEB Browser', url: `${SITE_ORIGIN}/browser` },
+      { '@type': 'ListItem', position: 2, name: 'AIWEB Phone', url: `${SITE_ORIGIN}/phone` },
+      { '@type': 'ListItem', position: 3, name: 'AIWEB Search', url: `${SITE_ORIGIN}/search` },
+      { '@type': 'ListItem', position: 4, name: 'AIWEB Page', url: `${SITE_ORIGIN}/page` },
+      { '@type': 'ListItem', position: 5, name: 'HITS', url: `${SITE_ORIGIN}/hits` },
+      { '@type': 'ListItem', position: 6, name: 'aiWh', url: `${SITE_ORIGIN}/aiwh` },
+      { '@type': 'ListItem', position: 7, name: 'Harness', url: `${SITE_ORIGIN}/harness` },
+      { '@type': 'ListItem', position: 8, name: 'Plugin', url: `${SITE_ORIGIN}/plugin` },
+    ],
   };
 }
 
@@ -346,12 +412,14 @@ export function faqPageJsonLd(
   };
 }
 
-/** Homepage JSON-LD graph: Organization + WebSite + SoftwareApplication + HowTo + FAQ. */
+/** Homepage JSON-LD graph: Organization + WebSite + products + HowTo + FAQ. */
 export function homePageJsonLd() {
   return [
     organizationJsonLd(),
     websiteJsonLd(),
     softwareApplicationJsonLd(),
+    phoneSoftwareApplicationJsonLd(),
+    productSuiteJsonLd(),
     howToCallJsonLd(),
     faqPageJsonLd(),
   ];
