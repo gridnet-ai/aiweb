@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
+  AIWA_PATH,
   AIWEB_NETWORK_PATH,
   AIWH_PATH,
   BROWSER_PATH,
@@ -38,6 +39,7 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
     pathname === HITS_PATH ||
     pathname === AIWH_PATH ||
     pathname === AIWEB_NETWORK_PATH ||
+    pathname === AIWA_PATH ||
     pathname === HARNESS_PATH ||
     pathname === GEEKDOM_PATH;
   const isDarkHome = isThemeableHome ? isDark : false;

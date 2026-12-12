@@ -22,6 +22,7 @@ import {
   OS_PATH,
   PHONE_CHECKOUT_URL,
   AIWH_PATH,
+  AIWA_PATH,
   AIWEB_NETWORK_PATH,
   BROWSER_PATH,
   HITS_PATH,
@@ -595,6 +596,32 @@ function HeroCoverBrand() {
             </Link>
           </figure>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function HeroAiwaBrand() {
+  return (
+    <section id="aiwa" className="lv2p-aiwa" aria-label="AI WEB APP">
+      <div className="lv2p-aiwa-brand">
+        <h2 className="lv2p-aiwa-headline">AI WEB APP</h2>
+        <p className="lv2p-aiwa-tagline">
+          Agentic search and maps for the places people ask about.
+        </p>
+      </div>
+      <div className="lv2p-aiwa-visual">
+        <figure className="lv2p-aiwa-phones-wrap">
+          <img
+            className="lv2p-aiwa-phones"
+            src="/corporate/aiwa/aiwa-phones.png"
+            alt="Two phones showing AI WEB APP chat and map navigation for San Antonio."
+          />
+          <Link className="lv2p-aiwa-learn" to={AIWA_PATH}>
+            Learn more
+            <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+          </Link>
+        </figure>
       </div>
     </section>
   );
@@ -1776,6 +1803,7 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
       <NetworkCommunitiesBand />
       <NetworkScopesBand />
       <HeroCoverBrand />
+      <HeroAiwaBrand />
       <LandingDiffusionGap />
       <LandingSolution />
       <LandingHitsProduct />

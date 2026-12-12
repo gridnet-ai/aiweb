@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CORP_CONTACTS, SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import {
+  AIWA_PATH,
   AIWEB_NETWORK_PATH,
   AIWH_PATH,
   BROWSER_PATH,
@@ -85,6 +86,9 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
                 </li>
                 <li>
                   <Link to={BROWSER_PATH}>Browser</Link>
+                </li>
+                <li>
+                  <Link to={AIWA_PATH}>AI WEB APP</Link>
                 </li>
                 <li>
                   <Link to={SEARCH_PATH}>Search</Link>
