@@ -100,7 +100,6 @@ export function LandingNavV2() {
     location.pathname === HITS_PATH ||
     location.pathname === AIWH_PATH ||
     location.pathname === AIWEB_NETWORK_PATH ||
-    location.pathname === AIWA_PATH ||
     location.pathname === HARNESS_PATH ||
     location.pathname === GEEKDOM_PATH;
 

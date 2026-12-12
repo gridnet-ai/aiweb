@@ -1,14 +1,13 @@
-import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
-import { useLandingTheme } from '@/hooks/useLandingTheme';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
-import { AIWA_PATH, HOME_PATH } from '@/lib/corpSiteRoutes';
+import { AIWA_PATH } from '@/lib/corpSiteRoutes';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
 
-export function AiwaPage() {
-  const { isDark } = useLandingTheme();
+const SA_TEXAS_AI_URL = 'https://www.satexasai.com';
 
+export function AiwaPage() {
   useMarketingPageSeo({
     title: 'AI WEB APP — agentic search and maps',
     description:
@@ -17,7 +16,7 @@ export function AiwaPage() {
   });
 
   return (
-    <div className={`landing-v2${isDark ? ' landing-v2--dark' : ''}`}>
+    <div className="landing-v2 landing-v2--dark">
       <LandingNavV2 />
       <main className="aiwa-mkt">
         <section className="aiwa-mkt-hero" aria-label="AI WEB APP">
@@ -37,10 +36,27 @@ export function AiwaPage() {
           </figure>
         </section>
 
-        <section className="aiwa-mkt-close" aria-label="Back to home">
-          <Link className="aiwa-mkt-close-cta" to={HOME_PATH}>
-            Back to home
-          </Link>
+        <section className="aiwa-mkt-live" aria-label="Live in San Antonio">
+          <div className="aiwa-mkt-live-copy">
+            <p className="aiwa-mkt-live-eyebrow">Live product</p>
+            <h2 className="aiwa-mkt-live-title">Try SA Texas AI</h2>
+            <p className="aiwa-mkt-live-support">The AI Agent for San Antonio</p>
+            <a
+              className="aiwa-mkt-live-cta"
+              href={SA_TEXAS_AI_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Check it out
+              <ArrowUpRight size={16} strokeWidth={2.25} aria-hidden />
+            </a>
+          </div>
+          <figure className="aiwa-mkt-live-visual">
+            <img
+              src="/corporate/aiwa/sa-texas-ai-live.jpg"
+              alt="SA Texas AI flyer — Be the local business AI can find, with the San Antonio skyline and product screens."
+            />
+          </figure>
         </section>
       </main>
     </div>

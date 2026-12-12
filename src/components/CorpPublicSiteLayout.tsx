@@ -29,6 +29,7 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
   const { pathname } = useLocation();
   const { theme, isDark } = useLandingTheme();
   const isClassicHome = pathname === '/classic';
+  const isAlwaysDark = pathname === AIWA_PATH;
   const isThemeableHome =
     pathname === HOME_PATH ||
     pathname === PHONE_PATH ||
@@ -39,20 +40,27 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
     pathname === HITS_PATH ||
     pathname === AIWH_PATH ||
     pathname === AIWEB_NETWORK_PATH ||
-    pathname === AIWA_PATH ||
     pathname === HARNESS_PATH ||
     pathname === GEEKDOM_PATH;
-  const isDarkHome = isThemeableHome ? isDark : false;
+  const isDarkHome = isAlwaysDark || (isThemeableHome ? isDark : false);
 
   useEffect(() => {
     document.documentElement.classList.remove('dark');
+    if (isAlwaysDark) {
+      document.documentElement.dataset.landingTheme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+      document.querySelectorAll('.landing-v2').forEach((el) => {
+        el.classList.add('landing-v2--dark');
+      });
+      return;
+    }
     if (isThemeableHome) {
       applyLandingTheme(theme);
       return;
     }
     document.documentElement.style.colorScheme = 'light';
     delete document.documentElement.dataset.landingTheme;
-  }, [isThemeableHome, theme]);
+  }, [isAlwaysDark, isThemeableHome, theme]);
 
   return (
     <BrowserLaunchWaitlistProvider>
