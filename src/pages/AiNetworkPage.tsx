@@ -98,10 +98,6 @@ export function AiNetworkPage() {
           <div className="ain-mkt-band-copy">
             <p className="ain-mkt-band-eyebrow">For enterprise</p>
             <h2 className="ain-mkt-band-title">Your AI network, built around your business.</h2>
-            <p className="ain-mkt-band-body">
-              Bring AI tools and agents into the workflows your organization already runs — with
-              managed operations and metered capacity you can plan around.
-            </p>
             <ul className="ain-mkt-tags">
               <li>Your workflows</li>
               <li>Managed operations</li>
