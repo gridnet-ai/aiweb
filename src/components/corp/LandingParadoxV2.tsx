@@ -607,7 +607,7 @@ function HeroAiwaBrand() {
       <div className="lv2p-aiwa-brand">
         <h2 className="lv2p-aiwa-headline">AI WEB APP</h2>
         <p className="lv2p-aiwa-tagline">
-          Agentic search and maps for the places people ask about.
+          Connect to your AI network. Give your city, business, or community its own AI assistant.
         </p>
       </div>
       <div className="lv2p-aiwa-visual">
