@@ -99,7 +99,6 @@ export function AiwaPage() {
 
             <p className="aiwa-mkt-history-notes">
               <span>1989 Web proposal at CERN</span>
-              <span>2022 ChatGPT introduced</span>
             </p>
           </div>
         </section>
