@@ -185,7 +185,7 @@ const PHONE_FEATURES = [
 ] as const;
 
 const PHONE_COMPATIBLE = [
-  { id: 'chatgpt', label: 'Chat GPT', src: '/images/promo/chatgpt-mark.png' },
+  { id: 'chatgpt', label: 'ChatGPT', src: '/images/promo/chatgpt-mark.png' },
   { id: 'claude', label: 'Claude', src: '/images/promo/claude-mark.png' },
   { id: 'gemini', label: 'Gemini', src: '/images/promo/gemini-mark.png' },
   { id: 'grok', label: 'Grok', src: '/images/demo/workers/grok.png' },
@@ -194,7 +194,7 @@ const PHONE_COMPATIBLE = [
 ] as const;
 
 const SELLER_FEATURES = [
-  'Instant publish to Chat GPT',
+  'Instant publish to ChatGPT',
   'Unlimited AIWEB pages',
   'Unlimited Calling Cards',
   'Direct messaging',

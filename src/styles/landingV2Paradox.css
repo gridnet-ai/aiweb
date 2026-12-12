@@ -841,6 +841,14 @@
   line-height: 1.2;
 }
 
+.lv2p-network-badge--dev {
+  background: #64748b;
+}
+
+.lv2p-network-legend .lv2p-network-badge--dev {
+  background: #64748b;
+}
+
 .lv2p-network-detail {
   position: absolute;
   top: 1.15rem;
@@ -1061,6 +1069,10 @@
     margin-left: auto;
     font-size: 0.62rem;
     background: #16a34a;
+  }
+
+  .lv2p-network-legend .lv2p-network-badge--dev {
+    background: #64748b;
   }
 }
 
@@ -1776,6 +1788,68 @@
   font-size: 1rem;
   font-weight: 750;
   color: var(--ain-ink);
+}
+
+.ain-mkt-faq {
+  width: 100%;
+  padding: clamp(2rem, 5vh, 3.5rem) clamp(1.25rem, 4vw, 2.75rem);
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
+}
+
+.ain-mkt-faq-inner {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+}
+
+.ain-mkt-faq-list {
+  margin: 1.25rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ain-mkt-faq-item {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ain-mkt-faq-item summary {
+  cursor: pointer;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ain-ink, #0a0a0b);
+}
+
+.ain-mkt-faq-item p {
+  margin: 0.55rem 0 0;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #5c6570;
+}
+
+.landing-v2--dark .ain-mkt-faq {
+  background: linear-gradient(180deg, #0b0c0e 0%, #121418 100%);
+}
+
+.landing-v2--dark .ain-mkt-faq-item {
+  background: #16181c;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.landing-v2--dark .ain-mkt-faq-item summary {
+  color: #f4f5f7;
+}
+
+.landing-v2--dark .ain-mkt-faq-item p {
+  color: #aeb4be;
 }
 
 .ain-mkt-close {

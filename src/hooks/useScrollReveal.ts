@@ -13,7 +13,6 @@ import {
   OG_IMAGE_URL,
   OG_IMAGE_WIDTH,
   SITE_CANONICAL_DESCRIPTION,
-  SITE_NAME,
 } from '@/lib/siteSeo';
 import { AIWEB_MCP_URL } from '@/lib/whitepaperMachine';
 
@@ -51,16 +50,22 @@ function upsertMeta(name: string, content: string, property = false): void {
 export function useMarketingPageSeo(opts: {
   title: string;
   description: string;
+  ogTitle?: string;
   ogDescription?: string;
+  twitterTitle?: string;
   twitterDescription?: string;
+  ogSiteName?: string;
   canonicalPath: string;
   keywords?: string;
   robots?: string;
   image?: string;
 }): void {
   const { title, description, canonicalPath, keywords, robots } = opts;
+  const ogTitle = opts.ogTitle ?? title;
   const ogDescription = opts.ogDescription ?? description;
+  const twitterTitle = opts.twitterTitle ?? ogTitle;
   const twitterDescription = opts.twitterDescription ?? description;
+  const ogSiteName = opts.ogSiteName ?? 'AIWEB';
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
   const imageUrl = opts.image
     ? opts.image.startsWith('http')
@@ -88,8 +93,8 @@ export function useMarketingPageSeo(opts: {
     else upsertMeta('description', description);
 
     upsertMeta('og:type', 'website', true);
-    upsertMeta('og:site_name', SITE_NAME, true);
-    upsertMeta('og:title', title, true);
+    upsertMeta('og:site_name', ogSiteName, true);
+    upsertMeta('og:title', ogTitle, true);
     upsertMeta('og:description', ogDescription, true);
     upsertMeta('og:url', canonicalUrl, true);
     upsertMeta('og:image', imageUrl, true);
@@ -99,7 +104,7 @@ export function useMarketingPageSeo(opts: {
     upsertMeta('og:image:height', String(OG_IMAGE_HEIGHT), true);
     upsertMeta('og:image:alt', OG_IMAGE_ALT, true);
     upsertMeta('twitter:card', 'summary_large_image');
-    upsertMeta('twitter:title', title);
+    upsertMeta('twitter:title', twitterTitle);
     upsertMeta('twitter:description', twitterDescription);
     upsertMeta('twitter:image', imageUrl);
     upsertMeta('twitter:image:alt', OG_IMAGE_ALT);
@@ -115,8 +120,11 @@ export function useMarketingPageSeo(opts: {
   }, [
     title,
     description,
+    ogTitle,
     ogDescription,
+    twitterTitle,
     twitterDescription,
+    ogSiteName,
     canonicalUrl,
     keywords,
     robots,

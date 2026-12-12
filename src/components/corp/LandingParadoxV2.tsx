@@ -28,7 +28,7 @@ import {
   HITS_PATH,
 } from '@/lib/corpSiteRoutes';
 import { SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
-import { AIWEB_AI_NUMBER_EXAMPLE, AIWEB_CALL_FAQS } from '@/lib/siteSeo';
+import { AIWEB_AI_NUMBER_EXAMPLE, AIWEB_CALL_FAQS, AIWEB_NETWORK_FAQS } from '@/lib/siteSeo';
 import { WelcomeCloudCarousel } from '@/components/WelcomeCloudCarousel';
 import { HowItWorksLoopDiagram } from '@/components/HowItWorksLoopDiagram';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
@@ -77,12 +77,12 @@ const LANDING_HIW_STEPS = [
 
 type LandingPage = 'home' | 'os' | 'plugin' | 'phone';
 
-const LEAD_TARGETS = ['Chat GPT', 'Muse', 'Claude', 'Grok', 'Anthropic', 'Internet'] as const;
+const LEAD_TARGETS = ['ChatGPT', 'Muse', 'Claude', 'Grok', 'Anthropic', 'Internet'] as const;
 
 const PHONE_HERO_ASSISTANTS = [
   {
     id: 'chatgpt',
-    label: 'Chat GPT',
+    label: 'ChatGPT',
     src: '/images/promo/chatgpt-mark.png',
     srcOnDark: '/images/promo/assistants-on-dark/chatgpt-mark-white.svg',
   },
@@ -406,21 +406,22 @@ const NETWORK_SCOPES = [
     id: 'lan',
     scope: 'Local scope',
     title: 'AI-LAN',
-    detail: 'A building, campus, or similarly contained environment.',
+    detail: 'A building, campus, or similarly contained environment. Pool range is a sizing guideline.',
     poolValue: '<1M',
   },
   {
     id: 'man',
     scope: 'Metropolitan scope',
     title: 'AI-MAN',
-    detail: 'A district, city, or metropolitan network.',
+    detail: 'A district, city, or metropolitan network. Pool range is a sizing guideline.',
     poolValue: '1–50M',
   },
   {
     id: 'wan',
     scope: 'Wide-area scope',
     title: 'AI-WAN',
-    detail: 'A wide-area network or connected network of cities and organizations.',
+    detail:
+      'A wide-area network or connected network of cities and organizations. Pool range is a sizing guideline.',
     poolValue: '50M+',
   },
 ] as const;
@@ -449,6 +450,10 @@ function NetworkEnterpriseBand() {
       <div className="ain-mkt-band-copy">
         <p className="ain-mkt-band-eyebrow">For enterprise</p>
         <h2 className="ain-mkt-band-title">Your AI network, built around your business.</h2>
+        <Link className="ain-mkt-band-cta" to={`${AIWEB_NETWORK_PATH}#enterprise`}>
+          Learn more
+          <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+        </Link>
       </div>
       <figure className="ain-mkt-band-media">
         <img
@@ -470,6 +475,10 @@ function NetworkCommunitiesBand() {
       <div className="ain-mkt-band-copy">
         <p className="ain-mkt-band-eyebrow">For Communities &amp; Gov</p>
         <h2 className="ain-mkt-band-title">Street-smart AI for the place you call home.</h2>
+        <Link className="ain-mkt-band-cta" to={`${AIWEB_NETWORK_PATH}#cities`}>
+          Learn more
+          <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+        </Link>
       </div>
       <figure className="ain-mkt-band-media">
         <img
@@ -1322,7 +1331,7 @@ function CallPrompts() {
     <>
       <h2 className="lv2p-plugin-live">
         <img className="lv2p-start-mark" src="/images/promo/chatgpt-mark.png" alt="" />
-        Plugin live on Chat GPT!
+        Plugin live on ChatGPT!
       </h2>
       <div className="lv2p-call-head">
         <div className="lv2p-call-brand">
@@ -1667,6 +1676,12 @@ function FaqSection() {
     <section id="faq" className="lv2p-block lv2p-faq">
       <h2>Questions about AIWEB</h2>
       <div className="lv2p-faq-list">
+        {AIWEB_NETWORK_FAQS.map((item) => (
+          <details key={item.question} className="lv2p-faq-item">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
         {AIWEB_CALL_FAQS.map((item) => (
           <details key={item.question} className="lv2p-faq-item">
             <summary>{item.question}</summary>

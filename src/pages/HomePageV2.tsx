@@ -13,6 +13,7 @@ import {
   DEFAULT_PAGE_TITLE,
   homePageJsonLd,
   SITE_CANONICAL_DESCRIPTION,
+  SITE_OG_TITLE,
 } from '@/lib/siteSeo';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
@@ -24,7 +25,9 @@ export function HomePageV2() {
   useMarketingPageSeo({
     title: DEFAULT_PAGE_TITLE,
     description: DEFAULT_PAGE_DESCRIPTION,
+    ogTitle: SITE_OG_TITLE,
     ogDescription: SITE_CANONICAL_DESCRIPTION,
+    twitterTitle: SITE_OG_TITLE,
     twitterDescription: SITE_CANONICAL_DESCRIPTION,
     keywords: DEFAULT_KEYWORDS,
     canonicalPath: '/',

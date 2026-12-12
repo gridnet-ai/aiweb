@@ -8,8 +8,9 @@ import {
   AIWA_PATH,
   AIWEB_NETWORK_PATH,
   BROWSER_PATH,
-  PHONE_PATH,
+  HOME_PATH,
 } from '@/lib/corpSiteRoutes';
+import { AIWEB_NETWORK_FAQS } from '@/lib/siteSeo';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
 
@@ -19,21 +20,21 @@ const SCOPES = [
     title: 'AI-LAN',
     place: 'Building / Campus',
     scope: 'Local network scope',
-    pool: 'Below 1M aiWh',
+    pool: 'Below 1M aiWh (sizing guideline)',
   },
   {
     id: 'man',
     title: 'AI-MAN',
     place: 'District / City',
     scope: 'Metropolitan network scope',
-    pool: '1M–50M aiWh',
+    pool: '1M–50M aiWh (sizing guideline)',
   },
   {
     id: 'wan',
     title: 'AI-WAN',
     place: 'Connected network',
     scope: 'Wide-area network scope',
-    pool: 'Above 50M aiWh',
+    pool: 'Above 50M aiWh (sizing guideline)',
   },
 ] as const;
 
@@ -60,9 +61,9 @@ export function AiNetworkPage() {
   const { isDark } = useLandingTheme();
 
   useMarketingPageSeo({
-    title: 'AIWEB — managed AI networks',
+    title: 'AIWEB for Communities & Government | Street-Smart AI for Your City',
     description:
-      'AIWEB deploys managed AI networks for cities and enterprises — coverage you can see, capacity measured in aiWh, with Phone and Browser for the people who use it.',
+      'Street-smart AI for the place you call home. AIWEB deploys Super Practical managed AI networks for cities, districts, and communities—San Antonio node live, metered in aiWh.',
     canonicalPath: AIWEB_NETWORK_PATH,
   });
 
@@ -79,12 +80,20 @@ export function AiNetworkPage() {
             </h1>
             <p className="ain-mkt-support">
               Built for government and business, and for the people and communities they serve.
+              AIWEB is an independent company—not a government service.
+            </p>
+            <p className="ain-mkt-support">
+              <Link to={`${HOME_PATH}#enterprise`}>Enterprise</Link>
+              {' · '}
+              <Link to={AIWA_PATH}>AIWEB App</Link>
+              {' · '}
+              <Link to={`${HOME_PATH}#faq`}>FAQ</Link>
             </p>
           </div>
           <div className="ain-mkt-hero-map">
             <p className="ain-mkt-map-legend" aria-hidden>
               <span className="ain-mkt-map-legend-dot" />
-              AIWEB Node Live
+              San Antonio live
             </p>
             <NetworkCoverageMap showDesktopDetail={false} />
           </div>
@@ -103,8 +112,8 @@ export function AiNetworkPage() {
               <li>Managed operations</li>
               <li>Metered AI use</li>
             </ul>
-            <Link className="ain-mkt-band-cta" to={PHONE_PATH}>
-              Explore the AIWEB app
+            <Link className="ain-mkt-band-cta" to={AIWA_PATH}>
+              Explore the AIWEB App
               <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
             </Link>
           </div>
@@ -122,7 +131,7 @@ export function AiNetworkPage() {
           aria-label="For cities"
         >
           <div className="ain-mkt-band-copy">
-            <p className="ain-mkt-band-eyebrow">For cities</p>
+            <p className="ain-mkt-band-eyebrow">For Communities &amp; Gov</p>
             <h2 className="ain-mkt-band-title">Street-smart AI for the place you call home.</h2>
             <p className="ain-mkt-band-body">
               Stand up local knowledge, resilient civic capacity, and networks that improve as your
@@ -204,6 +213,21 @@ export function AiNetworkPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section id="network-faq" className="ain-mkt-faq" aria-label="AIWEB network questions">
+          <div className="ain-mkt-faq-inner">
+            <p className="ain-mkt-band-eyebrow">Questions</p>
+            <h2 className="ain-mkt-scale-title">AIWEB networks, answered</h2>
+            <div className="ain-mkt-faq-list">
+              {AIWEB_NETWORK_FAQS.map((item) => (
+                <details key={item.question} className="ain-mkt-faq-item">
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

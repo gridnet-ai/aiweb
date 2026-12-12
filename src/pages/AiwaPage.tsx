@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
-import { AIWA_PATH } from '@/lib/corpSiteRoutes';
+import { AIWA_PATH, AIWEB_NETWORK_PATH, HOME_PATH } from '@/lib/corpSiteRoutes';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
 
@@ -9,9 +10,9 @@ const SA_TEXAS_AI_URL = 'https://www.satexasai.com';
 
 export function AiwaPage() {
   useMarketingPageSeo({
-    title: 'AI WEB APP — agentic search and maps',
+    title: 'AIWEB App | Connect to Your AI Network',
     description:
-      'Ask about a place, get grounded answers, and navigate with AI WEB APP — the agentic mobile experience on the AIWEB.',
+      'A Super Practical way to deploy your AI network across mobile and desktop. Connect your city, business, or community to its own AI assistant—San Antonio live at satexasai.com.',
     canonicalPath: AIWA_PATH,
   });
 
@@ -25,6 +26,12 @@ export function AiwaPage() {
             <h1 className="aiwa-mkt-headline">
               A Super Practical way to deploy your AI network across mobile and desktop.
             </h1>
+            <p className="aiwa-mkt-support">
+              Connect to your AI network.{' '}
+              <Link to={AIWEB_NETWORK_PATH}>Managed AI networks</Link>
+              {' · '}
+              <Link to={HOME_PATH}>Home</Link>
+            </p>
           </div>
           <figure className="aiwa-mkt-hero-visual">
             <img

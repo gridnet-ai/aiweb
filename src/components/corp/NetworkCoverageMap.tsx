@@ -8,6 +8,7 @@ export const NETWORK_NODES = [
     x: 8.1,
     y: 38.5,
     labelSide: 'left' as const,
+    status: 'development' as const,
     detail: null as null | { place: string; pool: string },
   },
   {
@@ -16,9 +17,10 @@ export const NETWORK_NODES = [
     x: 51.2,
     y: 72.5,
     labelSide: 'right' as const,
+    status: 'live' as const,
     detail: {
       place: 'District One',
-      pool: '1,000,000 aiWh pool',
+      pool: '1,000,000 aiWh pool guideline',
     },
   },
 ] as const;
@@ -28,6 +30,10 @@ type NetworkCoverageMapProps = {
   showDesktopDetail?: boolean;
   className?: string;
 };
+
+function nodeBadge(status: (typeof NETWORK_NODES)[number]['status']) {
+  return status === 'live' ? 'AIWEB Node Live' : 'In development';
+}
 
 export function NetworkCoverageMap({
   showDesktopDetail = true,
@@ -91,24 +97,29 @@ export function NetworkCoverageMap({
         <img
           className="lv2p-network-map"
           src="/corporate/network/us-map.png"
-          alt="Map of the contiguous United States with AIWEB network nodes."
+          alt="Map of the contiguous United States with AIWEB network nodes. San Antonio is live; San Francisco is in development."
         />
         {NETWORK_NODES.map((node, index) => {
-          const isLive = activeIndex >= index;
+          const isHighlighted = activeIndex >= index;
           const isActive = activeIndex === index;
+          const isLiveNode = node.status === 'live';
           return (
             <div
               key={node.id}
-              className={`lv2p-network-node lv2p-network-node--${node.labelSide}${isLive ? ' is-live' : ''}${isActive ? ' is-active' : ''}`}
+              className={`lv2p-network-node lv2p-network-node--${node.labelSide}${isHighlighted ? ' is-live' : ''}${isActive ? ' is-active' : ''}${isLiveNode ? ' is-live-node' : ' is-dev-node'}`}
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
             >
               <span className="lv2p-network-dot" />
               <span className="lv2p-network-pulse" />
               <div className="lv2p-network-callout lv2p-network-callout--overlay">
                 <span className="lv2p-network-city">{node.city}</span>
-                <span className="lv2p-network-badge">AIWEB Node Live</span>
+                <span
+                  className={`lv2p-network-badge${isLiveNode ? '' : ' lv2p-network-badge--dev'}`}
+                >
+                  {nodeBadge(node.status)}
+                </span>
               </div>
-              {showDesktopDetail && node.detail && showDetail && isLive ? (
+              {showDesktopDetail && node.detail && showDetail && isHighlighted ? (
                 <div className="lv2p-network-detail lv2p-network-detail--overlay">
                   <div className="lv2p-network-detail-row">
                     <AiWhMeterIcon className="lv2p-network-detail-meter" value={26} max={50} size={18} />
@@ -130,7 +141,11 @@ export function NetworkCoverageMap({
             <div className="lv2p-network-legend-body">
               <div className="lv2p-network-legend-callout">
                 <span className="lv2p-network-city">{focusedNode.city}</span>
-                <span className="lv2p-network-badge">AIWEB Node Live</span>
+                <span
+                  className={`lv2p-network-badge${focusedNode.status === 'live' ? '' : ' lv2p-network-badge--dev'}`}
+                >
+                  {nodeBadge(focusedNode.status)}
+                </span>
               </div>
             </div>
           </div>
