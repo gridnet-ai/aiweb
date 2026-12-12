@@ -39,8 +39,12 @@ export function AiWhMeterIcon({
         strokeLinecap="round"
       />
       <g
-        style={{ transition: 'transform 400ms ease-out' }}
-        transform={`rotate(${angle} 12 16.5)`}
+        style={{
+          transformBox: 'view-box',
+          transformOrigin: '12px 16.5px',
+          transform: `rotate(${angle}deg)`,
+          transition: 'transform 70ms linear',
+        }}
       >
         <path
           d="M12 16.5 V10.2"

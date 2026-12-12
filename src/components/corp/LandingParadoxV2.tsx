@@ -481,29 +481,29 @@ function NetworkCommunitiesBand() {
   );
 }
 
-function NetworkScopesBand() {
-  const sectionRef = useRef<HTMLElement | null>(null);
+function useAiWhMeterInView(threshold = 0.35) {
+  const ref = useRef<HTMLElement | null>(null);
   const [meterValue, setMeterValue] = useState(0);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const el = sectionRef.current;
+    const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
+        setInView(Boolean(entry?.isIntersecting));
       },
-      { threshold: 0.25 },
+      { threshold },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView) {
+      setMeterValue(0);
+      return;
+    }
     const target = 26;
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -512,6 +512,7 @@ function NetworkScopesBand() {
       setMeterValue(target);
       return;
     }
+    setMeterValue(0);
     let frame = 0;
     const duration = 1400;
     const start = performance.now();
@@ -525,11 +526,17 @@ function NetworkScopesBand() {
     return () => cancelAnimationFrame(frame);
   }, [inView]);
 
+  return { ref, meterValue, inView };
+}
+
+function NetworkScopesBand() {
+  const { ref: sectionRef, meterValue, inView } = useAiWhMeterInView(0.2);
+
   return (
     <section
       ref={sectionRef}
       id="network-scopes"
-      className="lv2p-scopes"
+      className={`lv2p-scopes${inView ? ' is-inview' : ''}`}
       aria-label="Three network scopes"
     >
       <div className="lv2p-scopes-inner">
@@ -538,12 +545,14 @@ function NetworkScopesBand() {
         <ul className="lv2p-scopes-grid">
           {NETWORK_SCOPES.map((item) => (
             <li key={item.id} className="lv2p-scopes-card">
-              <AiWhMeterIcon
-                className="lv2p-scopes-card-pool-meter"
-                value={meterValue}
-                max={50}
-                size={112}
-              />
+              <span className="lv2p-scopes-card-pool-meter-wrap" aria-hidden>
+                <AiWhMeterIcon
+                  className="lv2p-scopes-card-pool-meter"
+                  value={meterValue}
+                  max={50}
+                  size={112}
+                />
+              </span>
               <p className="lv2p-scopes-card-scope">{item.scope}</p>
               <h3 className="lv2p-scopes-card-title">{item.title}</h3>
               <div className="lv2p-scopes-card-pool">
@@ -749,48 +758,7 @@ function LandingHitsProduct() {
 }
 
 function LandingAiWhProduct() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [meterValue, setMeterValue] = useState(0);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView) return;
-    const target = 26;
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setMeterValue(target);
-      return;
-    }
-    let frame = 0;
-    const duration = 1400;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setMeterValue(target * eased);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView]);
+  const { ref: sectionRef, meterValue, inView } = useAiWhMeterInView(0.35);
 
   return (
     <div className="aiwh-mkt">

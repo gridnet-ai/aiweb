@@ -1,14 +1,12 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Globe2, Smartphone } from 'lucide-react';
-import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
+import { ArrowRight, Building2 } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { NetworkCoverageMap } from '@/components/corp/NetworkCoverageMap';
 import { useLandingTheme } from '@/hooks/useLandingTheme';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
 import {
+  AIWA_PATH,
   AIWEB_NETWORK_PATH,
-  AIWH_PATH,
   BROWSER_PATH,
   PHONE_PATH,
 } from '@/lib/corpSiteRoutes';
@@ -39,11 +37,27 @@ const SCOPES = [
   },
 ] as const;
 
-type Audience = 'enterprise' | 'cities';
+const AIWEB_CONTACT_HREF =
+  'mailto:support@theaiwebcompany.com' +
+  '?subject=' +
+  encodeURIComponent('AIWEB network inquiry') +
+  '&body=' +
+  encodeURIComponent(
+    [
+      'Hello,',
+      '',
+      'I’m interested in deploying a managed AI network with AIWEB.',
+      '',
+      'Organization / city:',
+      'Network scope (AI-LAN / AI-MAN / AI-WAN):',
+      'Goals:',
+      '',
+      'Thanks,',
+    ].join('\n'),
+  );
 
 export function AiNetworkPage() {
   const { isDark } = useLandingTheme();
-  const [audience, setAudience] = useState<Audience>('enterprise');
 
   useMarketingPageSeo({
     title: 'AIWEB — managed AI networks',
@@ -56,55 +70,16 @@ export function AiNetworkPage() {
     <div className={`landing-v2${isDark ? ' landing-v2--dark' : ''}`}>
       <LandingNavV2 />
       <main className="ain-mkt">
-        <nav className="ain-mkt-subnav" aria-label="AIWEB network">
-          <div className="ain-mkt-subnav-inner">
-            <a className="ain-mkt-subnav-link" href="#enterprise">
-              Enterprise
-            </a>
-            <a className="ain-mkt-subnav-link" href="#cities">
-              Cities
-            </a>
-            <a className="ain-mkt-subnav-link" href="#products">
-              Products
-            </a>
-            <a className="ain-mkt-subnav-live" href="#coverage">
-              Live coverage
-            </a>
-          </div>
-        </nav>
-
         <section id="coverage" className="ain-mkt-hero" aria-label="AIWEB coverage">
           <div className="ain-mkt-hero-copy">
             <h1 className="ain-mkt-headline">
-              We deploy managed AI networks for cities and enterprises.
+              We deploy{' '}
+              <span className="ain-mkt-headline-mark">Super Practical</span> managed AI networks
+              for cities and enterprises.
             </h1>
             <p className="ain-mkt-support">
               Built for government and business, and for the people and communities they serve.
             </p>
-            <div className="ain-mkt-audience" role="group" aria-label="Audience">
-              <button
-                type="button"
-                className={`ain-mkt-audience-btn${audience === 'enterprise' ? ' is-active' : ''}`}
-                aria-pressed={audience === 'enterprise'}
-                onClick={() => {
-                  setAudience('enterprise');
-                  document.getElementById('enterprise')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                For enterprise
-              </button>
-              <button
-                type="button"
-                className={`ain-mkt-audience-btn${audience === 'cities' ? ' is-active' : ''}`}
-                aria-pressed={audience === 'cities'}
-                onClick={() => {
-                  setAudience('cities');
-                  document.getElementById('cities')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                For cities
-              </button>
-            </div>
           </div>
           <div className="ain-mkt-hero-map">
             <p className="ain-mkt-map-legend" aria-hidden>
@@ -115,24 +90,9 @@ export function AiNetworkPage() {
           </div>
         </section>
 
-        <section className="ain-mkt-utility" aria-label="aiWh">
-          <div className="ain-mkt-utility-inner">
-            <div className="ain-mkt-utility-lead">
-              <AiWhMeterIcon className="ain-mkt-utility-meter" value={26} max={50} size={28} />
-              <p className="ain-mkt-utility-copy">
-                <span className="ain-mkt-utility-brand">aiWh</span>
-                AI is becoming a utility. We built the meter for AI.
-              </p>
-            </div>
-            <p className="ain-mkt-utility-aside">
-              <Link to={AIWH_PATH}>aiWh</Link> — a unit of intelligence.
-            </p>
-          </div>
-        </section>
-
         <section
           id="enterprise"
-          className={`ain-mkt-band ain-mkt-band--split${audience === 'enterprise' ? ' is-focus' : ''}`}
+          className="ain-mkt-band ain-mkt-band--split"
           aria-label="For enterprise"
         >
           <div className="ain-mkt-band-copy">
@@ -162,7 +122,7 @@ export function AiNetworkPage() {
 
         <section
           id="cities"
-          className={`ain-mkt-band ain-mkt-band--split ain-mkt-band--flip${audience === 'cities' ? ' is-focus' : ''}`}
+          className="ain-mkt-band ain-mkt-band--split ain-mkt-band--flip"
           aria-label="For cities"
         >
           <div className="ain-mkt-band-copy">
@@ -196,21 +156,27 @@ export function AiNetworkPage() {
             <h2 className="ain-mkt-products-title">AI for work. AI for the web.</h2>
             <ul className="ain-mkt-product-grid">
               <li className="ain-mkt-product-card">
-                <span className="ain-mkt-product-icon" aria-hidden>
-                  <Smartphone size={22} strokeWidth={2} />
+                <span className="ain-mkt-product-icon ain-mkt-product-icon--media" aria-hidden>
+                  <img
+                    src="/corporate/aiwa/aiwa-phones.png"
+                    alt=""
+                  />
                 </span>
-                <h3 className="ain-mkt-product-name">AIWEB App</h3>
+                <h3 className="ain-mkt-product-name">AI WEB APP</h3>
                 <p className="ain-mkt-product-detail">
                   Your everyday place to ask, create, and work with AI.
                 </p>
-                <Link className="ain-mkt-product-link" to={PHONE_PATH}>
+                <Link className="ain-mkt-product-link" to={AIWA_PATH}>
                   Explore
                   <ArrowRight size={15} strokeWidth={2.25} aria-hidden />
                 </Link>
               </li>
               <li className="ain-mkt-product-card">
-                <span className="ain-mkt-product-icon" aria-hidden>
-                  <Globe2 size={22} strokeWidth={2} />
+                <span className="ain-mkt-product-icon ain-mkt-product-icon--media" aria-hidden>
+                  <img
+                    src="/corporate/browser/aiweb-browser-discover-macbook.png"
+                    alt=""
+                  />
                 </span>
                 <h3 className="ain-mkt-product-name">AIWEB Browser</h3>
                 <p className="ain-mkt-product-detail">
@@ -250,8 +216,8 @@ export function AiNetworkPage() {
           <p className="ain-mkt-close-body">
             Explore managed AI infrastructure for your organization and the people it serves.
           </p>
-          <a className="ain-mkt-close-primary" href="#scale">
-            Explore network types
+          <a className="ain-mkt-close-primary" href={AIWEB_CONTACT_HREF}>
+            Contact us
             <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
           </a>
         </section>

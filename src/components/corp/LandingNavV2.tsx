@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { applyLandingTheme, useLandingTheme } from '@/hooks/useLandingTheme';
 import {
+  AIWA_PATH,
+  AIWEB_NETWORK_PATH,
   AIWH_PATH,
   BROWSER_DOWNLOAD_URL,
   BROWSER_PATH,
@@ -97,6 +99,8 @@ export function LandingNavV2() {
     location.pathname === PAGE_PATH ||
     location.pathname === HITS_PATH ||
     location.pathname === AIWH_PATH ||
+    location.pathname === AIWEB_NETWORK_PATH ||
+    location.pathname === AIWA_PATH ||
     location.pathname === HARNESS_PATH ||
     location.pathname === GEEKDOM_PATH;
 
@@ -154,6 +158,14 @@ export function LandingNavV2() {
         aria-label="Menu"
         aria-hidden={!open}
       >
+        <Link className="lv2p-nav-item" to={AIWEB_NETWORK_PATH} onClick={() => setOpen(false)}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          AIWEB
+        </Link>
+        <Link className="lv2p-nav-item" to={AIWA_PATH} onClick={() => setOpen(false)}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          AI WEB APP
+        </Link>
         <Link className="lv2p-nav-item" to={BROWSER_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser
@@ -234,6 +246,14 @@ export function LandingNavV2() {
         />
       </Link>
       <nav className="lv2p-nav-links" aria-label="Landing">
+        <Link className="lv2p-nav-item" to={AIWEB_NETWORK_PATH}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          AIWEB
+        </Link>
+        <Link className="lv2p-nav-item" to={AIWA_PATH}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          AI WEB APP
+        </Link>
         <Link className="lv2p-nav-item" to={BROWSER_PATH}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           Browser

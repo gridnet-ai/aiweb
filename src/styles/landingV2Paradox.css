@@ -1190,14 +1190,18 @@
   color: var(--px-mute);
 }
 
-.lv2p-scopes-card-pool-meter {
+.lv2p-scopes-card-pool-meter-wrap {
   position: absolute;
   top: 50%;
   right: 0.85rem;
   transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.lv2p-scopes-card-pool-meter {
+  display: block;
   width: 112px;
   height: 112px;
-  pointer-events: none;
   color: var(--lv2p-scopes-blue, #007aff);
 }
 
@@ -1367,6 +1371,13 @@
   letter-spacing: -0.035em;
   line-height: 1.12;
   color: var(--ain-ink);
+}
+
+.ain-mkt-headline-mark {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ain-blue, #007aff);
+  white-space: nowrap;
 }
 
 .ain-mkt-support {
@@ -1686,6 +1697,26 @@
   color: var(--ain-blue);
 }
 
+.ain-mkt-product-icon--media {
+  width: calc(100% + 2.4rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+  margin: -1.25rem -1.2rem 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
+  background: #0b0c0e;
+}
+
+.ain-mkt-product-icon--media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+}
+
 .ain-mkt-product-name,
 .ain-mkt-scale-name {
   margin: 0.85rem 0 0;
@@ -1796,6 +1827,10 @@
 .landing-v2--dark .ain-mkt-scale-name,
 .landing-v2--dark .ain-mkt-scale-pool {
   color: #f4f5f7;
+}
+
+.landing-v2--dark .ain-mkt-headline-mark {
+  color: #5eb0ff;
 }
 
 .landing-v2--dark .ain-mkt-support,
