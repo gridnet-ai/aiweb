@@ -1,6 +1,7 @@
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
 import { BrowserDownloadCta } from '@/components/corp/BrowserLaunchWaitlist';
 import { HarnessMark } from '@/components/corp/HarnessMark';
+import { LandingHowItWorks } from '@/components/corp/LandingParadoxV2';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { useLandingTheme } from '@/hooks/useLandingTheme';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
@@ -15,6 +16,7 @@ import {
 import { Link } from 'react-router-dom';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
+import '@/pitchdeck/prosper.css';
 
 const BROWSER_TOOLS = [
   {
@@ -250,6 +252,8 @@ export function BrowserPage() {
             />
           </figure>
         </section>
+
+        <LandingHowItWorks markerId="browser-hiw-arrow" />
 
         <section className="browser-mkt-audiences" aria-label="Who AIWEB Browser is for">
           <h2 className="browser-mkt-section-title">Built for every practical desk</h2>

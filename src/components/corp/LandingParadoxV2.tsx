@@ -23,6 +23,8 @@ import {
   PHONE_CHECKOUT_URL,
   AIWH_PATH,
   AIWEB_NETWORK_PATH,
+  BROWSER_PATH,
+  HITS_PATH,
 } from '@/lib/corpSiteRoutes';
 import { SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { AIWEB_AI_NUMBER_EXAMPLE, AIWEB_CALL_FAQS } from '@/lib/siteSeo';
@@ -72,7 +74,7 @@ const LANDING_HIW_STEPS = [
   },
 ] as const;
 
-type LandingPage = 'home' | 'os' | 'plugin';
+type LandingPage = 'home' | 'os' | 'plugin' | 'phone';
 
 const LEAD_TARGETS = ['Chat GPT', 'Muse', 'Claude', 'Grok', 'Anthropic', 'Internet'] as const;
 
@@ -405,7 +407,6 @@ const NETWORK_SCOPES = [
     title: 'AI-LAN',
     detail: 'A building, campus, or similarly contained environment.',
     poolValue: '<1M',
-    poolUnit: 'aiWh',
   },
   {
     id: 'man',
@@ -413,7 +414,6 @@ const NETWORK_SCOPES = [
     title: 'AI-MAN',
     detail: 'A district, city, or metropolitan network.',
     poolValue: '1–50M',
-    poolUnit: 'aiWh',
   },
   {
     id: 'wan',
@@ -421,7 +421,6 @@ const NETWORK_SCOPES = [
     title: 'AI-WAN',
     detail: 'A wide-area network or connected network of cities and organizations.',
     poolValue: '50M+',
-    poolUnit: 'aiWh',
   },
 ] as const;
 
@@ -482,20 +481,74 @@ function NetworkCommunitiesBand() {
 }
 
 function NetworkScopesBand() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [meterValue, setMeterValue] = useState(0);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    const target = 26;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setMeterValue(target);
+      return;
+    }
+    let frame = 0;
+    const duration = 1400;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setMeterValue(target * eased);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView]);
+
   return (
-    <section id="network-scopes" className="lv2p-scopes" aria-label="Three network scopes">
+    <section
+      ref={sectionRef}
+      id="network-scopes"
+      className="lv2p-scopes"
+      aria-label="Three network scopes"
+    >
       <div className="lv2p-scopes-inner">
         <h2 className="lv2p-scopes-headline">Deploy Your AI Network Today</h2>
 
         <ul className="lv2p-scopes-grid">
           {NETWORK_SCOPES.map((item) => (
             <li key={item.id} className="lv2p-scopes-card">
+              <AiWhMeterIcon
+                className="lv2p-scopes-card-pool-meter"
+                value={meterValue}
+                max={50}
+                size={112}
+              />
               <p className="lv2p-scopes-card-scope">{item.scope}</p>
-              <div className="lv2p-scopes-card-row">
-                <h3 className="lv2p-scopes-card-title">{item.title}</h3>
-                <p className="lv2p-scopes-card-pool">
-                  <span className="lv2p-scopes-card-pool-value">{item.poolValue}</span>
-                  <span className="lv2p-scopes-card-pool-unit">{item.poolUnit}</span>
+              <h3 className="lv2p-scopes-card-title">{item.title}</h3>
+              <div className="lv2p-scopes-card-pool">
+                <p className="lv2p-scopes-card-pool-value">
+                  {item.poolValue}
+                  <span className="lv2p-scopes-card-pool-unit">aiWh</span>
                 </p>
               </div>
               <p className="lv2p-scopes-card-detail">{item.detail}</p>
@@ -516,9 +569,9 @@ function NetworkScopesBand() {
 
 function HeroCoverBrand() {
   return (
-    <section id="cover" className="lv2p-cover" aria-label="AIWEB cover">
+    <section id="cover" className="lv2p-cover" aria-label="AIWEB Browser">
       <div className="lv2p-cover-brand">
-        <h2 className="lv2p-cover-headline">AIWEB</h2>
+        <h2 className="lv2p-cover-headline">AIWEB Browser</h2>
         <p className="lv2p-cover-tagline">
           Solutions for the agentic web every business needs.
         </p>
@@ -536,6 +589,10 @@ function HeroCoverBrand() {
               src="/corporate/browser/aiweb-browser-discover-macbook.png"
               alt="MacBook showing AIWEB Browser with AIWEB Phone dialer open beside a chat workspace."
             />
+            <Link className="lv2p-cover-learn" to={BROWSER_PATH}>
+              Learn more
+              <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+            </Link>
           </figure>
         </div>
       </div>
@@ -594,6 +651,10 @@ function LandingSolution() {
                 find, open, and use AIWEB Pages.
               </span>
             </p>
+            <Link className="lv2p-pitch-learn" to={BROWSER_PATH}>
+              Learn more
+              <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+            </Link>
           </li>
         </ul>
       </div>
@@ -641,6 +702,10 @@ function LandingHitsProduct() {
                 people, search engines, and AI agents find and visit a business’s pages.
               </span>
             </p>
+            <Link className="lv2p-pitch-learn" to={HITS_PATH}>
+              Learn more
+              <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+            </Link>
           </li>
         </ul>
       </div>
@@ -742,7 +807,7 @@ function LandingAiWhProduct() {
   );
 }
 
-function LandingHowItWorks() {
+export function LandingHowItWorks({ markerId = 'lv2p-hiw-arrow' }: { markerId?: string }) {
   return (
     <section
       id="how-it-works"
@@ -751,7 +816,7 @@ function LandingHowItWorks() {
     >
       <h2 className="lv2p-pitch-hiw-title">How it works</h2>
       <HowItWorksLoopDiagram
-        markerId="lv2p-hiw-arrow"
+        markerId={markerId}
         center={{ title: 'AIWEB', subtitle: 'Super practical AI' }}
         steps={LANDING_HIW_STEPS}
       />
@@ -759,53 +824,12 @@ function LandingHowItWorks() {
   );
 }
 
-const LANDING_AUDIENCES = [
-  {
-    id: 'business',
-    title: 'Business',
-    detail: 'Publish pages, meter AI work, and take Calls from assistants — in one browser.',
-  },
-  {
-    id: 'students',
-    title: 'Students',
-    detail: 'Research with General or Jobs harnesses and see aiWh as you study.',
-  },
-  {
-    id: 'government',
-    title: 'Government',
-    detail: 'Keep answers in verified domains — Legal and Medical packs when you need them.',
-  },
-  {
-    id: 'home',
-    title: 'Home',
-    detail: 'A familiar browser for everyday AI — clear, practical, and metered.',
-  },
-] as const;
-
-function LandingAudiences() {
-  return (
-    <section
-      id="audiences"
-      className="browser-mkt-audiences lv2p-audiences"
-      aria-label="Who AIWEB Browser is for"
-    >
-      <h2 className="browser-mkt-section-title">Built for every practical desk</h2>
-      <p className="browser-mkt-section-lede">
-        One download for business, campus, civic teams, and home — same Harness, same meter.
-      </p>
-      <ul className="browser-mkt-audience-list">
-        {LANDING_AUDIENCES.map((item) => (
-          <li key={item.id} className={`browser-mkt-audience browser-mkt-audience--${item.id}`}>
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function HeroPhoneBrand() {
+function HeroPhoneBrand({
+  showListingsAndCtas = false,
+}: {
+  showListingsAndCtas?: boolean;
+}) {
+  const TitleTag = showListingsAndCtas ? 'h1' : 'h2';
   return (
     <div className="lv2p-hero-phone">
       <WelcomeCloudCarousel className="lv2p-hero-phone-clouds" />
@@ -815,10 +839,10 @@ function HeroPhoneBrand() {
           src="/brand/phone/reclining-bear-phone.png"
           alt="AIWEB Phone"
         />
-        <h1 className="lv2p-hero-phone-title">
+        <TitleTag className="lv2p-hero-phone-title">
           Your direct business line for customers using{' '}
           <span className="lv2p-hero-phone-title-accent">AI assistants.</span>
-        </h1>
+        </TitleTag>
         <ul className="lv2p-hero-phone-assistants" aria-label="Works with AI assistants and the internet">
           {PHONE_HERO_ASSISTANTS.map((assistant) => (
             <li
@@ -865,43 +889,49 @@ function HeroPhoneBrand() {
             alt="Person outdoors on a phone with the AIWEB cloud mark above the screen."
           />
         </div>
-        <PhoneListingCarousel />
-        <div className="lv2p-hero-phone-ctas">
-          <a className="lv2p-hero-phone-cta lv2p-hero-phone-cta--primary" href={PHONE_CHECKOUT_URL}>
-            <Phone aria-hidden strokeWidth={2.2} />
-            <span>Get your number</span>
-            <ArrowRight aria-hidden strokeWidth={2.2} />
-          </a>
-          <a className="lv2p-hero-phone-cta lv2p-hero-phone-cta--secondary" href="#install">
-            <Play aria-hidden strokeWidth={2.2} />
-            <span>Install on your phone</span>
-          </a>
-        </div>
+        {showListingsAndCtas ? (
+          <>
+            <PhoneListingCarousel />
+            <div className="lv2p-hero-phone-ctas">
+              <a className="lv2p-hero-phone-cta lv2p-hero-phone-cta--primary" href={PHONE_CHECKOUT_URL}>
+                <Phone aria-hidden strokeWidth={2.2} />
+                <span>Get your number</span>
+                <ArrowRight aria-hidden strokeWidth={2.2} />
+              </a>
+              <a className="lv2p-hero-phone-cta lv2p-hero-phone-cta--secondary" href="#install">
+                <Play aria-hidden strokeWidth={2.2} />
+                <span>Install on your phone</span>
+              </a>
+            </div>
+          </>
+        ) : null}
       </div>
-      <ol
-        id="phone-steps"
-        className="lv2p-hero-phone-steps"
-        aria-label="How to Call with AIWEB Phone"
-      >
-        <li className="lv2p-hero-phone-step">
-          <p className="lv2p-hero-phone-step-label">Step 1</p>
-          <h2 className="lv2p-hero-phone-step-title">Give customers your AI phone number</h2>
-          <img
-            className="lv2p-hero-phone-step-img"
-            src="/images/promo/aiweb-phone-step-1-compose.png"
-            alt="Step 1: In ChatGPT, attach AIWEB Call and type an AI Number like AI-123-456-789-000."
-          />
-        </li>
-        <li className="lv2p-hero-phone-step">
-          <p className="lv2p-hero-phone-step-label">Step 2</p>
-          <h2 className="lv2p-hero-phone-step-title">AI looks it up and connects the Call.</h2>
-          <img
-            className="lv2p-hero-phone-step-img"
-            src="/images/promo/aiweb-phone-step-2-match.png"
-            alt="Step 2: AIWEB Call looks up AI-123-456-789-000 and shows Taco Fiesta Catering with a Call button."
-          />
-        </li>
-      </ol>
+      {showListingsAndCtas ? (
+        <ol
+          id="phone-steps"
+          className="lv2p-hero-phone-steps"
+          aria-label="How to Call with AIWEB Phone"
+        >
+          <li className="lv2p-hero-phone-step">
+            <p className="lv2p-hero-phone-step-label">Step 1</p>
+            <h2 className="lv2p-hero-phone-step-title">Give customers your AI phone number</h2>
+            <img
+              className="lv2p-hero-phone-step-img"
+              src="/images/promo/aiweb-phone-step-1-compose.png"
+              alt="Step 1: In ChatGPT, attach AIWEB Call and type an AI Number like AI-123-456-789-000."
+            />
+          </li>
+          <li className="lv2p-hero-phone-step">
+            <p className="lv2p-hero-phone-step-label">Step 2</p>
+            <h2 className="lv2p-hero-phone-step-title">AI looks it up and connects the Call.</h2>
+            <img
+              className="lv2p-hero-phone-step-img"
+              src="/images/promo/aiweb-phone-step-2-match.png"
+              alt="Step 2: AIWEB Call looks up AI-123-456-789-000 and shows Taco Fiesta Catering with a Call button."
+            />
+          </li>
+        </ol>
+      ) : null}
     </div>
   );
 }
@@ -1361,60 +1391,63 @@ function StartSection() {
   );
 }
 
-function LandingFooter() {
+function CallMetaBlock() {
   return (
-    <footer className="lv2p-foot">
-      <div className="lv2p-call-meta">
-        <div className="lv2p-call-meta-block">
-          <div className="lv2p-call-meta-app">
-            <img src="/images/promo/aiweb-call-mark.png" alt="" width={28} height={28} />
-            <span>AIWEB Call</span>
-          </div>
-        </div>
-        <div className="lv2p-call-meta-block">
-          <h3>Information</h3>
-          <dl className="lv2p-call-meta-list">
-            <div>
-              <dt>Developer</dt>
-              <dd>AIWEB</dd>
-            </div>
-            <div>
-              <dt>Category</dt>
-              <dd>Business &amp; Operations</dd>
-            </div>
-            <div>
-              <dt>Website</dt>
-              <dd>
-                <a href={SITE_ORIGIN} target="_blank" rel="noopener noreferrer" aria-label="Website">
-                  <ExternalLink size={16} strokeWidth={1.75} />
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>Version</dt>
-              <dd>1.0.0</dd>
-            </div>
-            <div>
-              <dt>Privacy Policy</dt>
-              <dd>
-                <Link to={PRIVACY_PATH} aria-label="Privacy Policy">
-                  <ExternalLink size={16} strokeWidth={1.75} />
-                </Link>
-              </dd>
-            </div>
-            <div>
-              <dt>Terms of Service</dt>
-              <dd>
-                <Link to={TERMS_PATH} aria-label="Terms of Service">
-                  <ExternalLink size={16} strokeWidth={1.75} />
-                </Link>
-              </dd>
-            </div>
-          </dl>
+    <div className="lv2p-call-meta">
+      <div className="lv2p-call-meta-block">
+        <div className="lv2p-call-meta-app">
+          <img src="/images/promo/aiweb-call-mark.png" alt="" width={28} height={28} />
+          <span>AIWEB Call</span>
         </div>
       </div>
-    </footer>
+      <div className="lv2p-call-meta-block">
+        <h3>Information</h3>
+        <dl className="lv2p-call-meta-list">
+          <div>
+            <dt>Developer</dt>
+            <dd>AIWEB</dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd>Business &amp; Operations</dd>
+          </div>
+          <div>
+            <dt>Website</dt>
+            <dd>
+              <a href={SITE_ORIGIN} target="_blank" rel="noopener noreferrer" aria-label="Website">
+                <ExternalLink size={16} strokeWidth={1.75} />
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Version</dt>
+            <dd>1.0.0</dd>
+          </div>
+          <div>
+            <dt>Privacy Policy</dt>
+            <dd>
+              <Link to={PRIVACY_PATH} aria-label="Privacy Policy">
+                <ExternalLink size={16} strokeWidth={1.75} />
+              </Link>
+            </dd>
+          </div>
+          <div>
+            <dt>Terms of Service</dt>
+            <dd>
+              <Link to={TERMS_PATH} aria-label="Terms of Service">
+                <ExternalLink size={16} strokeWidth={1.75} />
+              </Link>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
   );
+}
+
+function LandingFooter({ showCallMeta = false }: { showCallMeta?: boolean }) {
+  if (!showCallMeta) return null;
+  return <footer className="lv2p-foot">{showCallMeta ? <CallMetaBlock /> : null}</footer>;
 }
 
 function OsBody() {
@@ -1673,7 +1706,6 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
           <h1>OS</h1>
         </section>
         <OsBody />
-        <LandingFooter />
       </div>
     );
   }
@@ -1692,7 +1724,47 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
           <CallPrompts />
         </section>
         <FaqSection />
-        <LandingFooter />
+        <LandingFooter showCallMeta />
+      </div>
+    );
+  }
+
+  if (page === 'phone') {
+    return (
+      <div className="lv2p">
+        <section id="hero" className="lv2p-hero">
+          <HeroPhoneBrand showListingsAndCtas />
+        </section>
+        <PhoneInstallCards />
+        <section className="lv2p-hero" aria-label="AIWEB Phone inbox">
+          <div className="lv2p-hero-lead">
+            <WelcomeCloudCarousel className="lv2p-hero-lead-clouds" />
+            <HeroLeadInboxTitle />
+            <div className="lv2p-hero-lead-body">
+              <img
+                className="lv2p-hero-mailbox lv2p-hero-mailbox--for-dark"
+                src="/images/promo/aiweb-mailbox-lightmode.png"
+                alt="AIWEB Phone inbox with direct messages from ChatGPT, Claude, Gemini, Grok, and the web."
+              />
+              <img
+                className="lv2p-hero-mailbox lv2p-hero-mailbox--for-light"
+                src="/images/promo/aiweb-mailbox-darkmode.png"
+                alt="AIWEB Phone inbox with direct messages from ChatGPT, Claude, Gemini, Grok, and the web."
+              />
+              <HeroDmHeadline />
+            </div>
+          </div>
+          <HeroStory />
+        </section>
+        <section id="call" className="lv2p-call">
+          <HeroMail />
+        </section>
+        <StartSection />
+        <section className="lv2p-plugin" aria-label="AIWEB Call">
+          <CallPrompts />
+        </section>
+        <FaqSection />
+        <LandingFooter showCallMeta />
       </div>
     );
   }
@@ -1708,43 +1780,13 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
       <LandingSolution />
       <LandingHitsProduct />
       <LandingAiWhProduct />
-      <LandingHowItWorks />
-      <LandingAudiences />
       <section id="hero" className="lv2p-hero">
         <HeroPhoneBrand />
       </section>
-      <PhoneInstallCards />
-      <section className="lv2p-hero" aria-label="AIWEB Phone inbox">
-        <div className="lv2p-hero-lead">
-          <WelcomeCloudCarousel className="lv2p-hero-lead-clouds" />
-          <HeroLeadInboxTitle />
-          <div className="lv2p-hero-lead-body">
-            <img
-              className="lv2p-hero-mailbox lv2p-hero-mailbox--for-dark"
-              src="/images/promo/aiweb-mailbox-lightmode.png"
-              alt="AIWEB Phone inbox with direct messages from ChatGPT, Claude, Gemini, Grok, and the web."
-            />
-            <img
-              className="lv2p-hero-mailbox lv2p-hero-mailbox--for-light"
-              src="/images/promo/aiweb-mailbox-darkmode.png"
-              alt="AIWEB Phone inbox with direct messages from ChatGPT, Claude, Gemini, Grok, and the web."
-            />
-            <HeroDmHeadline />
-          </div>
-        </div>
-        <HeroStory />
-      </section>
-
-      <section id="call" className="lv2p-call">
-        <HeroMail />
-      </section>
-
-      <StartSection />
       <section className="lv2p-plugin" aria-label="AIWEB Call">
         <CallPrompts />
       </section>
       <FaqSection />
-      <LandingFooter />
     </div>
   );
 }

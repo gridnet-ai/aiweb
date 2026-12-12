@@ -1125,79 +1125,96 @@
 }
 
 .lv2p-scopes-card {
+  position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
   min-height: 100%;
-  padding: 1.25rem 1.2rem 1.35rem;
+  padding: 1.1rem 1.15rem 0;
+  padding-right: 7.5rem;
   border-radius: 1rem;
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.06);
   box-shadow: 0 10px 28px rgba(15, 40, 80, 0.05);
+  overflow: hidden;
 }
 
 .lv2p-scopes-card-scope {
   margin: 0;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 750;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--lv2p-scopes-blue);
 }
 
-.lv2p-scopes-card-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  margin-top: 0.55rem;
-}
-
 .lv2p-scopes-card-title {
   margin: 0;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
-  font-size: clamp(1.55rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
   font-weight: 800;
   letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--px-ink);
 }
 
 .lv2p-scopes-card-pool {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  margin: 0;
-  flex: none;
-  text-align: right;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--px-ink);
+  width: auto;
+  margin: 0.15rem 0 0;
 }
 
 .lv2p-scopes-card-pool-value {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
-  font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--px-ink);
 }
 
 .lv2p-scopes-card-pool-unit {
-  margin-top: 0.15rem;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   color: var(--px-mute);
 }
 
+.lv2p-scopes-card-pool-meter {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  transform: translateY(-50%);
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+  color: var(--lv2p-scopes-blue, #007aff);
+}
+
+.landing-v2--dark .lv2p-scopes-card-pool-unit {
+  color: #9aa0ab;
+}
+
 .lv2p-scopes-card-detail {
-  margin: 0.55rem 0 0;
+  align-self: stretch;
+  margin: auto -7.5rem 0 -1.15rem;
+  box-sizing: border-box;
+  padding: 0.55rem 1.15rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(243, 248, 255, 0.65);
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  line-height: 1.4;
-  color: var(--px-ink);
+  line-height: 1.25;
+  color: var(--px-mute);
 }
 
 .lv2p-scopes-cta {
@@ -1233,13 +1250,14 @@
 
 .landing-v2--dark .lv2p-scopes-headline,
 .landing-v2--dark .lv2p-scopes-card-title,
-.landing-v2--dark .lv2p-scopes-card-detail,
 .landing-v2--dark .lv2p-scopes-card-pool-value {
   color: #f4f5f7;
 }
 
-.landing-v2--dark .lv2p-scopes-card-pool-unit {
+.landing-v2--dark .lv2p-scopes-card-detail {
   color: #9aa0ab;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .landing-v2--dark .lv2p-scopes-card {
@@ -1887,12 +1905,11 @@
   margin: 0;
   max-width: none;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
-  font-size: clamp(2.45rem, 5.5vw, 3.65rem);
+  font-size: clamp(2.05rem, 4.8vw, 3.35rem);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.02;
   color: var(--px-ink);
-  white-space: nowrap;
 }
 
 .lv2p-cover-headline::after {
@@ -1972,6 +1989,28 @@
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 22px 40px rgba(15, 23, 42, 0.18));
+}
+
+.lv2p-cover-learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: var(--lv2p-cover-blue);
+  color: #ffffff;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.lv2p-cover-learn:hover {
+  background: #0066d6;
+  transform: translateY(-1px);
 }
 
 .lv2p-cover-laptop-label {
@@ -2111,6 +2150,28 @@
   background:
     radial-gradient(ellipse 60% 55% at 78% 48%, rgba(0, 122, 255, 0.07), transparent 72%),
     #ffffff;
+}
+
+.lv2p-pitch-learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: #007aff;
+  color: #ffffff;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.lv2p-pitch-learn:hover {
+  background: #0066d6;
+  transform: translateY(-1px);
 }
 
 .lv2p-pitch-solution .prosper-solution-biz-copy,
