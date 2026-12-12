@@ -45,6 +45,8 @@ export const SEARCH_PATH = '/search';
 export const PAGE_PATH = '/page';
 /** Marketing page for aiWh — AI watt-hour meter. */
 export const AIWH_PATH = '/aiwh';
+/** Marketing page for AIWEB managed AI networks. */
+export const AIWEB_NETWORK_PATH = '/aiweb';
 /** Marketing page for Harness — domain control on the browser bar. */
 export const HARNESS_PATH = '/harness';
 /** Learn more — AIWEB Page product site. */

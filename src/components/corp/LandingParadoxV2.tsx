@@ -16,12 +16,20 @@ import { CHATGPT_AIWEB_PLUGIN_HREF } from '@/components/corp/LandingNavV2';
 import { PhoneInstallCards } from '@/components/corp/PhoneInstallCards';
 import { businessCheckoutUrl } from '@/lib/stripeCheckout';
 import { PublisherPricingTable } from '@/components/corp/PublisherPricingTable';
-import { PRIVACY_PATH, TERMS_PATH, OS_PATH, PHONE_CHECKOUT_URL, AIWH_PATH } from '@/lib/corpSiteRoutes';
+import {
+  PRIVACY_PATH,
+  TERMS_PATH,
+  OS_PATH,
+  PHONE_CHECKOUT_URL,
+  AIWH_PATH,
+  AIWEB_NETWORK_PATH,
+} from '@/lib/corpSiteRoutes';
 import { SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { AIWEB_AI_NUMBER_EXAMPLE, AIWEB_CALL_FAQS } from '@/lib/siteSeo';
 import { WelcomeCloudCarousel } from '@/components/WelcomeCloudCarousel';
 import { HowItWorksLoopDiagram } from '@/components/HowItWorksLoopDiagram';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
+import { NetworkCoverageMap } from '@/components/corp/NetworkCoverageMap';
 import '@/pitchdeck/prosper.css';
 
 const LANDING_HIW_STEPS = [
@@ -390,11 +398,127 @@ function HeroPhoneDialAnimation({ number = AIWEB_AI_NUMBER_EXAMPLE }: { number?:
   );
 }
 
+const NETWORK_SCOPES = [
+  {
+    id: 'lan',
+    scope: 'Local scope',
+    title: 'AI-LAN',
+    detail: 'A building, campus, or similarly contained environment.',
+    poolValue: '<1M',
+    poolUnit: 'aiWh',
+  },
+  {
+    id: 'man',
+    scope: 'Metropolitan scope',
+    title: 'AI-MAN',
+    detail: 'A district, city, or metropolitan network.',
+    poolValue: '1–50M',
+    poolUnit: 'aiWh',
+  },
+  {
+    id: 'wan',
+    scope: 'Wide-area scope',
+    title: 'AI-WAN',
+    detail: 'A wide-area network or connected network of cities and organizations.',
+    poolValue: '50M+',
+    poolUnit: 'aiWh',
+  },
+] as const;
+
+function HeroNetworkDeploy() {
+  return (
+    <section id="network" className="lv2p-network" aria-label="AIWEB managed AI networks">
+      <div className="lv2p-network-copy">
+        <h1 className="lv2p-network-headline">
+          We deploy{' '}
+          <span className="lv2p-network-headline-mark">Super Practical</span> managed AI
+          networks for cities and enterprises.
+        </h1>
+        <p className="lv2p-network-support">
+          Built for government and business, and for the people and communities they serve.
+        </p>
+      </div>
+      <NetworkCoverageMap />
+    </section>
+  );
+}
+
+function NetworkEnterpriseBand() {
+  return (
+    <section id="enterprise" className="ain-mkt-band ain-mkt-band--split" aria-label="For enterprise">
+      <div className="ain-mkt-band-copy">
+        <p className="ain-mkt-band-eyebrow">For enterprise</p>
+        <h2 className="ain-mkt-band-title">Your AI network, built around your business.</h2>
+      </div>
+      <figure className="ain-mkt-band-media">
+        <img
+          src="/corporate/network/people-enterprise.jpg"
+          alt="A diverse team collaborating around a laptop in a bright office."
+        />
+      </figure>
+    </section>
+  );
+}
+
+function NetworkCommunitiesBand() {
+  return (
+    <section
+      id="communities"
+      className="ain-mkt-band ain-mkt-band--split ain-mkt-band--flip"
+      aria-label="For communities and government"
+    >
+      <div className="ain-mkt-band-copy">
+        <p className="ain-mkt-band-eyebrow">For Communities &amp; Gov</p>
+        <h2 className="ain-mkt-band-title">Street-smart AI for the place you call home.</h2>
+      </div>
+      <figure className="ain-mkt-band-media">
+        <img
+          src="/corporate/network/san-antonio-skyline.webp"
+          alt="San Antonio skyline at sunrise — Tower Life Building and downtown."
+        />
+      </figure>
+    </section>
+  );
+}
+
+function NetworkScopesBand() {
+  return (
+    <section id="network-scopes" className="lv2p-scopes" aria-label="Three network scopes">
+      <div className="lv2p-scopes-inner">
+        <h2 className="lv2p-scopes-headline">Deploy Your AI Network Today</h2>
+
+        <ul className="lv2p-scopes-grid">
+          {NETWORK_SCOPES.map((item) => (
+            <li key={item.id} className="lv2p-scopes-card">
+              <p className="lv2p-scopes-card-scope">{item.scope}</p>
+              <div className="lv2p-scopes-card-row">
+                <h3 className="lv2p-scopes-card-title">{item.title}</h3>
+                <p className="lv2p-scopes-card-pool">
+                  <span className="lv2p-scopes-card-pool-value">{item.poolValue}</span>
+                  <span className="lv2p-scopes-card-pool-unit">{item.poolUnit}</span>
+                </p>
+              </div>
+              <p className="lv2p-scopes-card-detail">{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="lv2p-scopes-cta">
+          <Link className="lv2p-scopes-learn" to={AIWEB_NETWORK_PATH}>
+            Learn more
+            <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HeroCoverBrand() {
   return (
     <section id="cover" className="lv2p-cover" aria-label="AIWEB cover">
       <div className="lv2p-cover-brand">
-        <h1 className="lv2p-cover-headline">Super Practical</h1>
+        <h2 className="lv2p-cover-headline">AIWEB</h2>
         <p className="lv2p-cover-tagline">
           Solutions for the agentic web every business needs.
         </p>
@@ -1575,6 +1699,10 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
 
   return (
     <div className="lv2p">
+      <HeroNetworkDeploy />
+      <NetworkEnterpriseBand />
+      <NetworkCommunitiesBand />
+      <NetworkScopesBand />
       <HeroCoverBrand />
       <LandingDiffusionGap />
       <LandingSolution />

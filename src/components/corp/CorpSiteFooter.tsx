@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CORP_CONTACTS, SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import {
+  AIWEB_NETWORK_PATH,
   AIWH_PATH,
   BROWSER_PATH,
   CORP_NAV_LINKS,
@@ -76,6 +77,9 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
             <div className="corp-site-footer-col">
               <h2 className="corp-site-footer-heading">Products</h2>
               <ul className="corp-site-footer-list">
+                <li>
+                  <Link to={AIWEB_NETWORK_PATH}>AIWEB</Link>
+                </li>
                 <li>
                   <Link to={PHONE_PATH}>Phone</Link>
                 </li>
