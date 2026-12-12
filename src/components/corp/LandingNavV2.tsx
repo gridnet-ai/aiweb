@@ -6,6 +6,7 @@ import {
   AIWA_PATH,
   AIWEB_NETWORK_PATH,
   AIWH_PATH,
+  APP_PATH,
   BROWSER_DOWNLOAD_URL,
   BROWSER_PATH,
   GEEKDOM_PATH,
@@ -164,6 +165,10 @@ export function LandingNavV2() {
         <Link className="lv2p-nav-item" to={AIWA_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
           AI WEB APP
+        </Link>
+        <Link className="lv2p-nav-item" to={APP_PATH} onClick={() => setOpen(false)}>
+          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+          Sign in
         </Link>
         <Link className="lv2p-nav-item" to={BROWSER_PATH} onClick={() => setOpen(false)}>
           <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />

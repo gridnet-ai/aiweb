@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Wifi } from 'lucide-react';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
 
 export const NETWORK_NODES = [
@@ -8,7 +9,8 @@ export const NETWORK_NODES = [
     x: 8.1,
     y: 38.5,
     labelSide: 'left' as const,
-    status: 'development' as const,
+    status: 'live' as const,
+    networkClass: 'AI-MAN' as const,
     detail: null as null | { place: string; pool: string },
   },
   {
@@ -18,6 +20,7 @@ export const NETWORK_NODES = [
     y: 72.5,
     labelSide: 'right' as const,
     status: 'live' as const,
+    networkClass: 'AI-MAN' as const,
     detail: {
       place: 'District One',
       pool: '1,000,000 aiWh pool guideline',
@@ -31,8 +34,23 @@ type NetworkCoverageMapProps = {
   className?: string;
 };
 
-function nodeBadge(status: (typeof NETWORK_NODES)[number]['status']) {
-  return status === 'live' ? 'AIWEB Node Live' : 'In development';
+function NodeBadge({
+  status,
+  networkClass,
+}: {
+  status: (typeof NETWORK_NODES)[number]['status'];
+  networkClass: (typeof NETWORK_NODES)[number]['networkClass'];
+}) {
+  if (status !== 'live') {
+    return <>In development</>;
+  }
+
+  return (
+    <>
+      <Wifi className="lv2p-network-badge-wifi" size={11} strokeWidth={2.5} aria-hidden />
+      <span>{networkClass}</span>
+    </>
+  );
 }
 
 export function NetworkCoverageMap({
@@ -97,7 +115,7 @@ export function NetworkCoverageMap({
         <img
           className="lv2p-network-map"
           src="/corporate/network/us-map.png"
-          alt="Map of the contiguous United States with AIWEB network nodes. San Antonio is live; San Francisco is in development."
+          alt="Map of the contiguous United States with AIWEB network nodes. San Antonio and San Francisco are live."
         />
         {NETWORK_NODES.map((node, index) => {
           const isHighlighted = activeIndex >= index;
@@ -116,7 +134,7 @@ export function NetworkCoverageMap({
                 <span
                   className={`lv2p-network-badge${isLiveNode ? '' : ' lv2p-network-badge--dev'}`}
                 >
-                  {nodeBadge(node.status)}
+                  <NodeBadge status={node.status} networkClass={node.networkClass} />
                 </span>
               </div>
               {showDesktopDetail && node.detail && showDetail && isHighlighted ? (
@@ -144,7 +162,10 @@ export function NetworkCoverageMap({
                 <span
                   className={`lv2p-network-badge${focusedNode.status === 'live' ? '' : ' lv2p-network-badge--dev'}`}
                 >
-                  {nodeBadge(focusedNode.status)}
+                  <NodeBadge
+                    status={focusedNode.status}
+                    networkClass={focusedNode.networkClass}
+                  />
                 </span>
               </div>
             </div>

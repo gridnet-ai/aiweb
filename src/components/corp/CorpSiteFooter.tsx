@@ -4,6 +4,7 @@ import {
   AIWA_PATH,
   AIWEB_NETWORK_PATH,
   AIWH_PATH,
+  APP_PATH,
   BROWSER_PATH,
   CORP_NAV_LINKS,
   HARNESS_PATH,
@@ -89,6 +90,9 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
                 </li>
                 <li>
                   <Link to={AIWA_PATH}>AI WEB APP</Link>
+                </li>
+                <li>
+                  <Link to={APP_PATH}>Sign in</Link>
                 </li>
                 <li>
                   <Link to={SEARCH_PATH}>Search</Link>

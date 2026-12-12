@@ -49,6 +49,8 @@ export const AIWH_PATH = '/aiwh';
 export const AIWEB_NETWORK_PATH = '/aiweb';
 /** Marketing page for AI WEB APP — agentic mobile experience. */
 export const AIWA_PATH = '/aiwa';
+/** Product front door — sign in to AIWEB (web / phone). */
+export const APP_PATH = '/app';
 /** Marketing page for Harness — domain control on the browser bar. */
 export const HARNESS_PATH = '/harness';
 /** Learn more — AIWEB Page product site. */

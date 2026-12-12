@@ -12,7 +12,7 @@ Managed AI networks for cities and enterprises
 - AI-LAN: building or campus; pool guideline below 1M aiWh
 - AI-MAN: district, city, or metropolitan; pool guideline 1M–50M aiWh inclusive
 - AI-WAN: wide-area or connected cities; pool guideline above 50M aiWh across the network
-- Live node: San Antonio, TX (AI-MAN). San Francisco and other mapped sites: in development.
+- Live nodes: San Antonio, TX (AI-MAN) and San Francisco, CA. Other mapped sites: in development unless confirmed.
 - Networks page: https://www.theaiwebcompany.com/aiweb
 - AIWEB App: https://www.theaiwebcompany.com/aiwa
 

@@ -1,14 +1,20 @@
 import { ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
-import { AIWA_PATH, AIWEB_NETWORK_PATH, HOME_PATH } from '@/lib/corpSiteRoutes';
+import { AIWA_PATH, AIWEB_NETWORK_PATH, APP_PATH, HOME_PATH } from '@/lib/corpSiteRoutes';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
 
 const SA_TEXAS_AI_URL = 'https://www.satexasai.com';
 
 export function AiwaPage() {
+  const [params] = useSearchParams();
+  const fromDoor = params.get('from') === 'door';
+  const network = params.get('network');
+  const networkLabel =
+    network === 'sa-tx' ? 'San Antonio · AI-MAN' : fromDoor ? 'General' : null;
+
   useMarketingPageSeo({
     title: 'AIWEB App | Connect to Your AI Network',
     description:
@@ -23,12 +29,20 @@ export function AiwaPage() {
         <section className="aiwa-mkt-hero" aria-label="AI WEB APP">
           <div className="aiwa-mkt-hero-copy">
             <p className="aiwa-mkt-brand">AI WEB APP</p>
+            {networkLabel ? (
+              <p className="aiwa-mkt-context" aria-label="Active network context">
+                {networkLabel}
+                {networkLabel === 'General' ? ' · wherever you’re connected' : ' · local + general'}
+              </p>
+            ) : null}
             <h1 className="aiwa-mkt-headline">
               A Super Practical way to deploy your AI network across mobile and desktop.
             </h1>
             <p className="aiwa-mkt-support">
               Connect to your AI network.{' '}
               <Link to={AIWEB_NETWORK_PATH}>Managed AI networks</Link>
+              {' · '}
+              <Link to={APP_PATH}>Sign in</Link>
               {' · '}
               <Link to={HOME_PATH}>Home</Link>
             </p>

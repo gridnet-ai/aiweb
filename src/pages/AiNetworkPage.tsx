@@ -91,10 +91,6 @@ export function AiNetworkPage() {
             </p>
           </div>
           <div className="ain-mkt-hero-map">
-            <p className="ain-mkt-map-legend" aria-hidden>
-              <span className="ain-mkt-map-legend-dot" />
-              San Antonio live
-            </p>
             <NetworkCoverageMap showDesktopDetail={false} />
           </div>
         </section>

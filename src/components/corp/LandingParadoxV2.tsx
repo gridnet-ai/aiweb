@@ -439,7 +439,7 @@ function HeroNetworkDeploy() {
           Built for government and business, and for the people and communities they serve.
         </p>
       </div>
-      <NetworkCoverageMap />
+      <NetworkCoverageMap showDesktopDetail={false} />
     </section>
   );
 }

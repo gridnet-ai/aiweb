@@ -137,7 +137,7 @@ export const AIWEB_NETWORK_FAQS = [
   {
     question: 'Where is AIWEB live?',
     answer:
-      'The San Antonio, Texas node is live. Other mapped locations are in development unless a deployment is confirmed.',
+      'San Antonio, Texas and San Francisco, California nodes are live. Other mapped locations are in development unless a deployment is confirmed.',
   },
   {
     question: 'Is AIWEB a government service?',

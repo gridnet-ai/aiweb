@@ -36,6 +36,7 @@ import { HitsPage } from '@/pages/HitsPage';
 import { AiWhPage } from '@/pages/AiWhPage';
 import { AiNetworkPage } from '@/pages/AiNetworkPage';
 import { AiwaPage } from '@/pages/AiwaPage';
+import { AiwebAppDoorPage } from '@/pages/AiwebAppDoorPage';
 import { HarnessPage } from '@/pages/HarnessPage';
 import { GeekdomPage } from '@/pages/GeekdomPage';
 import { PhoneAndroidPage } from '@/pages/PhoneAndroidPage';
@@ -88,6 +89,7 @@ export default function App() {
         <Route path="/aiwh" element={<AiWhPage />} />
         <Route path="/aiweb" element={<AiNetworkPage />} />
         <Route path="/aiwa" element={<AiwaPage />} />
+        <Route path="/app" element={<AiwebAppDoorPage />} />
         <Route path="/harness" element={<HarnessPage />} />
         <Route path="/geekdom" element={<GeekdomPage />} />
         <Route path="/phone" element={<PhonePage />} />
