@@ -5,28 +5,36 @@
   --door-line: #e5e7eb;
   --door-warn: #ca8a04;
   --door-live: #16a34a;
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: #f3f4f6;
+  background: #000000;
   color: var(--door-ink);
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
 }
 
 .aiweb-door-top {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem clamp(1rem, 4vw, 1.75rem);
+  padding: 0.65rem clamp(1rem, 4vw, 1.75rem);
 }
 
 .aiweb-door-brand {
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--door-ink);
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
+  line-height: 0;
+}
+
+.aiweb-door-brand-logo {
+  display: block;
+  height: 1.35rem;
+  width: auto;
 }
 
 .aiweb-door-top-actions {
@@ -39,42 +47,33 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--door-mute);
+  color: #9aa0ab;
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .aiweb-door-help:hover {
-  color: var(--door-ink);
-}
-
-.aiweb-door-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid var(--door-line);
-  color: var(--door-mute);
+  color: #f4f5f7;
 }
 
 .aiweb-door-main {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.15rem;
-  padding: 0.5rem clamp(1rem, 4vw, 1.75rem) 1.5rem;
+  gap: 0.75rem;
+  padding: 0.35rem clamp(1rem, 4vw, 1.75rem) 0.85rem;
+  overflow: hidden;
 }
 
 .aiweb-door-card {
+  flex: none;
   width: min(100%, 24.5rem);
-  padding: 1.35rem 1.25rem 1.4rem;
-  border-radius: 1rem;
+  padding: 1rem 1.15rem 1.05rem;
+  border-radius: 0.9rem;
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.06);
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
@@ -83,7 +82,7 @@
 .aiweb-door-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   margin: 0;
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
@@ -94,9 +93,13 @@
   line-height: 1.2;
 }
 
-.aiweb-door-badge--off {
-  background: #fef9c3;
-  color: #854d0e;
+.aiweb-door-badge-wifi {
+  flex: none;
+}
+
+.aiweb-door-badge--pn {
+  background: #eff6ff;
+  color: #1d4ed8;
 }
 
 .aiweb-door-badge--live {
@@ -104,35 +107,20 @@
   color: #166534;
 }
 
-.aiweb-door-badge-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 .aiweb-door-title {
-  margin: 0.9rem 0 0;
-  font-size: clamp(1.55rem, 4vw, 1.85rem);
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.35rem, 3.5vw, 1.65rem);
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.15;
   color: var(--door-ink);
 }
 
-.aiweb-door-lede {
-  margin: 0.45rem 0 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--door-mute);
-}
-
 .aiweb-door-form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1.15rem;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
 }
 
 .aiweb-door-field {
@@ -150,13 +138,13 @@
 .aiweb-door-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.72rem 0.8rem;
-  border-radius: 0.65rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 0.6rem;
   border: 1px solid var(--door-line);
   background: #fff;
   color: var(--door-ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .aiweb-door-input:focus {
@@ -194,14 +182,14 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  margin-top: 0.25rem;
-  padding: 0.82rem 1rem;
+  margin-top: 0.1rem;
+  padding: 0.7rem 1rem;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 0.7rem;
   background: var(--door-blue);
   color: #ffffff;
   font: inherit;
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   cursor: pointer;
@@ -215,9 +203,9 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 1rem 0;
+  margin: 0.7rem 0;
   color: #9ca3af;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -234,17 +222,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.55rem;
   width: 100%;
   box-sizing: border-box;
-  padding: 0.78rem 1rem;
-  border-radius: 0.75rem;
+  padding: 0.68rem 1rem;
+  border-radius: 0.7rem;
   border: 1px solid #d1d5db;
   background: #ffffff;
   color: var(--door-ink);
-  font-size: 0.95rem;
+  font: inherit;
+  font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .aiweb-door-secondary:hover {
@@ -252,10 +242,14 @@
   background: #f9fafb;
 }
 
+.aiweb-door-google-mark {
+  flex: none;
+}
+
 .aiweb-door-browser-link {
-  margin: 0.9rem 0 0;
+  margin: 0.65rem 0 0;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--door-mute);
 }
@@ -271,54 +265,82 @@
 }
 
 .aiweb-door-note {
+  --door-term-fg: #33ff66;
+  --door-term-dim: #1f9a45;
+  --door-term-bg: #050805;
+  flex: none;
   display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
+  flex-direction: column;
+  gap: 0.2rem;
   width: min(100%, 24.5rem);
-  padding: 0.85rem 0.95rem;
-  border-radius: 0.85rem;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1e3a8a;
+  max-height: 9.5rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.4rem;
+  overflow: auto;
+  background:
+    linear-gradient(180deg, rgba(51, 255, 102, 0.04), transparent 40%),
+    var(--door-term-bg);
+  border: 1px solid rgba(51, 255, 102, 0.28);
+  box-shadow:
+    inset 0 0 0 1px rgba(51, 255, 102, 0.06),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+  color: var(--door-term-fg);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 .aiweb-door-note--live {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-  color: #14532d;
-}
-
-.aiweb-door-note-icon {
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-top: 0.15rem;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  box-shadow: inset 0 0 0 3px transparent;
-  background: currentColor;
-  opacity: 0.85;
+  --door-term-fg: #33ff66;
+  --door-term-dim: #1f9a45;
+  --door-term-bg: #050805;
 }
 
 .aiweb-door-note-title {
   margin: 0;
-  font-size: 0.88rem;
-  font-weight: 750;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--door-term-fg);
+}
+
+.aiweb-door-note-title::before {
+  content: '> ';
+  color: var(--door-term-dim);
+}
+
+.aiweb-door-net-live {
+  margin: 0.3rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.aiweb-door-net-live-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
+  font-size: 0.68rem;
   line-height: 1.3;
 }
 
-.aiweb-door-note-body {
-  margin: 0.25rem 0 0;
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.4;
-  opacity: 0.9;
+.aiweb-door-net-live-row dt {
+  margin: 0;
+  font-weight: 600;
+  color: var(--door-term-dim);
+  text-transform: lowercase;
 }
 
-.aiweb-door-footer {
-  padding: 1rem 1.25rem 1.35rem;
-  text-align: center;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #9ca3af;
+.aiweb-door-net-live-row dt::after {
+  content: ':';
 }
+
+.aiweb-door-net-live-row dd {
+  margin: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+  color: var(--door-term-fg);
+}
+

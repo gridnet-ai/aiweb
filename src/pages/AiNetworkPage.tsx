@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { NetworkCoverageMap } from '@/components/corp/NetworkCoverageMap';
 import { useLandingTheme } from '@/hooks/useLandingTheme';
@@ -8,7 +8,6 @@ import {
   AIWA_PATH,
   AIWEB_NETWORK_PATH,
   BROWSER_PATH,
-  HOME_PATH,
 } from '@/lib/corpSiteRoutes';
 import { AIWEB_NETWORK_FAQS } from '@/lib/siteSeo';
 import '@/styles/landingV2.css';
@@ -21,6 +20,10 @@ const SCOPES = [
     place: 'Building / Campus',
     scope: 'Local network scope',
     pool: 'Below 1M aiWh (sizing guideline)',
+    image: {
+      src: '/corporate/network/people-community.jpg',
+      alt: 'People gathered around a phone in a bright cafe.',
+    },
   },
   {
     id: 'man',
@@ -28,6 +31,10 @@ const SCOPES = [
     place: 'District / City',
     scope: 'Metropolitan network scope',
     pool: '1M–50M aiWh (sizing guideline)',
+    image: {
+      src: '/corporate/network/ai-man-street.png',
+      alt: 'Street Wi‑Fi kiosk on a city sidewalk outside a cafe.',
+    },
   },
   {
     id: 'wan',
@@ -35,6 +42,10 @@ const SCOPES = [
     place: 'Connected network',
     scope: 'Wide-area network scope',
     pool: 'Above 50M aiWh (sizing guideline)',
+    image: {
+      src: '/corporate/network/ai-wan-city.jpg',
+      alt: 'City skyline at night linked by glowing network arcs.',
+    },
   },
 ] as const;
 
@@ -71,28 +82,22 @@ export function AiNetworkPage() {
     <div className={`landing-v2${isDark ? ' landing-v2--dark' : ''}`}>
       <LandingNavV2 />
       <main className="ain-mkt">
-        <section id="coverage" className="ain-mkt-hero" aria-label="AIWEB coverage">
-          <div className="ain-mkt-hero-copy">
-            <h1 className="ain-mkt-headline">
+        <section
+          id="coverage"
+          className="lv2p-network"
+          aria-label="AIWEB managed AI networks"
+        >
+          <div className="lv2p-network-copy">
+            <h1 className="lv2p-network-headline">
               We deploy{' '}
-              <span className="ain-mkt-headline-mark">Super Practical</span> managed AI networks
-              for cities and enterprises.
+              <span className="lv2p-network-headline-mark">Super Practical</span> managed AI
+              networks for cities and enterprises.
             </h1>
-            <p className="ain-mkt-support">
+            <p className="lv2p-network-support">
               Built for government and business, and for the people and communities they serve.
-              AIWEB is an independent company—not a government service.
-            </p>
-            <p className="ain-mkt-support">
-              <Link to={`${HOME_PATH}#enterprise`}>Enterprise</Link>
-              {' · '}
-              <Link to={AIWA_PATH}>AIWEB App</Link>
-              {' · '}
-              <Link to={`${HOME_PATH}#faq`}>FAQ</Link>
             </p>
           </div>
-          <div className="ain-mkt-hero-map">
-            <NetworkCoverageMap showDesktopDetail={false} />
-          </div>
+          <NetworkCoverageMap showDesktopDetail={false} />
         </section>
 
         <section
@@ -198,9 +203,9 @@ export function AiNetworkPage() {
             <h2 className="ain-mkt-scale-title">From one campus to connected cities.</h2>
             <ul className="ain-mkt-scale-grid">
               {SCOPES.map((item) => (
-                <li key={item.id} className="ain-mkt-scale-card">
-                  <span className="ain-mkt-scale-icon" aria-hidden>
-                    <Building2 size={18} strokeWidth={2} />
+                <li key={item.id} className="ain-mkt-scale-card ain-mkt-scale-card--media">
+                  <span className="ain-mkt-scale-icon ain-mkt-scale-icon--media">
+                    <img src={item.image.src} alt={item.image.alt} />
                   </span>
                   <h3 className="ain-mkt-scale-name">{item.title}</h3>
                   <p className="ain-mkt-scale-place">{item.place}</p>

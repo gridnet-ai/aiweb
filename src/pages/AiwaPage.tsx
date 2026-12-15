@@ -13,7 +13,7 @@ export function AiwaPage() {
   const fromDoor = params.get('from') === 'door';
   const network = params.get('network');
   const networkLabel =
-    network === 'sa-tx' ? 'San Antonio · AI-MAN' : fromDoor ? 'General' : null;
+    network === 'sa-tx' ? 'San Antonio · AI-MAN' : fromDoor ? 'AI-PN · Public Network' : null;
 
   useMarketingPageSeo({
     title: 'AIWEB App | Connect to Your AI Network',
@@ -32,7 +32,9 @@ export function AiwaPage() {
             {networkLabel ? (
               <p className="aiwa-mkt-context" aria-label="Active network context">
                 {networkLabel}
-                {networkLabel === 'General' ? ' · wherever you’re connected' : ' · local + general'}
+                {networkLabel.startsWith('AI-PN')
+                  ? ' · public internet access'
+                  : ' · local + general'}
               </p>
             ) : null}
             <h1 className="aiwa-mkt-headline">

@@ -1323,6 +1323,11 @@
   padding-top: 3.25rem;
 }
 
+/* Coverage hero clones the homepage network section (nav padding lives on .lv2p-network) */
+.ain-mkt:has(> .lv2p-network) {
+  padding-top: 0;
+}
+
 .ain-mkt-subnav {
   position: sticky;
   top: 3.25rem;
@@ -1370,90 +1375,6 @@
   text-transform: uppercase;
   color: var(--ain-ink);
   text-decoration: none;
-}
-
-.ain-mkt-hero {
-  --lv2p-network-blue: #007aff;
-  --lv2p-network-grid: rgba(0, 122, 255, 0.11);
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: clamp(1.5rem, 3.5vh, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) clamp(1.75rem, 4vh, 2.75rem);
-  box-sizing: border-box;
-  background:
-    radial-gradient(ellipse 80% 60% at 55% 48%, rgba(0, 122, 255, 0.08), transparent 72%),
-    linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
-}
-
-.ain-mkt-hero-copy {
-  width: min(100%, 44rem);
-  margin: 0 auto 1.25rem;
-  text-align: center;
-}
-
-.ain-mkt-headline {
-  margin: 0;
-  font-size: clamp(1.7rem, 3.6vw, 2.65rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-  color: var(--ain-ink);
-}
-
-.ain-mkt-headline-mark {
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--ain-blue, #007aff);
-  white-space: nowrap;
-}
-
-.ain-mkt-support {
-  margin: 0.75rem auto 0;
-  max-width: 34rem;
-  font-size: clamp(1rem, 1.7vw, 1.12rem);
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--ain-mute);
-}
-
-.ain-mkt-audience {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.15rem;
-}
-
-.ain-mkt-audience-btn {
-  appearance: none;
-  border: 1.5px solid rgba(15, 23, 42, 0.12);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ain-ink);
-  padding: 0.55rem 1.05rem;
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.ain-mkt-audience-btn.is-active {
-  background: var(--ain-blue);
-  border-color: var(--ain-blue);
-  color: #ffffff;
-}
-
-.ain-mkt-hero-map {
-  position: relative;
-  min-height: 0;
-}
-
-.ain-mkt-hero-map .lv2p-network-stage {
-  --lv2p-network-blue: #007aff;
-  --lv2p-network-grid: rgba(0, 122, 255, 0.11);
-  min-height: 14rem;
 }
 
 .ain-mkt-utility {
@@ -1695,7 +1616,8 @@
   color: var(--ain-blue);
 }
 
-.ain-mkt-product-icon--media {
+.ain-mkt-product-icon--media,
+.ain-mkt-scale-icon--media {
   width: calc(100% + 2.4rem);
   max-width: none;
   height: auto;
@@ -1713,6 +1635,23 @@
   height: auto;
   object-fit: contain;
   object-position: top center;
+}
+
+.ain-mkt-scale-icon--media {
+  aspect-ratio: 16 / 10;
+  background: #e8eef5;
+}
+
+.ain-mkt-scale-icon--media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ain-mkt-scale-card--media .ain-mkt-scale-name {
+  margin-top: 1rem;
 }
 
 .ain-mkt-product-name,
@@ -1879,7 +1818,6 @@
 
 .landing-v2--dark .ain-mkt-subnav-link,
 .landing-v2--dark .ain-mkt-subnav-live,
-.landing-v2--dark .ain-mkt-headline,
 .landing-v2--dark .ain-mkt-band-title,
 .landing-v2--dark .ain-mkt-products-title,
 .landing-v2--dark .ain-mkt-scale-title,
@@ -1889,33 +1827,11 @@
   color: #f4f5f7;
 }
 
-.landing-v2--dark .ain-mkt-headline-mark {
-  color: #5eb0ff;
-}
-
-.landing-v2--dark .ain-mkt-support,
 .landing-v2--dark .ain-mkt-band-body,
 .landing-v2--dark .ain-mkt-product-detail,
 .landing-v2--dark .ain-mkt-scale-place,
 .landing-v2--dark .ain-mkt-scale-scope {
   color: #9aa0ab;
-}
-
-.landing-v2--dark .ain-mkt-hero {
-  background:
-    radial-gradient(ellipse 80% 60% at 55% 48%, rgba(0, 122, 255, 0.18), transparent 72%),
-    linear-gradient(180deg, #0a0a0b 0%, #111214 100%);
-}
-
-.landing-v2--dark .ain-mkt-audience-btn {
-  background: #16181c;
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #f4f5f7;
-}
-
-.landing-v2--dark .ain-mkt-audience-btn.is-active {
-  background: var(--ain-blue);
-  border-color: var(--ain-blue);
 }
 
 .landing-v2--dark .ain-mkt-products,

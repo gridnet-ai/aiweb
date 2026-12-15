@@ -6,8 +6,9 @@ export const NETWORK_NODES = [
   {
     id: 'sf',
     city: 'San Francisco, CA',
-    x: 8.1,
-    y: 38.5,
+    // Contiguous US map % — San Francisco Bay Area
+    x: 8.8,
+    y: 39.0,
     labelSide: 'left' as const,
     status: 'live' as const,
     networkClass: 'AI-MAN' as const,
@@ -16,8 +17,9 @@ export const NETWORK_NODES = [
   {
     id: 'sa',
     city: 'San Antonio, TX',
-    x: 51.2,
-    y: 72.5,
+    // Contiguous US map % — San Antonio, south-central Texas
+    x: 46.5,
+    y: 78.0,
     labelSide: 'right' as const,
     status: 'live' as const,
     networkClass: 'AI-MAN' as const,

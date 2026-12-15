@@ -89,7 +89,8 @@ export default function App() {
         <Route path="/aiwh" element={<AiWhPage />} />
         <Route path="/aiweb" element={<AiNetworkPage />} />
         <Route path="/aiwa" element={<AiwaPage />} />
-        <Route path="/app" element={<AiwebAppDoorPage />} />
+        <Route path="/portal" element={<AiwebAppDoorPage />} />
+        <Route path="/app" element={<Navigate to="/portal" replace />} />
         <Route path="/harness" element={<HarnessPage />} />
         <Route path="/geekdom" element={<GeekdomPage />} />
         <Route path="/phone" element={<PhonePage />} />
