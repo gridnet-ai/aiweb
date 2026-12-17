@@ -1782,6 +1782,17 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
   return (
     <div className="lv2p">
       <HeroNetworkDeploy />
+      <section className="lv2p-network-tagline" aria-label="AIWEB tagline">
+        <h2 className="lv2p-network-tagline-text">Building America’s most secure AI network.</h2>
+        <figure className="lv2p-network-tagline-media">
+          <img
+            src="/corporate/network/connect-ai-wifi.png?v=2"
+            alt="Connect to AI-Wifi — smiling woman working at a laptop with a notebook over a lavender backdrop and chat bubble icons."
+            width={819}
+            height={819}
+          />
+        </figure>
+      </section>
       <NetworkEnterpriseBand />
       <NetworkCommunitiesBand />
       <NetworkScopesBand />

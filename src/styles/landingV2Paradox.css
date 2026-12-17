@@ -649,6 +649,36 @@
   animation: lv2p-network-rise 0.75s ease-out both;
 }
 
+.lv2p-network-tagline {
+  width: min(100%, 68rem);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4.5vh, 3rem) clamp(1.25rem, 4vw, 2.75rem) clamp(0.75rem, 2vh, 1.25rem);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.lv2p-network-tagline-text {
+  margin: 0;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--px-ink);
+}
+
+.lv2p-network-tagline-media {
+  width: min(100%, 34rem);
+  margin: clamp(1.25rem, 3vh, 2rem) auto 0;
+  background: transparent;
+}
+
+.lv2p-network-tagline-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .lv2p-network-headline {
   margin: 0;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
@@ -978,6 +1008,7 @@
 }
 
 .landing-v2--dark .lv2p-network-headline,
+.landing-v2--dark .lv2p-network-tagline-text,
 .landing-v2--dark .lv2p-network-support,
 .landing-v2--dark .lv2p-network-city,
 .landing-v2--dark .lv2p-network-detail-unit,
