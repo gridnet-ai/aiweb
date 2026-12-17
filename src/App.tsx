@@ -42,9 +42,33 @@ import { GeekdomPage } from '@/pages/GeekdomPage';
 import { PhoneAndroidPage } from '@/pages/PhoneAndroidPage';
 import { PhoneIosPage } from '@/pages/PhoneIosPage';
 import { PhonePage } from '@/pages/PhonePage';
+import WifiPortalPage from '@/pages/WifiPortalPage';
+import { AIWIFI_PATH, isAiWifiHost } from '@/lib/corpSiteRoutes';
 
 export default function App() {
   const { pathname } = useLocation();
+  if (isAiWifiHost()) {
+    return (
+      <Routes>
+        <Route path="/logout" element={<WifiPortalPage initialMode="logout" />} />
+        <Route path="/signout" element={<WifiPortalPage initialMode="logout" />} />
+        <Route path="/aiwifi/logout" element={<WifiPortalPage initialMode="logout" />} />
+        <Route path="/aiwifi/signout" element={<WifiPortalPage initialMode="logout" />} />
+        <Route path="/" element={<WifiPortalPage initialMode="login" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    );
+  }
+  if (pathname === AIWIFI_PATH || pathname.startsWith(`${AIWIFI_PATH}/`)) {
+    return (
+      <Routes>
+        <Route path={AIWIFI_PATH} element={<WifiPortalPage initialMode="login" />} />
+        <Route path={`${AIWIFI_PATH}/logout`} element={<WifiPortalPage initialMode="logout" />} />
+        <Route path={`${AIWIFI_PATH}/signout`} element={<WifiPortalPage initialMode="logout" />} />
+        <Route path={`${AIWIFI_PATH}/*`} element={<Navigate to={AIWIFI_PATH} replace />} />
+      </Routes>
+    );
+  }
   if (pathname.startsWith('/dev/aiweb-os')) {
     return <AiwebOsScratchPage />;
   }

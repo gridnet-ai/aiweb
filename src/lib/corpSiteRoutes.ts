@@ -47,6 +47,20 @@ export const PAGE_PATH = '/page';
 export const AIWH_PATH = '/aiwh';
 /** Marketing page for AIWEB managed AI networks. */
 export const AIWEB_NETWORK_PATH = '/aiweb';
+/** Standalone AI-Wifi captive login/logout portal path (also served at `/` on `aiwifi.theaiwebcompany.com`). */
+export const AIWIFI_PATH = '/aiwifi';
+/** True when the current hostname is dedicated to the AI-Wifi portal. */
+export function isAiWifiHost(
+  hostname: string = typeof window !== 'undefined' ? window.location.hostname : '',
+): boolean {
+  const host = hostname.toLowerCase();
+  return (
+    host === 'aiwifi.theaiwebcompany.com' ||
+    host === 'www.aiwifi.theaiwebcompany.com' ||
+    host === 'wifi.theaiwebcompany.com' ||
+    host === 'aiwifi.localhost'
+  );
+}
 /** Marketing page for AI WEB APP — agentic mobile experience. */
 export const AIWA_PATH = '/aiwa';
 /** Product front door — sign in to AIWEB (web / phone). */
