@@ -193,6 +193,88 @@ async function handleBrowserLaunchWaitlist(body) {
   return { status: 200, body: { ok: true } };
 }
 
+async function handlePhizzyWaitlist(body) {
+  const email = String(body.email || '')
+    .trim()
+    .toLowerCase();
+  const source = String(body.source || 'website')
+    .trim()
+    .slice(0, 120);
+  const page = String(body.page || '')
+    .trim()
+    .slice(0, 240);
+
+  if (!email || !EMAIL_RE.test(email)) {
+    return { status: 400, body: { error: 'A valid email is required.' } };
+  }
+
+  const homeUrl = 'https://www.theaiwebcompany.com/';
+  const welcome = await sendHtmlEmail({
+    to: email,
+    subject: 'Welcome to the Phizzy waitlist',
+    text: [
+      'Welcome to the Phizzy waitlist.',
+      '',
+      'You’re on the list for Phizzy, the physical AI agent designed to sit on your desk or live in your building.',
+      '',
+      'We’ll email you as Phizzy moves toward launch.',
+      '',
+      `See Phizzy: ${homeUrl}`,
+      '',
+      'Questions? Reply to this email or write support@theaiwebcompany.com.',
+      '',
+      'AI Web Company',
+      '110 E Houston Street, 3rd Floor',
+      'San Antonio, TX 78205',
+      '',
+      '— The AIWEB team',
+    ].join('\n'),
+    html: [
+      '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:16px;line-height:1.5;color:#14181e;max-width:32rem;">',
+      '<p style="margin:0 0 1rem;"><strong>Welcome to the Phizzy waitlist.</strong></p>',
+      '<p style="margin:0 0 1rem;">You’re on the list for Phizzy, the physical AI agent designed to sit on your desk or live in your building.</p>',
+      '<p style="margin:0 0 1rem;">We’ll email you as Phizzy moves toward launch.</p>',
+      `<p style="margin:0 0 1rem;"><a href="${homeUrl}" style="color:#14181e;">See Phizzy</a></p>`,
+      '<p style="margin:0 0 1rem;">Questions? Reply to this email or write <a href="mailto:support@theaiwebcompany.com" style="color:#14181e;">support@theaiwebcompany.com</a>.</p>',
+      '<p style="margin:0 0 0.35rem;">AI Web Company<br>110 E Houston Street, 3rd Floor<br>San Antonio, TX 78205</p>',
+      '<p style="margin:1rem 0 0;">— The AIWEB team</p>',
+      '</div>',
+    ].join(''),
+    context: 'phizzy-waitlist-welcome',
+  });
+
+  if (!welcome.sent) {
+    return {
+      status: welcome.reason === 'smtp_unconfigured' ? 503 : 502,
+      body: {
+        error:
+          welcome.reason === 'smtp_unconfigured'
+            ? 'Waitlist email is not configured yet.'
+            : 'Could not send the welcome email. Try again shortly.',
+      },
+    };
+  }
+
+  const notifyTo = (process.env.SMTP_FROM || 'support@theaiwebcompany.com').trim();
+  const detailLines = [
+    `Email: ${email}`,
+    source ? `Source: ${source}` : '',
+    page ? `Page: ${page}` : '',
+    `When: ${new Date().toISOString()}`,
+  ].filter(Boolean);
+  void sendHtmlEmail({
+    to: notifyTo,
+    subject: 'Phizzy waitlist signup',
+    text: ['New Phizzy waitlist signup.', '', ...detailLines].join('\n'),
+    html: `<p><strong>New Phizzy waitlist signup</strong></p><ul>${detailLines
+      .map((line) => `<li>${escapeHtml(line)}</li>`)
+      .join('')}</ul>`,
+    context: 'phizzy-waitlist-notify',
+  });
+
+  return { status: 200, body: { ok: true } };
+}
+
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', SITE_ORIGIN);
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -211,6 +293,19 @@ const server = http.createServer(async (req, res) => {
       const raw = await readBody(req);
       const body = raw ? JSON.parse(raw) : {};
       const result = await handleBrowserLaunchWaitlist(body);
+      json(res, result.status, result.body);
+    } catch (err) {
+      console.error(err);
+      json(res, 500, { error: err instanceof Error ? err.message : 'Waitlist failed' });
+    }
+    return;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/phizzy-waitlist') {
+    try {
+      const raw = await readBody(req);
+      const body = raw ? JSON.parse(raw) : {};
+      const result = await handlePhizzyWaitlist(body);
       json(res, result.status, result.body);
     } catch (err) {
       console.error(err);

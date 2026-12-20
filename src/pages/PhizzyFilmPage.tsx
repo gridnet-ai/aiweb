@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import { Volume2, VolumeX } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
+import { PhizzyWaitlistSection } from '@/components/corp/PhizzyWaitlist';
 import { getPhizzyFilm, phizzyFilmPath } from '@/lib/phizzyFilms';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
 import '@/styles/landingV2.css';
@@ -143,6 +144,14 @@ export function PhizzyFilmPage() {
             </button>
           </div>
         </section>
+        <PhizzyWaitlistSection
+          source={`phizzy-page-${film.slug}`}
+          lede={
+            film.id === 'gen1'
+              ? 'Be first in line for Phizzy Gen1. Leave your email and we’ll welcome you to the list.'
+              : `Join the Phizzy waitlist for ${film.title}. Leave your email and we’ll welcome you to the list.`
+          }
+        />
         <AiWifiRouterSection />
       </main>
     </div>

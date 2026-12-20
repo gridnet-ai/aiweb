@@ -9,6 +9,9 @@
  * Browser launch waitlist: POST /api/browser-launch-waitlist
  * Notifies support@ via Gmail SMTP (Google App Password) until the signed
  * Browser installer is public.
+ *
+ * Phizzy waitlist: POST /api/phizzy-waitlist
+ * Sends a welcome email to the subscriber and notifies support@.
  */
 import { onRequest } from 'firebase-functions/v2/https';
 import { defineString } from 'firebase-functions/params';
@@ -37,6 +40,14 @@ function isWaitlistPath(path: string): boolean {
     path === '/api/browser-launch-waitlist' ||
     path === '/browser-launch-waitlist' ||
     path.endsWith('/api/browser-launch-waitlist')
+  );
+}
+
+function isPhizzyWaitlistPath(path: string): boolean {
+  return (
+    path === '/api/phizzy-waitlist' ||
+    path === '/phizzy-waitlist' ||
+    path.endsWith('/api/phizzy-waitlist')
   );
 }
 
@@ -137,6 +148,95 @@ async function handleBrowserLaunchWaitlist(
   res.status(200).json({ ok: true });
 }
 
+async function handlePhizzyWaitlist(
+  req: { body?: unknown },
+  res: {
+    status: (code: number) => { json: (body: unknown) => void };
+  },
+): Promise<void> {
+  const body =
+    req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+  const email = String(body.email ?? '')
+    .trim()
+    .toLowerCase();
+  const source = String(body.source ?? 'website')
+    .trim()
+    .slice(0, 120);
+  const page = String(body.page ?? '')
+    .trim()
+    .slice(0, 240);
+
+  if (!email || !EMAIL_RE.test(email)) {
+    res.status(400).json({ error: 'A valid email is required.' });
+    return;
+  }
+
+  const homeUrl = 'https://www.theaiwebcompany.com/';
+  const welcome = await sendHtmlEmail({
+    to: email,
+    subject: 'Welcome to the Phizzy waitlist',
+    text: [
+      'Welcome to the Phizzy waitlist.',
+      '',
+      'You’re on the list for Phizzy, the physical AI agent designed to sit on your desk or live in your building.',
+      '',
+      'We’ll email you as Phizzy moves toward launch.',
+      '',
+      `See Phizzy: ${homeUrl}`,
+      '',
+      'Questions? Reply to this email or write support@theaiwebcompany.com.',
+      '',
+      'AI Web Company',
+      '110 E Houston Street, 3rd Floor',
+      'San Antonio, TX 78205',
+      '',
+      '— The AIWEB team',
+    ].join('\n'),
+    html: [
+      '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:16px;line-height:1.5;color:#14181e;max-width:32rem;">',
+      '<p style="margin:0 0 1rem;"><strong>Welcome to the Phizzy waitlist.</strong></p>',
+      '<p style="margin:0 0 1rem;">You’re on the list for Phizzy, the physical AI agent designed to sit on your desk or live in your building.</p>',
+      '<p style="margin:0 0 1rem;">We’ll email you as Phizzy moves toward launch.</p>',
+      `<p style="margin:0 0 1rem;"><a href="${homeUrl}" style="color:#14181e;">See Phizzy</a></p>`,
+      '<p style="margin:0 0 1rem;">Questions? Reply to this email or write <a href="mailto:support@theaiwebcompany.com" style="color:#14181e;">support@theaiwebcompany.com</a>.</p>',
+      '<p style="margin:0 0 0.35rem;">AI Web Company<br>110 E Houston Street, 3rd Floor<br>San Antonio, TX 78205</p>',
+      '<p style="margin:1rem 0 0;">— The AIWEB team</p>',
+      '</div>',
+    ].join(''),
+    context: 'phizzy-waitlist-welcome',
+  });
+
+  if (!welcome.sent) {
+    const status = welcome.reason === 'smtp_unconfigured' ? 503 : 502;
+    res.status(status).json({
+      error:
+        welcome.reason === 'smtp_unconfigured'
+          ? 'Waitlist email is not configured yet.'
+          : 'Could not send the welcome email. Try again shortly.',
+    });
+    return;
+  }
+
+  const notifyTo = (smtpFrom.value().trim() || 'support@theaiwebcompany.com').trim();
+  const detailLines = [
+    `Email: ${email}`,
+    source ? `Source: ${source}` : '',
+    page ? `Page: ${page}` : '',
+    `When: ${new Date().toISOString()}`,
+  ].filter(Boolean);
+  void sendHtmlEmail({
+    to: notifyTo,
+    subject: 'Phizzy waitlist signup',
+    text: ['New Phizzy waitlist signup.', '', ...detailLines].join('\n'),
+    html: `<p><strong>New Phizzy waitlist signup</strong></p><ul>${detailLines
+      .map((line) => `<li>${escapeHtml(line)}</li>`)
+      .join('')}</ul>`,
+    context: 'phizzy-waitlist-notify',
+  });
+
+  res.status(200).json({ ok: true });
+}
+
 export const api = onRequest(
   {
     cors: false,
@@ -197,6 +297,11 @@ export const api = onRequest(
 
     if (req.method === 'POST' && isWaitlistPath(path)) {
       await handleBrowserLaunchWaitlist(req, res);
+      return;
+    }
+
+    if (req.method === 'POST' && isPhizzyWaitlistPath(path)) {
+      await handlePhizzyWaitlist(req, res);
       return;
     }
 
