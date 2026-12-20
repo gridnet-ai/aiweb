@@ -50,14 +50,6 @@
   color: #0071e3;
 }
 
-.aiw-local-connect {
-  padding: 0.28rem 0.75rem;
-  border-radius: 999px;
-  background: #0071e3;
-  color: #fff !important;
-  font-weight: 650 !important;
-}
-
 .aiw-hero,
 .aiw-providers,
 .aiw-specs,
@@ -250,10 +242,6 @@
 }
 
 @media (max-width: 900px) {
-  .aiw-local-links a:not(.aiw-local-connect) {
-    display: none;
-  }
-
   .aiw-feature,
   .aiw-specs {
     grid-template-columns: 1fr;

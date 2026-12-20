@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
-import { AIWIFI_PATH, AIWIFI_PRODUCT_PATH } from '@/lib/corpSiteRoutes';
+import { AIWIFI_PRODUCT_PATH } from '@/lib/corpSiteRoutes';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
@@ -35,9 +34,6 @@ export function AiWifiProductPage() {
             <a href="#overview">Overview</a>
             <a href="#providers">Providers</a>
             <a href="#specs">Specs</a>
-            <Link className="aiw-local-connect" to={AIWIFI_PATH}>
-              Connect
-            </Link>
           </div>
         </div>
       </nav>
@@ -134,14 +130,6 @@ export function AiWifiProductPage() {
               alt="Rear of the Ai-WiFi router showing USB 3.0, LAN, 2.5G WAN, and power ports."
             />
           </figure>
-        </section>
-
-        <section className="aiw-close" aria-label="Connect to Ai-WiFi">
-          <h2>Connect to Ai-WiFi.</h2>
-          <p>Sign in on the network and get online.</p>
-          <Link className="aiw-close-link" to={AIWIFI_PATH}>
-            Connect
-          </Link>
         </section>
       </main>
     </div>

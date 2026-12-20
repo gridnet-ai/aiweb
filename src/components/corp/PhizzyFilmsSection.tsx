@@ -1,12 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { PHIZZY_FILMS, phizzyFilmPath } from '@/lib/phizzyFilms';
 
 const IN_VIEW = 0.45;
 
 export function PhizzyFilmsSection() {
   const rootRef = useRef<HTMLElement>(null);
+  const soundOnRef = useRef(false);
+  const activeIdRef = useRef<string | null>(null);
+  const playFilmRef = useRef<(video: HTMLVideoElement, withSound: boolean) => void>(() => undefined);
+  const [soundOn, setSoundOn] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  soundOnRef.current = soundOn;
+  activeIdRef.current = activeId;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -17,14 +25,50 @@ export function PhizzyFilmsSection() {
     const ratios = new Map<HTMLVideoElement, number>();
     let pinned: HTMLVideoElement | null = null;
 
-    const playOnly = (target: HTMLVideoElement | null) => {
+    const filmId = (video: HTMLVideoElement) => video.dataset.filmId ?? null;
+
+    const setActive = (id: string | null) => {
+      activeIdRef.current = id;
+      setActiveId(id);
+    };
+
+    const hush = (video: HTMLVideoElement) => {
+      video.pause();
+      video.muted = true;
+    };
+
+    const enforceSolo = (target: HTMLVideoElement | null) => {
       videos.forEach((video) => {
-        if (video === target) {
-          if (video.paused) void video.play().catch(() => undefined);
+        if (video !== target) hush(video);
+      });
+    };
+
+    const playOnly = (target: HTMLVideoElement | null) => {
+      enforceSolo(target);
+      setActive(target ? filmId(target) : null);
+
+      if (!target) return;
+
+      target.muted = !soundOnRef.current;
+      target.volume = 1;
+      void target.play().then(() => {
+        if (activeIdRef.current !== filmId(target)) {
+          hush(target);
           return;
         }
-        if (!video.paused) video.pause();
-      });
+        enforceSolo(target);
+        target.muted = !soundOnRef.current;
+        if (target.paused) void target.play().catch(() => undefined);
+      }).catch(() => undefined);
+    };
+
+    playFilmRef.current = (video, withSound) => {
+      if (withSound) {
+        soundOnRef.current = true;
+        setSoundOn(true);
+      }
+      pinned = video;
+      playOnly(video);
     };
 
     const visibleEnough = (video: HTMLVideoElement) => (ratios.get(video) ?? 0) >= IN_VIEW;
@@ -68,8 +112,7 @@ export function PhizzyFilmsSection() {
 
     const onTap = (event: Event) => {
       const video = event.currentTarget as HTMLVideoElement;
-      pinned = video;
-      playOnly(video);
+      playFilmRef.current(video, true);
     };
 
     const onKey = (event: KeyboardEvent) => {
@@ -78,10 +121,25 @@ export function PhizzyFilmsSection() {
       onTap(event);
     };
 
+    const onPlay = (event: Event) => {
+      const video = event.currentTarget as HTMLVideoElement;
+      if (filmId(video) !== activeIdRef.current) {
+        hush(video);
+        return;
+      }
+      enforceSolo(video);
+      video.muted = !soundOnRef.current;
+    };
+
     videos.forEach((video) => {
+      video.pause();
+      video.muted = true;
+      video.volume = 1;
       observer.observe(video);
       video.addEventListener('click', onTap);
       video.addEventListener('keydown', onKey);
+      video.addEventListener('play', onPlay);
+      video.addEventListener('playing', onPlay);
     });
 
     return () => {
@@ -89,28 +147,61 @@ export function PhizzyFilmsSection() {
       videos.forEach((video) => {
         video.removeEventListener('click', onTap);
         video.removeEventListener('keydown', onKey);
-        video.pause();
+        video.removeEventListener('play', onPlay);
+        video.removeEventListener('playing', onPlay);
+        hush(video);
       });
     };
   }, []);
+
+  const toggleSound = (filmId: string) => {
+    const root = rootRef.current;
+    const video = root?.querySelector<HTMLVideoElement>(`video[data-film-id="${filmId}"]`);
+    if (!video) return;
+    if (soundOn && activeId === filmId) {
+      soundOnRef.current = false;
+      setSoundOn(false);
+      root?.querySelectorAll('video').forEach((item) => {
+        item.muted = true;
+      });
+      return;
+    }
+    playFilmRef.current(video, true);
+  };
 
   return (
     <section ref={rootRef} className="lv2p-phizzy" aria-label="Phizzy films">
       {PHIZZY_FILMS.map((film) => (
         <figure key={film.id} className="lv2p-phizzy-film">
           {film.id === 'gen1' ? null : <figcaption className="lv2p-phizzy-title">{film.title}</figcaption>}
-          <video
-            className={film.id === 'gen1' ? 'lv2p-phizzy-video lv2p-phizzy-video--gen1' : 'lv2p-phizzy-video'}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={film.poster}
-            tabIndex={0}
-            aria-label={`${film.label} Tap to play.`}
-          >
-            <source src={film.src} type="video/mp4" />
-          </video>
+          <div className="lv2p-phizzy-stage">
+            <video
+              className={film.id === 'gen1' ? 'lv2p-phizzy-video lv2p-phizzy-video--gen1' : 'lv2p-phizzy-video'}
+              data-film-id={film.id}
+              muted={!(soundOn && activeId === film.id)}
+              loop
+              playsInline
+              preload="metadata"
+              poster={film.poster}
+              tabIndex={0}
+              aria-label={`${film.label} Tap to play with sound.`}
+            >
+              <source src={film.src} type="video/mp4" />
+            </video>
+            <button
+              type="button"
+              className="lv2p-phizzy-sound"
+              aria-pressed={soundOn && activeId === film.id}
+              aria-label={soundOn && activeId === film.id ? `Mute ${film.title}` : `Play ${film.title} with sound`}
+              onClick={() => toggleSound(film.id)}
+            >
+              {soundOn && activeId === film.id ? (
+                <Volume2 size={18} strokeWidth={2.25} aria-hidden />
+              ) : (
+                <VolumeX size={18} strokeWidth={2.25} aria-hidden />
+              )}
+            </button>
+          </div>
           <Link
             className="lv2p-phizzy-link"
             to={phizzyFilmPath(film.slug)}

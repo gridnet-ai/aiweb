@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
+import { Volume2, VolumeX } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
 import { getPhizzyFilm, phizzyFilmPath } from '@/lib/phizzyFilms';
@@ -11,6 +12,10 @@ export function PhizzyFilmPage() {
   const { slug } = useParams();
   const film = getPhizzyFilm(slug);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const soundOnRef = useRef(false);
+  const [soundOn, setSoundOn] = useState(false);
+
+  soundOnRef.current = soundOn;
 
   useMarketingPageSeo({
     title: film ? `${film.title} · Phizzy · AI Web Company` : 'Phizzy · AI Web Company',
@@ -20,6 +25,8 @@ export function PhizzyFilmPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    soundOnRef.current = false;
+    setSoundOn(false);
   }, [slug]);
 
   useEffect(() => {
@@ -28,9 +35,19 @@ export function PhizzyFilmPage() {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let pinned = false;
+    let playToken = 0;
 
-    const play = () => {
-      void video.play().catch(() => undefined);
+    const play = (withSound = false) => {
+      const token = ++playToken;
+      if (withSound) {
+        soundOnRef.current = true;
+        setSoundOn(true);
+      }
+      video.muted = !soundOnRef.current;
+      video.volume = 1;
+      void video.play().then(() => {
+        if (token !== playToken) video.pause();
+      }).catch(() => undefined);
     };
 
     const observer = new IntersectionObserver(
@@ -40,6 +57,7 @@ export function PhizzyFilmPage() {
         const inView = entry.isIntersecting && entry.intersectionRatio >= 0.45;
         if (!inView) {
           pinned = false;
+          playToken += 1;
           video.pause();
           return;
         }
@@ -50,7 +68,7 @@ export function PhizzyFilmPage() {
 
     const onTap = () => {
       pinned = true;
-      play();
+      play(true);
     };
 
     const onKey = (event: KeyboardEvent) => {
@@ -59,11 +77,14 @@ export function PhizzyFilmPage() {
       onTap();
     };
 
+    video.muted = true;
+    video.volume = 1;
     observer.observe(video);
     video.addEventListener('click', onTap);
     video.addEventListener('keydown', onKey);
 
     return () => {
+      playToken += 1;
       observer.disconnect();
       video.removeEventListener('click', onTap);
       video.removeEventListener('keydown', onKey);
@@ -75,25 +96,52 @@ export function PhizzyFilmPage() {
     return <Navigate to="/" replace />;
   }
 
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (soundOn) {
+      soundOnRef.current = false;
+      setSoundOn(false);
+      video.muted = true;
+      return;
+    }
+    soundOnRef.current = true;
+    setSoundOn(true);
+    video.muted = false;
+    video.volume = 1;
+    void video.play().catch(() => undefined);
+  };
+
   return (
     <div className="landing-v2">
       <LandingNavV2 />
       <main className="phizzy-page">
         <section className="phizzy-page-hero" aria-label={film.title}>
           <h1 className="phizzy-page-title">{film.title}</h1>
-          <video
-            ref={videoRef}
-            className={film.id === 'gen1' ? 'phizzy-page-video phizzy-page-video--gen1' : 'phizzy-page-video'}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={film.poster}
-            tabIndex={0}
-            aria-label={`${film.label} Tap to play.`}
-          >
-            <source src={film.src} type="video/mp4" />
-          </video>
+          <div className="phizzy-page-stage">
+            <video
+              ref={videoRef}
+              className={film.id === 'gen1' ? 'phizzy-page-video phizzy-page-video--gen1' : 'phizzy-page-video'}
+              muted={!soundOn}
+              loop
+              playsInline
+              preload="metadata"
+              poster={film.poster}
+              tabIndex={0}
+              aria-label={`${film.label} Tap to play with sound.`}
+            >
+              <source src={film.src} type="video/mp4" />
+            </video>
+            <button
+              type="button"
+              className="lv2p-phizzy-sound"
+              aria-pressed={soundOn}
+              aria-label={soundOn ? `Mute ${film.title}` : `Play ${film.title} with sound`}
+              onClick={toggleSound}
+            >
+              {soundOn ? <Volume2 size={18} strokeWidth={2.25} aria-hidden /> : <VolumeX size={18} strokeWidth={2.25} aria-hidden />}
+            </button>
+          </div>
         </section>
         <AiWifiRouterSection />
       </main>

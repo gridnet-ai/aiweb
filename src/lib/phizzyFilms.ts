@@ -55,6 +55,15 @@ export const PHIZZY_FILMS = [
     label: 'Phizzy at an event venue.',
     description: 'Phizzy for event venues.',
   },
+  {
+    id: 'defense',
+    slug: 'defense',
+    title: 'Defense',
+    src: '/corporate/network/videos/phizzy-defense.mp4',
+    poster: '/corporate/network/videos/phizzy-defense.jpg',
+    label: 'Phizzy at a defense forward operating base.',
+    description: 'Phizzy for defense.',
+  },
 ] as const;
 
 export type PhizzyFilm = (typeof PHIZZY_FILMS)[number];

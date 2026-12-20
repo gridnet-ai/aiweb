@@ -781,6 +781,11 @@
   color: var(--px-ink);
 }
 
+.lv2p-phizzy-stage,
+.phizzy-page-stage {
+  position: relative;
+}
+
 .lv2p-phizzy-film video {
   display: block;
   width: 100%;
@@ -791,6 +796,33 @@
   border-radius: 1.15rem;
   background: #ffffff;
   cursor: pointer;
+}
+
+.lv2p-phizzy-sound {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.lv2p-phizzy-sound:hover,
+.lv2p-phizzy-sound:focus-visible {
+  background: rgba(10, 10, 11, 0.9);
+}
+
+.lv2p-phizzy-sound:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
 }
 
 .lv2p-phizzy-video--gen1 {
