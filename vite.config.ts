@@ -13,7 +13,12 @@ export default defineConfig({
     port: 5173,
     host: true,
     watch: {
-      ignored: ['**/tmp/**', '**/session-backup/**', '**/public/downloads/**'],
+      ignored: [
+        '**/tmp/**',
+        '**/session-backup/**',
+        '**/public/downloads/**',
+        '**/public/corporate/network/videos/**',
+      ],
     },
     proxy: {
       '/api': {

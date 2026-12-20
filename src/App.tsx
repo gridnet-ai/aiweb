@@ -39,6 +39,7 @@ import { AiWhPage } from '@/pages/AiWhPage';
 import { AiNetworkPage } from '@/pages/AiNetworkPage';
 import { AiWifiProductPage } from '@/pages/AiWifiProductPage';
 import { CoveragePage } from '@/pages/CoveragePage';
+import { PhizzyFilmPage } from '@/pages/PhizzyFilmPage';
 import { AiwaPage } from '@/pages/AiwaPage';
 import { HarnessPage } from '@/pages/HarnessPage';
 import { GeekdomPage } from '@/pages/GeekdomPage';
@@ -117,6 +118,7 @@ export default function App() {
         <Route path="/aiweb" element={<AiNetworkPage />} />
         <Route path="/coverage" element={<CoveragePage />} />
         <Route path="/ai-wifi" element={<AiWifiProductPage />} />
+        <Route path="/phizzy/:slug" element={<PhizzyFilmPage />} />
         <Route path="/aiwa" element={<AiwaPage />} />
         <Route path="/harness" element={<HarnessPage />} />
         <Route path="/geekdom" element={<GeekdomPage />} />

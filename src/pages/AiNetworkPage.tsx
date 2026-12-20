@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
@@ -51,6 +52,117 @@ const SCOPES = [
   },
 ] as const;
 
+const NETWORK_AGENTS = [
+  {
+    id: 'manager',
+    name: 'Network Manager',
+    detail: 'Intake, priority, and final sign-off.',
+    src: '/corporate/network/agents/manager.svg',
+  },
+  {
+    id: 'team-lead',
+    name: 'Team Lead',
+    detail: 'Changes, dispatch, and close-out.',
+    src: '/corporate/network/agents/team-lead.svg',
+  },
+  {
+    id: 'network-administrator',
+    name: 'Network Administrator',
+    detail: 'Ai-WiFi, VLANs, and the captive portal.',
+    src: '/corporate/network/agents/network-administrator.svg',
+  },
+  {
+    id: 'systems-administrator',
+    name: 'Systems Administrator',
+    detail: 'Servers, patching, and storage.',
+    src: '/corporate/network/agents/systems-administrator.svg',
+  },
+  {
+    id: 'sre-observability-engineer',
+    name: 'SRE & Observability',
+    detail: 'Monitoring, uptime, and recovery.',
+    src: '/corporate/network/agents/sre-observability-engineer.svg',
+  },
+  {
+    id: 'database-administrator',
+    name: 'Database Administrator',
+    detail: 'Data stores, performance, and recovery.',
+    src: '/corporate/network/agents/database-administrator.svg',
+  },
+  {
+    id: 'application-engineer',
+    name: 'Application Engineer',
+    detail: 'APIs, functions, and integrations.',
+    src: '/corporate/network/agents/application-engineer.svg',
+  },
+  {
+    id: 'web-engineer',
+    name: 'Web Engineer',
+    detail: 'Sites, the portal, and hosting deploys.',
+    src: '/corporate/network/agents/web-engineer.svg',
+  },
+  {
+    id: 'qa-release-engineer',
+    name: 'QA & Release',
+    detail: 'Staging checks and release gates.',
+    src: '/corporate/network/agents/qa-release-engineer.svg',
+  },
+  {
+    id: 'security-analyst',
+    name: 'Security Analyst',
+    detail: 'Monitoring, response, and review.',
+    src: '/corporate/network/agents/security-analyst.svg',
+  },
+  {
+    id: 'iam-secrets-engineer',
+    name: 'IAM & Secrets',
+    detail: 'Access, identity, and secret handling.',
+    src: '/corporate/network/agents/iam-secrets-engineer.svg',
+  },
+  {
+    id: 'compliance-audit-officer',
+    name: 'Compliance & Audit',
+    detail: 'Policy, privacy, and audit.',
+    src: '/corporate/network/agents/compliance-audit-officer.svg',
+  },
+  {
+    id: 'ai-web-app-developer',
+    name: 'AI Web App Developer',
+    detail: 'The AIWEB App runtime and experience.',
+    src: '/corporate/network/agents/ai-web-app-developer.svg',
+  },
+  {
+    id: 'hardware-field-deployment-engineer',
+    name: 'Hardware & Field',
+    detail: 'Firmware, provisioning, and rollout.',
+    src: '/corporate/network/agents/hardware-field-deployment-engineer.svg',
+  },
+  {
+    id: 'red-team-appsec-engineer',
+    name: 'Red Team / AppSec',
+    detail: 'Adversarial testing and app security.',
+    src: '/corporate/network/agents/red-team-appsec-engineer.svg',
+  },
+  {
+    id: 'ai-safety-model-governance-engineer',
+    name: 'AI Safety & Governance',
+    detail: 'Model routing and safety controls.',
+    src: '/corporate/network/agents/ai-safety-model-governance-engineer.svg',
+  },
+  {
+    id: 'help-desk',
+    name: 'Help Desk',
+    detail: 'Employee support and escalation.',
+    src: '/corporate/network/agents/help-desk.svg',
+  },
+  {
+    id: 'crm',
+    name: 'CRM',
+    detail: 'Outreach, follow-ups, and opt-outs.',
+    src: '/corporate/network/agents/crm.svg',
+  },
+] as const;
+
 const REMOTE_PROVIDERS = [
   { id: 'chatgpt', label: 'ChatGPT', src: '/corporate/network/providers/chatgpt.png' },
   { id: 'claude', label: 'Claude', src: '/corporate/network/providers/claude.png' },
@@ -81,6 +193,16 @@ const AIWEB_CONTACT_HREF =
 
 export function AiNetworkPage() {
   const { isDark } = useLandingTheme();
+  const location = useLocation();
+
+  useEffect(() => {
+    const id = location.hash.replace(/^#/, '');
+    if (!id) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash, location.pathname]);
 
   useMarketingPageSeo({
     title: 'AIWEB for Communities & Government | Street-Smart AI for Your City',
@@ -205,6 +327,26 @@ export function AiNetworkPage() {
               alt="Families and neighbors gathered around a phone in a bright community space."
             />
           </figure>
+        </section>
+
+        <section id="agents" className="ain-mkt-agents" aria-label="IT agents that manage the AI network">
+          <div className="ain-mkt-agents-inner">
+            <p className="ain-mkt-band-eyebrow">Ai-WiFi</p>
+            <h2 className="ain-mkt-agents-title">IT agents that manage your ai-network.</h2>
+            <p className="ain-mkt-agents-body">
+              A dedicated IT team watches the network, supports the people who use it, and keeps
+              Ai-WiFi running.
+            </p>
+            <ul className="ain-mkt-agents-grid">
+              {NETWORK_AGENTS.map((agent) => (
+                <li key={agent.id} className="ain-mkt-agent">
+                  <img src={agent.src} alt="" width={72} height={72} />
+                  <h3 className="ain-mkt-agent-name">{agent.name}</h3>
+                  <p className="ain-mkt-agent-detail">{agent.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section id="products" className="ain-mkt-products" aria-label="Meet AIWEB">

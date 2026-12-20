@@ -33,6 +33,7 @@ import { WelcomeCloudCarousel } from '@/components/WelcomeCloudCarousel';
 import { HowItWorksLoopDiagram } from '@/components/HowItWorksLoopDiagram';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
 import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
+import { PhizzyFilmsSection } from '@/components/corp/PhizzyFilmsSection';
 import { NetworkCoverageMap } from '@/components/corp/NetworkCoverageMap';
 import '@/pitchdeck/prosper.css';
 
@@ -437,7 +438,7 @@ function HeroNetworkDeploy() {
           networks for cities and enterprises.
         </h1>
         <p className="lv2p-network-support">
-          Built for government and business, and for the people and communities they serve.
+          Building America’s most secure AI network.
         </p>
       </div>
       <NetworkCoverageMap showDesktopDetail={false} />
@@ -1783,9 +1784,15 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
   return (
     <div className="lv2p">
       <HeroNetworkDeploy />
+      <section className="lv2p-network-tagline lv2p-network-tagline--lead" aria-label="Phizzy Gen1">
+        <h2 className="lv2p-network-tagline-text">Phizzy Gen1</h2>
+        <p className="lv2p-network-tagline-sub">
+          The physical AI agents designed to sit on your desk or live in your building.
+        </p>
+      </section>
+      <PhizzyFilmsSection />
       <AiWifiRouterSection />
-      <section className="lv2p-network-tagline" aria-label="AIWEB tagline">
-        <h2 className="lv2p-network-tagline-text">Building America’s most secure AI network.</h2>
+      <section className="lv2p-network-tagline" aria-label="Connect to Ai-WiFi">
         <figure className="lv2p-network-tagline-media">
           <img
             src="/corporate/network/connect-ai-wifi.png?v=3"
