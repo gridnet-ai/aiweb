@@ -1,8 +1,20 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { getNewsPost } from '@/content/news';
 import { SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { NEWS_PATH } from '@/lib/corpSiteRoutes';
 import { useJsonLd, useMarketingPageSeo, useScrollReveal } from '@/hooks/useScrollReveal';
+import '@/styles/landingV2.css';
+import '@/styles/landingV2Paradox.css';
+import '@/styles/editorial.css';
+
+function formatDate(date: string) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
 
 export function NewsPostPage() {
   const { slug = '' } = useParams();
@@ -36,36 +48,55 @@ export function NewsPostPage() {
   if (!post) return <Navigate to={NEWS_PATH} replace />;
 
   return (
-    <article className="mx-auto w-full max-w-[720px] px-4 py-12 sm:px-5 md:px-8 md:py-16">
-      <Link
-        to={NEWS_PATH}
-        className="text-[13px] font-semibold text-marketing-crimson hover:text-marketing-crimsonDark"
-      >
-        ← News
-      </Link>
-      <p className="mt-8 font-mono-marketing text-[11px] font-bold uppercase tracking-[0.12em] text-marketing-muted2">
-        <time dateTime={post.date}>{post.date}</time>
-        <span className="mx-2 text-marketing-border">·</span>
-        {post.category}
-      </p>
-      <h1 className="mt-3 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-marketing-ink">
-        {post.title}
-      </h1>
-      <div className="marketing-reveal mt-8 space-y-4 text-[16px] leading-relaxed text-marketing-muted">
-        {post.body.map((p) => (
-          <p key={p.slice(0, 40)}>{p}</p>
-        ))}
-      </div>
-      {post.productUrl ? (
-        <a
-          href={post.productUrl}
-          className="mt-10 inline-flex text-[14px] font-semibold text-marketing-crimson"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Product detail →
-        </a>
-      ) : null}
-    </article>
+    <div className="landing-v2 ed-page">
+      <LandingNavV2 />
+      <article>
+        <header className="ed-report-hero">
+          <div className="ed-wrap ed-report-hero-grid">
+            <div>
+              <Link className="ed-back" to={NEWS_PATH}>
+                ← News
+              </Link>
+              <div className="ed-report-eyebrow">
+                <span>AI Web Company</span>
+                <span>·</span>
+                <span>{post.category}</span>
+              </div>
+              <h1>{post.title}</h1>
+              <p className="ed-report-deck">{post.summary}</p>
+              <div className="ed-report-meta">
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <span>{post.category}</span>
+              </div>
+            </div>
+            <div className="ed-number-card">
+              <div className="ed-number-label">Company news</div>
+              <strong>{post.date.slice(0, 4)}</strong>
+              <span>{formatDate(post.date)}</span>
+              <div className="ed-number-divider" />
+              <div className="ed-number-callout">
+                <b>{post.category}</b>
+                <span>Published by AI Web Company</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section className="ed-report-section">
+          <div className="ed-wrap ed-article-body">
+            {post.body.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+            {post.productUrl ? (
+              <p>
+                <a className="ed-read" href={post.productUrl} target="_blank" rel="noopener noreferrer">
+                  Product detail →
+                </a>
+              </p>
+            ) : null}
+          </div>
+        </section>
+      </article>
+    </div>
   );
 }

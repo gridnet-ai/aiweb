@@ -1,8 +1,20 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { getBlogPost } from '@/content/blog';
 import { SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { BLOG_PATH } from '@/lib/corpSiteRoutes';
 import { useJsonLd, useMarketingPageSeo, useScrollReveal } from '@/hooks/useScrollReveal';
+import '@/styles/landingV2.css';
+import '@/styles/landingV2Paradox.css';
+import '@/styles/editorial.css';
+
+function formatDate(date: string) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
 
 export function BlogPostPage() {
   const { slug = '' } = useParams();
@@ -36,27 +48,41 @@ export function BlogPostPage() {
   if (!post) return <Navigate to={BLOG_PATH} replace />;
 
   return (
-    <article className="mx-auto w-full max-w-[720px] px-4 py-12 sm:px-5 md:px-8 md:py-16">
-      <Link
-        to={BLOG_PATH}
-        className="text-[13px] font-semibold text-marketing-crimson hover:text-marketing-crimsonDark"
-      >
-        ← Blog
-      </Link>
-      <time
-        dateTime={post.date}
-        className="mt-8 block font-mono-marketing text-[11px] font-bold uppercase tracking-[0.12em] text-marketing-muted2"
-      >
-        {post.date}
-      </time>
-      <h1 className="mt-3 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-marketing-ink">
-        {post.title}
-      </h1>
-      <div className="marketing-reveal mt-8 space-y-4 text-[16px] leading-relaxed text-marketing-muted">
-        {post.body.map((p) => (
-          <p key={p.slice(0, 40)}>{p}</p>
-        ))}
-      </div>
-    </article>
+    <div className="landing-v2 ed-page">
+      <LandingNavV2 />
+      <article>
+        <header className="ed-report-hero">
+          <div className="ed-wrap ed-report-hero-grid">
+            <div>
+              <Link className="ed-back" to={BLOG_PATH}>
+                ← Articles
+              </Link>
+              <div className="ed-report-eyebrow">
+                <span>AI Web Company</span>
+                <span>·</span>
+                <span>Article</span>
+              </div>
+              <h1>{post.title}</h1>
+              <p className="ed-report-deck">{post.summary}</p>
+              <div className="ed-report-meta">
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+              </div>
+            </div>
+            <div className="ed-number-card">
+              <div className="ed-number-label">Company article</div>
+              <strong>{post.date.slice(0, 4)}</strong>
+              <span>{formatDate(post.date)}</span>
+            </div>
+          </div>
+        </header>
+        <section className="ed-report-section">
+          <div className="ed-wrap ed-article-body">
+            {post.body.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
   );
 }

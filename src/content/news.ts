@@ -8,14 +8,17 @@ export interface NewsPost {
   summary: string;
   body: string[];
   productUrl?: string;
+  /** Kept in source for local review, omitted from production listings and URLs. */
+  hideInProduction?: boolean;
 }
 
-export const NEWS_POSTS: NewsPost[] = [
+const ALL_NEWS_POSTS: NewsPost[] = [
   {
     slug: 'commercial-traction-satx-district-one',
     title: 'First paying customer and SATX District One LOI',
     date: '2026-06-15',
     category: 'partnership',
+    hideInProduction: true,
     summary:
       'AI Web Company recorded its first paying customer and a signed letter of intent for the San Antonio District One pilot.',
     body: [
@@ -61,6 +64,11 @@ export const NEWS_POSTS: NewsPost[] = [
     ],
   },
 ];
+
+/** Public news list. Production builds omit posts marked `hideInProduction`. */
+export const NEWS_POSTS: NewsPost[] = ALL_NEWS_POSTS.filter(
+  (post) => !(import.meta.env.PROD && post.hideInProduction),
+);
 
 export function getNewsPost(slug: string): NewsPost | undefined {
   return NEWS_POSTS.find((p) => p.slug === slug);

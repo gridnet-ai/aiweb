@@ -1,29 +1,32 @@
-import { FounderProfileSection } from '@/components/marketing/FounderProfileSection';
-import { PageHero } from '@/components/corp/PageHero';
-import { PRODUCT_URLS } from '@/lib/aiWebCompanyBrand';
+import { Link } from 'react-router-dom';
+import { LandingNavV2 } from '@/components/corp/LandingNavV2';
+import {
+  AIWEB_NETWORK_PATH,
+  COVERAGE_PATH,
+  RESEARCH_PATH,
+  TEAM_PATH,
+} from '@/lib/corpSiteRoutes';
 import { useJsonLd, useMarketingPageSeo, useScrollReveal } from '@/hooks/useScrollReveal';
 import { organizationJsonLd } from '@/lib/siteSeo';
+import '@/styles/landingV2.css';
+import '@/styles/landingV2Paradox.css';
+import '@/styles/editorial.css';
 
-const HOW_WE_SHOW_UP = [
+const CARDS = [
   {
-    title: 'Search',
-    body: 'Multi-model discovery and AI visibility through Big Search.',
-    href: PRODUCT_URLS.bigSearch,
+    to: TEAM_PATH,
+    title: 'Leadership',
+    image: '/marketing/leadership-card.png',
   },
   {
-    title: 'Publish',
-    body: 'Machine-readable presence for generative and answer engines via Publish To AI.',
-    href: PRODUCT_URLS.publishToAi,
+    to: AIWEB_NETWORK_PATH,
+    title: 'How the network works',
+    image: '/corporate/network/ai-wan-city.jpg',
   },
   {
-    title: 'AI Web Pages',
-    body: 'Structured pages agents and humans can both use — inside AI Web App.',
-    href: PRODUCT_URLS.aiWebApp,
-  },
-  {
-    title: 'IRL / VCAP',
-    body: 'Real-world presence and merchant surfaces — product-hosted, not on this domain.',
-    href: `${PRODUCT_URLS.aiWebApp}/irl`,
+    to: RESEARCH_PATH,
+    title: 'Research',
+    image: '/corporate/network/people-community.jpg',
   },
 ] as const;
 
@@ -32,79 +35,71 @@ export function AboutPage() {
   useMarketingPageSeo({
     title: 'About · AI Web Company',
     description:
-      'AIWEB is the commercial action layer for AI. Publish AIWEB Pages that AI agents can discover, understand, and act through.',
+      'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI for the place you call home, metered in aiWh.',
     canonicalPath: '/about',
   });
   useJsonLd(organizationJsonLd());
 
   return (
-    <>
-      <PageHero
-        eyebrow="About"
-        title="AIWEB is the commercial action layer for AI."
-        lede="Publish AIWEB Pages that AI agents can discover, understand, and act through. Build. Publish. Get discovered. Receive Calls. Respond. Improve. Repeat."
-      />
+    <div className="landing-v2 ed-page">
+      <LandingNavV2 />
+      <section className="ed-about">
+        <div className="ed-wrap">
+          <p className="ed-kicker">About AI Web Company</p>
+          <h1>Building America's most secure AI-network</h1>
+          <p className="ed-about-lede">
+            AIWEB deploys and operates managed AI networks for cities and enterprises, for
+            government, business, and the communities they serve.
+          </p>
 
-      <section className="marketing-reveal w-full border-t border-marketing-border px-4 py-14 sm:px-5 md:px-8 md:py-16">
-        <div className="mx-auto w-full max-w-[1080px]">
-          <p className="font-mono-marketing text-[11px] font-bold uppercase tracking-[0.16em] text-marketing-muted2">
-            Company
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-extrabold tracking-[-0.03em] text-marketing-ink">
-            Holding company for the AI Web portfolio
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-marketing-muted">
-            Product conversion for AIWEB OS lives on theaiwebcompany.com/pricing. Search, Publish
-            To AI, and AI Web App remain on their product domains. This site is also for company
-            story, talent, press, and capital — one canonical home per topic.
-          </p>
-        </div>
-      </section>
-
-      <section className="marketing-reveal w-full border-t border-marketing-border px-4 py-14 sm:px-5 md:px-8 md:py-16">
-        <div className="mx-auto w-full max-w-[1080px]">
-          <p className="font-mono-marketing text-[11px] font-bold uppercase tracking-[0.16em] text-marketing-muted2">
-            Mission
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-extrabold tracking-[-0.03em] text-marketing-ink">
-            AI as a utility
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-marketing-muted">
-            The same adoption curve that turned computing and the internet into everyday utilities is
-            happening again with AI. We build infrastructure so bots, agents, and humans can discover,
-            publish, and show up on that network.
-          </p>
-        </div>
-      </section>
-
-      <section className="marketing-reveal w-full border-t border-marketing-border px-4 py-14 sm:px-5 md:px-8 md:py-16">
-        <div className="mx-auto w-full max-w-[1080px]">
-          <p className="font-mono-marketing text-[11px] font-bold uppercase tracking-[0.16em] text-marketing-muted2">
-            How we show up
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-extrabold tracking-[-0.03em] text-marketing-ink">
-            Search · Publish · Pages · IRL
-          </h2>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2">
-            {HOW_WE_SHOW_UP.map((item) => (
-              <li key={item.title} className="border-t border-marketing-border pt-5">
-                <h3 className="text-lg font-bold text-marketing-ink">{item.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-marketing-muted">{item.body}</p>
-                <a
-                  href={item.href}
-                  className="mt-3 inline-flex text-[13px] font-semibold text-marketing-crimson hover:text-marketing-crimsonDark"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Product →
-                </a>
-              </li>
+          <div className="ed-about-cards" aria-label="Explore AI Web Company">
+            {CARDS.map((card) => (
+              <Link
+                key={card.to}
+                className="ed-about-card"
+                to={card.to}
+                style={{
+                  backgroundImage: `linear-gradient(180deg, rgba(26,26,26,0.55) 0%, rgba(26,26,26,0.28) 45%, rgba(26,26,26,0.62) 100%), url(${card.image})`,
+                }}
+              >
+                <span className="ed-about-card-title">{card.title}</span>
+                <span className="ed-about-card-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
             ))}
-          </ul>
+          </div>
+
+          <div className="ed-about-split">
+            <div>
+              <h2>What we do</h2>
+              <ul>
+                <li>
+                  Deploy Super Practical managed AI networks that connect an organization’s
+                  information, tools, and services to a street-smart AI assistant.
+                </li>
+                <li>
+                  Operate Phone, Browser, Pages, HITS, Search, and Harness as the product surfaces
+                  around that network.
+                </li>
+                <li>
+                  Meter network usage in aiWh, and publish research and company notes with sources
+                  and limits.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="ed-actions">
+            <Link className="ed-btn ed-btn-primary" to={COVERAGE_PATH}>
+              See the AIWEB network
+            </Link>
+            <Link className="ed-btn ed-btn-dark" to={TEAM_PATH}>
+              Meet leadership
+            </Link>
+          </div>
         </div>
       </section>
-
-      <FounderProfileSection />
-    </>
+    </div>
   );
 }

@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
+import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
 import { NetworkCoverageMap } from '@/components/corp/NetworkCoverageMap';
 import { useLandingTheme } from '@/hooks/useLandingTheme';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
 import {
   AIWA_PATH,
   AIWEB_NETWORK_PATH,
+  AIWIFI_PRODUCT_PATH,
   BROWSER_PATH,
 } from '@/lib/corpSiteRoutes';
 import { AIWEB_NETWORK_FAQS } from '@/lib/siteSeo';
@@ -47,6 +49,15 @@ const SCOPES = [
       alt: 'City skyline at night linked by glowing network arcs.',
     },
   },
+] as const;
+
+const REMOTE_PROVIDERS = [
+  { id: 'chatgpt', label: 'ChatGPT', src: '/corporate/network/providers/chatgpt.png' },
+  { id: 'claude', label: 'Claude', src: '/corporate/network/providers/claude.png' },
+  { id: 'gemini', label: 'Gemini', src: '/corporate/network/providers/gemini.png' },
+  { id: 'grok', label: 'Grok', src: '/corporate/network/providers/grok.png' },
+  { id: 'muse', label: 'Muse', src: '/corporate/network/providers/muse.png' },
+  { id: 'internet', label: 'Internet', src: '/corporate/network/providers/internet.png' },
 ] as const;
 
 const AIWEB_CONTACT_HREF =
@@ -100,6 +111,8 @@ export function AiNetworkPage() {
           <NetworkCoverageMap showDesktopDetail={false} />
         </section>
 
+        <AiWifiRouterSection />
+
         <section
           id="enterprise"
           className="ain-mkt-band ain-mkt-band--split"
@@ -120,8 +133,46 @@ export function AiNetworkPage() {
           </div>
           <figure className="ain-mkt-band-media">
             <img
-              src="/corporate/network/people-enterprise.jpg"
-              alt="A diverse team collaborating around a laptop in a bright office."
+              src="/corporate/network/people-enterprise-portable.jpg"
+              alt="A team collaborating around a laptop beside a portable AIWEB network unit."
+            />
+          </figure>
+        </section>
+
+        <section
+          id="remote"
+          className="ain-mkt-band ain-mkt-band--split ain-mkt-band--flip"
+          aria-label="Remote work and portability"
+        >
+          <div className="ain-mkt-band-copy">
+            <p className="ain-mkt-band-eyebrow">Remote work</p>
+            <h2 className="ain-mkt-band-title">Take the network with you.</h2>
+            <p className="ain-mkt-band-body">
+              Work from home, the office, or the road. A portable AIWEB network keeps the team
+              connected to the AI services they already use, and to the internet.
+            </p>
+            <ul className="ain-mkt-providers" aria-label="AI service providers and internet">
+              {REMOTE_PROVIDERS.map((provider) => (
+                <li key={provider.id} className="ain-mkt-provider">
+                  <img src={provider.src} alt={provider.label} />
+                </li>
+              ))}
+            </ul>
+            <ul className="ain-mkt-tags">
+              <li>Remote work</li>
+              <li>Portable network</li>
+              <li>Works anywhere</li>
+            </ul>
+            <Link className="ain-mkt-band-cta" to={AIWIFI_PRODUCT_PATH}>
+              Explore Ai-WiFi
+              <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
+            </Link>
+          </div>
+          <figure className="ain-mkt-band-media">
+            <img
+              className="ain-mkt-band-media-img--router"
+              src="/corporate/network/portable-network-router.jpg"
+              alt="A portable AIWEB network router connected beside a laptop."
             />
           </figure>
         </section>

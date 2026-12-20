@@ -114,7 +114,7 @@ export function PressPage() {
         <p className="mt-3 text-marketing-muted">
           Short bios and affiliation marks live on the{' '}
           <Link to={TEAM_PATH} className="font-semibold text-marketing-crimson">
-            team page
+            leadership page
           </Link>
           .
         </p>

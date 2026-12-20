@@ -7,6 +7,8 @@ import {
   trackPhoneInstallEvent,
   type PhoneInstallPlatform,
 } from '@/lib/phoneInstallAnalytics';
+import '@/styles/landingV2.css';
+import '@/styles/landingV2Paradox.css';
 import '@/styles/phonePlatformLanding.css';
 
 export type PhonePlatformLandingContent = {

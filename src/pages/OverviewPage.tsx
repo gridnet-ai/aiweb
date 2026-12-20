@@ -36,7 +36,7 @@ export function OverviewPage() {
           to={TEAM_PATH}
           className="text-[14px] font-semibold text-marketing-crimson hover:text-marketing-crimsonDark"
         >
-          Full team →
+          Leadership →
         </Link>
       </div>
       <NewsTeaser />

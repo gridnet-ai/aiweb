@@ -4,7 +4,7 @@ import {
   AIWA_PATH,
   AIWEB_NETWORK_PATH,
   AIWH_PATH,
-  APP_PATH,
+  APP_SIGN_IN_URL,
   BROWSER_PATH,
   CORP_NAV_LINKS,
   HARNESS_PATH,
@@ -80,7 +80,7 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
               <h2 className="corp-site-footer-heading">Products</h2>
               <ul className="corp-site-footer-list">
                 <li>
-                  <Link to={AIWEB_NETWORK_PATH}>AIWEB</Link>
+                  <Link to={AIWEB_NETWORK_PATH}>Ai-network</Link>
                 </li>
                 <li>
                   <Link to={PHONE_PATH}>Phone</Link>
@@ -92,7 +92,7 @@ export function CorpSiteFooter({ dark = false }: CorpSiteFooterProps) {
                   <Link to={AIWA_PATH}>AI WEB APP</Link>
                 </li>
                 <li>
-                  <Link to={APP_PATH}>Sign in</Link>
+                  <a href={APP_SIGN_IN_URL}>Sign in</a>
                 </li>
                 <li>
                   <Link to={SEARCH_PATH}>Search</Link>

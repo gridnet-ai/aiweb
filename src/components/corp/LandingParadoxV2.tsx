@@ -32,6 +32,7 @@ import { AIWEB_AI_NUMBER_EXAMPLE, AIWEB_CALL_FAQS, AIWEB_NETWORK_FAQS } from '@/
 import { WelcomeCloudCarousel } from '@/components/WelcomeCloudCarousel';
 import { HowItWorksLoopDiagram } from '@/components/HowItWorksLoopDiagram';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
+import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
 import { NetworkCoverageMap } from '@/components/corp/NetworkCoverageMap';
 import '@/pitchdeck/prosper.css';
 
@@ -457,8 +458,8 @@ function NetworkEnterpriseBand() {
       </div>
       <figure className="ain-mkt-band-media">
         <img
-          src="/corporate/network/people-enterprise.jpg"
-          alt="A diverse team collaborating around a laptop in a bright office."
+          src="/corporate/network/people-enterprise-portable.jpg"
+          alt="A team collaborating around a laptop beside a portable Ai-WiFi router."
         />
       </figure>
     </section>
@@ -1782,14 +1783,15 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
   return (
     <div className="lv2p">
       <HeroNetworkDeploy />
+      <AiWifiRouterSection />
       <section className="lv2p-network-tagline" aria-label="AIWEB tagline">
         <h2 className="lv2p-network-tagline-text">Building America’s most secure AI network.</h2>
         <figure className="lv2p-network-tagline-media">
           <img
-            src="/corporate/network/connect-ai-wifi.png?v=2"
-            alt="Connect to AI-Wifi — smiling woman working at a laptop with a notebook over a lavender backdrop and chat bubble icons."
-            width={819}
-            height={819}
+            src="/corporate/network/connect-ai-wifi.png?v=3"
+            alt="Connect to Ai-WiFi — smiling woman working at a laptop with a notebook over a lavender backdrop and chat bubble icons."
+            width={1024}
+            height={1024}
           />
         </figure>
       </section>

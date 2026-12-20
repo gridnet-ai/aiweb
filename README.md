@@ -31,4 +31,4 @@ Point DNS for `theaiwebcompany.com` / `www` at Firebase Hosting for `aiweb-7e40e
 
 ## Routes
 
-`/` · `/about` · `/team` · `/press` · `/investors` · `/careers` · `/news` · `/blog` (+ post slugs)
+`/` · `/about` · `/coverage` · `/ai-wifi` · `/leadership` · `/press` · `/investors` · `/careers` · `/news` · `/blog` (+ post slugs)

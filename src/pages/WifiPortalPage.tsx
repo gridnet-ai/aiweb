@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ClipboardEvent, FormEvent, KeyboardEvent } from 'react';
-import { AIWIFI_PATH, PRIVACY_PATH, isAiWifiHost } from '@/lib/corpSiteRoutes';
+import { AIWIFI_PATH, PRICING_PATH, PRIVACY_PATH, isAiWifiHost } from '@/lib/corpSiteRoutes';
+import {
+  openBigSearchBillingPortal,
+  signInWithBigSearchGoogle,
+  signOutBigSearch,
+} from '@/lib/aiwifiGoogleAuth';
 import '@/styles/index.css';
 
 type PortalStep = 'loading' | 'connect' | 'verify' | 'connected' | 'logout_confirm' | 'signed_out';
@@ -10,6 +15,7 @@ const SESSION_STORAGE_KEY = 'aiwifi.session.v1';
 const PENDING_STORAGE_KEY = 'aiwifi.pending.v1';
 const APP_BASE_URL = 'https://www.satexasai.com';
 const CORP_PRIVACY_URL = 'https://www.theaiwebcompany.com/privacy';
+const CORP_PRICING_URL = 'https://www.theaiwebcompany.com/pricing';
 const DEFAULT_WIFI_API_URL = 'https://us-central1-satexasai.cloudfunctions.net/wifiPortalApi';
 const WIFI_API_URL =
   (import.meta.env.VITE_AIWIFI_API_URL as string | undefined)?.trim() || DEFAULT_WIFI_API_URL;
@@ -25,8 +31,31 @@ const ERROR_COPY: Record<string, string> = {
   too_many_attempts: 'Too many incorrect codes. Tap Connect again to request a new code.',
   resend_limit_reached: 'Maximum resends reached for this code. Please start again.',
   resend_cooldown: 'Please wait a moment before requesting another code.',
-  server_error: 'AI-Wifi is temporarily unavailable. Please try again in a moment.',
+  google_email_unverified: 'Your Google account email must be verified to connect.',
+  invalid_google_token: 'Google sign-in could not be verified. Please try again.',
+  google_auth_unavailable: 'Google sign-in is temporarily unavailable. Please use your name and email.',
+  server_error: 'Ai-WiFi is temporarily unavailable. Please try again in a moment.',
 };
+
+const PLAN_LABELS: Record<string, string> = {
+  free: 'Free plan',
+  plus: 'Plus plan',
+  pro: 'Pro plan',
+  phone: 'Phone plan',
+  seller: 'Seller plan',
+  studio: 'Studio plan',
+  business: 'Business plan',
+  business_500: 'Business plan',
+  agency: 'Agency plan',
+  agency_pro: 'Agency Pro plan',
+};
+
+function formatPlanLabel(plan: string | null | undefined): string {
+  const key = (plan || 'free').trim().toLowerCase();
+  if (!key) return 'Free plan';
+  if (PLAN_LABELS[key]) return PLAN_LABELS[key]!;
+  return `${key.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} plan`;
+}
 
 function formatTimer(totalSeconds: number): string {
   const safe = Math.max(0, totalSeconds);
@@ -64,6 +93,29 @@ function saveStored(key: string, value: string | null) {
   } catch {
     /* ignore */
   }
+}
+
+function GoogleMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z"
+      />
+      <path
+        fill="#34A853"
+        d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.997 8.997 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z"
+      />
+    </svg>
+  );
 }
 
 function AiwebFooterLogo() {
@@ -105,6 +157,8 @@ async function callWifiApi<T>(payload: Record<string, unknown>): Promise<T> {
 export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?: 'login' | 'logout' }) {
   const [step, setStep] = useState<PortalStep>('loading');
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
+  const [billingBusy, setBillingBusy] = useState(false);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -124,6 +178,8 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
   const [handoffToken, setHandoffToken] = useState<string | null>(null);
   const [connectedEmail, setConnectedEmail] = useState<string>('');
   const [isNewUser, setIsNewUser] = useState(false);
+  const [accountPlan, setAccountPlan] = useState<string>('free');
+  const [hasStripeCustomer, setHasStripeCustomer] = useState(false);
   const [browserNotice, setBrowserNotice] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
 
@@ -159,11 +215,15 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
 
   useEffect(() => {
     const previous = document.title;
-    document.title = initialMode === 'logout' ? 'AI-Wifi — Sign out' : 'AI-Wifi — Sign in';
+    const isLogoutView =
+      step === 'logout_confirm' ||
+      step === 'signed_out' ||
+      (step === 'loading' && initialMode === 'logout');
+    document.title = isLogoutView ? 'Ai-WiFi — Sign out' : 'Ai-WiFi — Sign in';
     return () => {
       document.title = previous;
     };
-  }, [initialMode]);
+  }, [initialMode, step]);
 
   // Restore active session or ?pending= link on load.
   useEffect(() => {
@@ -174,13 +234,21 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
       if (initialMode === 'logout') {
         if (storedSession) {
           try {
-            const status = await callWifiApi<{ connected: boolean; email?: string; name?: string }>({
+            const status = await callWifiApi<{
+              connected: boolean;
+              email?: string;
+              name?: string;
+              plan?: string;
+              hasStripeCustomer?: boolean;
+            }>({
               action: 'status',
               sessionToken: storedSession,
             });
             if (!cancelled && status.connected) {
               setSessionToken(storedSession);
               setConnectedEmail(status.email || '');
+              setAccountPlan(status.plan || 'free');
+              setHasStripeCustomer(Boolean(status.hasStripeCustomer));
               setStep('logout_confirm');
               return;
             }
@@ -195,13 +263,21 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
 
       if (storedSession) {
         try {
-          const status = await callWifiApi<{ connected: boolean; email?: string; name?: string }>({
+          const status = await callWifiApi<{
+            connected: boolean;
+            email?: string;
+            name?: string;
+            plan?: string;
+            hasStripeCustomer?: boolean;
+          }>({
             action: 'status',
             sessionToken: storedSession,
           });
           if (!cancelled && status.connected) {
             setSessionToken(storedSession);
             setConnectedEmail(status.email || '');
+            setAccountPlan(status.plan || 'free');
+            setHasStripeCustomer(Boolean(status.hasStripeCustomer));
             setStep('connected');
             return;
           }
@@ -315,6 +391,67 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
     }
   }
 
+  async function handleGoogleConnect() {
+    if (busy || googleBusy) return;
+    setConnectError(null);
+    setBusy(true);
+    setGoogleBusy(true);
+    try {
+      const { idToken } = await signInWithBigSearchGoogle();
+      const data = await callWifiApi<{
+        sessionToken: string;
+        handoffToken: string;
+        email: string;
+        name: string;
+        isNewUser: boolean;
+        plan?: string;
+        hasStripeCustomer?: boolean;
+      }>({
+        action: 'google',
+        idToken,
+        ...routerParamsRef.current,
+      });
+      saveStored(PENDING_STORAGE_KEY, null);
+      saveStored(SESSION_STORAGE_KEY, data.sessionToken);
+      setPendingId(null);
+      setSessionToken(data.sessionToken);
+      setHandoffToken(data.handoffToken);
+      setConnectedEmail(data.email);
+      setIsNewUser(Boolean(data.isNewUser));
+      setAccountPlan(data.plan || 'free');
+      setHasStripeCustomer(Boolean(data.hasStripeCustomer));
+      setBrowserNotice(false);
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('pending')) {
+        params.delete('pending');
+        const nextSearch = params.toString();
+        window.history.replaceState({}, '', `${portalBasePath()}${nextSearch ? `?${nextSearch}` : ''}`);
+      }
+      setStep('connected');
+    } catch (err) {
+      const code = (err as { code?: string }).code || '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        return;
+      }
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment' ||
+        code === 'auth/unauthorized-domain'
+      ) {
+        setConnectError(
+          'Google sign-in could not open here. Use your name and email above, or open this page in Safari or Chrome.',
+        );
+        return;
+      }
+      setConnectError(
+        ERROR_COPY[code] || 'Google sign-in failed. Please try again or use your name and email above.',
+      );
+    } finally {
+      setGoogleBusy(false);
+      setBusy(false);
+    }
+  }
+
   function applyPastedDigits(raw: string, startIndex: number) {
     const onlyDigits = raw.replace(/\D/g, '').slice(0, CODE_LENGTH);
     if (!onlyDigits) return;
@@ -402,6 +539,8 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
         email: string;
         name: string;
         isNewUser: boolean;
+        plan?: string;
+        hasStripeCustomer?: boolean;
       }>({
         action: 'verify',
         pendingId,
@@ -414,6 +553,8 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
       setHandoffToken(data.handoffToken);
       setConnectedEmail(data.email);
       setIsNewUser(Boolean(data.isNewUser));
+      setAccountPlan(data.plan || 'free');
+      setHasStripeCustomer(Boolean(data.hasStripeCustomer));
       setBrowserNotice(false);
       // Clean any ?pending= query parameter from the URL.
       const params = new URLSearchParams(window.location.search);
@@ -490,6 +631,9 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
       setHandoffToken(null);
       setPendingId(null);
       setConnectedEmail('');
+      setAccountPlan('free');
+      setHasStripeCustomer(false);
+      await signOutBigSearch();
       setBusy(false);
       setStep('signed_out');
       const logoutPath = isAiWifiHost() ? '/logout' : `${AIWIFI_PATH}/logout`;
@@ -510,10 +654,30 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
     ? `${APP_BASE_URL}/?wifi_handoff=${encodeURIComponent(handoffToken)}`
     : `${APP_BASE_URL}/`;
   const privacyHref = isAiWifiHost() ? CORP_PRIVACY_URL : PRIVACY_PATH;
+  const pricingHref = isAiWifiHost() ? CORP_PRICING_URL : PRICING_PATH;
+  const planLabel = formatPlanLabel(accountPlan);
+  const isPaidPlan = (accountPlan || 'free').trim().toLowerCase() !== 'free';
+
+  async function handleManagePlan() {
+    if (billingBusy) return;
+    if (hasStripeCustomer) {
+      setBillingBusy(true);
+      try {
+        const portalUrl = await openBigSearchBillingPortal(window.location.href);
+        if (portalUrl) {
+          window.location.assign(portalUrl);
+          return;
+        }
+      } finally {
+        setBillingBusy(false);
+      }
+    }
+    window.open(pricingHref, '_blank', 'noopener,noreferrer');
+  }
 
   return (
     <main
-      aria-label="AI-Wifi"
+      aria-label="Ai-WiFi"
       className="flex min-h-[100dvh] w-full flex-col items-center justify-between px-6 py-10 sm:py-12"
       style={{
         backgroundColor: '#ffffff',
@@ -521,23 +685,18 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
         fontFamily: 'Outfit, ui-sans-serif, system-ui, sans-serif',
       }}
     >
-      <div className="my-auto flex w-full max-w-[400px] flex-col">
-        {/* Shared AI-Wifi header */}
-        <h1 className="text-center text-[40px] font-bold tracking-tight leading-none text-[#0a1c40]">
-          AI-Wifi
-        </h1>
-
+      <div className="my-auto flex w-full max-w-[800px] flex-col items-center">
         {/* Shared hero illustration */}
-        <div className="mt-4 flex h-[230px] w-full items-center justify-center">
+        <div className="flex h-[460px] w-full items-center justify-center">
           <img
-            src="/brand/aiwifi-hero.png"
-            alt="Smiling user connecting with AI-Wifi"
+            src="/brand/aiwifi-hero.png?v=2"
+            alt="Smiling user connecting with Ai-WiFi"
             className="h-full w-full object-contain"
           />
         </div>
 
         {/* Step body */}
-        <div className="mt-6 flex flex-col">
+        <div className="mt-6 flex w-full max-w-[400px] flex-col">
           {step === 'loading' && (
             <div className="flex flex-1 flex-col items-center justify-center py-10 text-[14px] text-[#64748b]">
               Checking connection…
@@ -584,6 +743,23 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
                 style={{ backgroundColor: '#ffffff', color: '#0a1c40' }}
               />
 
+              <div className="my-0.5 flex items-center gap-3" aria-hidden="true">
+                <span className="h-px flex-1 bg-[#e2e8f0]" />
+                <span className="text-[12px] font-medium text-[#94a3b8]">or</span>
+                <span className="h-px flex-1 bg-[#e2e8f0]" />
+              </div>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void handleGoogleConnect()}
+                className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#cbd5e1] py-3 text-[15px] font-semibold text-[#0a1c40] transition hover:bg-[#f8fafc] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                style={{ backgroundColor: '#ffffff' }}
+              >
+                <GoogleMark />
+                {googleBusy ? 'Connecting with Google…' : 'Continue with Google'}
+              </button>
+
               {connectError && (
                 <p role="alert" className="text-center text-[13px] font-medium text-[#dc2626]">
                   {connectError}
@@ -596,7 +772,7 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
                 className="mt-1 w-full rounded-xl py-3.5 text-[16px] font-semibold text-white transition hover:brightness-95 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 style={{ backgroundColor: '#0052ff' }}
               >
-                {busy ? 'Connecting…' : 'Connect'}
+                {busy && !googleBusy ? 'Connecting…' : 'Connect'}
               </button>
 
               <p className="mt-2.5 text-center text-[12px] leading-5 text-[#475569]">
@@ -627,7 +803,7 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
                   className="mt-1 rounded-xl border border-[#dbe4f0] px-3 py-2 text-center text-[11px] leading-4 text-[#475569]"
                   style={{ backgroundColor: '#f8fafc' }}
                 >
-                  AI-Wifi provides temporary internet access to verify your email address. After
+                  Ai-WiFi provides temporary internet access to verify your email address. After
                   verification, you agree to use the network lawfully and responsibly.
                 </p>
               )}
@@ -736,6 +912,10 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
                 </p>
               )}
 
+              <p className="mt-1 text-center text-[12px] font-medium text-[#64748b]">
+                {planLabel}
+              </p>
+
               <a
                 href={openAppHref}
                 onClick={() => {
@@ -772,31 +952,46 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
                 </p>
               )}
 
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void handleLogout()}
-                className="mt-6 text-[13px] font-medium text-[#64748b] underline underline-offset-2 transition hover:text-[#0a1c40] disabled:opacity-50"
-              >
-                {busy ? 'Signing out…' : 'Sign out of AI-Wifi'}
-              </button>
+              <div className="mt-6 flex items-center gap-4 text-[13px]">
+                <button
+                  type="button"
+                  disabled={busy || billingBusy}
+                  onClick={() => void handleManagePlan()}
+                  className="font-medium text-[#0052ff] underline underline-offset-2 transition hover:brightness-90 disabled:opacity-50"
+                >
+                  {billingBusy
+                    ? 'Opening billing…'
+                    : hasStripeCustomer || isPaidPlan
+                      ? 'Manage plan'
+                      : 'View plans'}
+                </button>
+                <span className="text-[#cbd5e1]">|</span>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void handleLogout()}
+                  className="font-medium text-[#64748b] underline underline-offset-2 transition hover:text-[#0a1c40] disabled:opacity-50"
+                >
+                  {busy ? 'Signing out…' : 'Sign out of Ai-WiFi'}
+                </button>
+              </div>
             </div>
           )}
 
           {step === 'logout_confirm' && (
             <div className="flex flex-col items-center">
               <h2 className="text-center text-[25px] font-bold tracking-tight text-[#0a1c40]">
-                Sign out of AI-Wifi?
+                Sign out of Ai-WiFi?
               </h2>
               <p className="mt-2 text-center text-[14px] leading-5 text-[#475569]">
                 {connectedEmail ? (
                   <>
                     You’re currently signed in as{' '}
                     <span className="font-medium text-[#0a1c40]">{connectedEmail}</span>. Signing
-                    out ends AI-Wifi access on this device.
+                    out ends Ai-WiFi access on this device.
                   </>
                 ) : (
-                  'Signing out ends AI-Wifi access on this device.'
+                  'Signing out ends Ai-WiFi access on this device.'
                 )}
               </p>
 
@@ -831,7 +1026,7 @@ export default function WifiPortalPage({ initialMode = 'login' }: { initialMode?
                 You’re signed out
               </h2>
               <p className="mt-2 text-center text-[14px] leading-5 text-[#475569]">
-                AI-Wifi access on this device has ended. Your AIWEB account is still active whenever
+                Ai-WiFi access on this device has ended. Your AIWEB account is still active whenever
                 you sign back in.
               </p>
 

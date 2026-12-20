@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
-import { AIWA_PATH, AIWEB_NETWORK_PATH, APP_PATH, HOME_PATH } from '@/lib/corpSiteRoutes';
+import { AIWA_PATH, AIWEB_NETWORK_PATH, APP_SIGN_IN_URL, HOME_PATH } from '@/lib/corpSiteRoutes';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
 
@@ -44,7 +44,7 @@ export function AiwaPage() {
               Connect to your AI network.{' '}
               <Link to={AIWEB_NETWORK_PATH}>Managed AI networks</Link>
               {' · '}
-              <Link to={APP_PATH}>Sign in</Link>
+              <a href={APP_SIGN_IN_URL}>Sign in</a>
               {' · '}
               <Link to={HOME_PATH}>Home</Link>
             </p>

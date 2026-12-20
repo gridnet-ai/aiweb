@@ -47,8 +47,12 @@ export const PAGE_PATH = '/page';
 export const AIWH_PATH = '/aiwh';
 /** Marketing page for AIWEB managed AI networks. */
 export const AIWEB_NETWORK_PATH = '/aiweb';
+/** US coverage map for the AIWEB network. */
+export const COVERAGE_PATH = '/coverage';
 /** Standalone AI-Wifi captive login/logout portal path (also served at `/` on `aiwifi.theaiwebcompany.com`). */
 export const AIWIFI_PATH = '/aiwifi';
+/** Marketing product page for the Ai-WiFi router. */
+export const AIWIFI_PRODUCT_PATH = '/ai-wifi';
 /** True when the current hostname is dedicated to the AI-Wifi portal. */
 export function isAiWifiHost(
   hostname: string = typeof window !== 'undefined' ? window.location.hostname : '',
@@ -63,8 +67,8 @@ export function isAiWifiHost(
 }
 /** Marketing page for AI WEB APP — agentic mobile experience. */
 export const AIWA_PATH = '/aiwa';
-/** Product front door — sign in to AIWEB (web / phone). */
-export const APP_PATH = '/portal';
+/** AIWEB App sign-in (consumer product). */
+export const APP_SIGN_IN_URL = 'https://www.satexasai.com/';
 /** Marketing page for Harness — domain control on the browser bar. */
 export const HARNESS_PATH = '/harness';
 /** Learn more — AIWEB Page product site. */
@@ -74,8 +78,10 @@ export const ALBUM_PATH = '/album';
 /** Former marketing home (CorpHero + mission / team / products). */
 export const OVERVIEW_PATH = '/overview';
 export const ABOUT_PATH = '/about';
-export const TEAM_PATH = '/team';
+export const TEAM_PATH = '/leadership';
 export const NEWS_PATH = '/news';
+export const RESEARCH_PATH = '/research';
+export const VISIBILITY_REPORT_PATH = '/research/sa-texas-ai-visibility-report';
 export const PRESS_PATH = '/press';
 export const INVESTORS_PATH = '/investors';
 export const CAREERS_PATH = '/careers';
@@ -86,8 +92,9 @@ export const SUPPORT_PATH = '/support';
 
 export const CORP_NAV_LINKS = [
   { label: 'About', to: ABOUT_PATH },
-  { label: 'Team', to: TEAM_PATH },
+  { label: 'Leadership', to: TEAM_PATH },
   { label: 'News', to: NEWS_PATH },
+  { label: 'Research', to: RESEARCH_PATH },
   { label: 'Press', to: PRESS_PATH },
   { label: 'Investors', to: INVESTORS_PATH },
   { label: 'Careers', to: CAREERS_PATH },

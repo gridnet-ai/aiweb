@@ -9,6 +9,8 @@ import { HomePage } from '@/pages/HomePage';
 import { InvestorsPage } from '@/pages/InvestorsPage';
 import { NewsIndexPage } from '@/pages/NewsIndexPage';
 import { NewsPostPage } from '@/pages/NewsPostPage';
+import { ResearchPage } from '@/pages/ResearchPage';
+import { VisibilityReportPage } from '@/pages/VisibilityReportPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { BrowserPitchDeckPage } from '@/pitchdeck/BrowserPitchDeckPage';
 import { BusinessPitchDeckPage } from '@/pitchdeck/BusinessPitchDeckPage';
@@ -35,8 +37,9 @@ import { AiwebPageProductPage } from '@/pages/AiwebPageProductPage';
 import { HitsPage } from '@/pages/HitsPage';
 import { AiWhPage } from '@/pages/AiWhPage';
 import { AiNetworkPage } from '@/pages/AiNetworkPage';
+import { AiWifiProductPage } from '@/pages/AiWifiProductPage';
+import { CoveragePage } from '@/pages/CoveragePage';
 import { AiwaPage } from '@/pages/AiwaPage';
-import { AiwebAppDoorPage } from '@/pages/AiwebAppDoorPage';
 import { HarnessPage } from '@/pages/HarnessPage';
 import { GeekdomPage } from '@/pages/GeekdomPage';
 import { PhoneAndroidPage } from '@/pages/PhoneAndroidPage';
@@ -112,9 +115,9 @@ export default function App() {
         <Route path="/hits" element={<HitsPage />} />
         <Route path="/aiwh" element={<AiWhPage />} />
         <Route path="/aiweb" element={<AiNetworkPage />} />
+        <Route path="/coverage" element={<CoveragePage />} />
+        <Route path="/ai-wifi" element={<AiWifiProductPage />} />
         <Route path="/aiwa" element={<AiwaPage />} />
-        <Route path="/portal" element={<AiwebAppDoorPage />} />
-        <Route path="/app" element={<Navigate to="/portal" replace />} />
         <Route path="/harness" element={<HarnessPage />} />
         <Route path="/geekdom" element={<GeekdomPage />} />
         <Route path="/phone" element={<PhonePage />} />
@@ -125,12 +128,15 @@ export default function App() {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/overview" element={<OverviewPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/team" element={<TeamPage />} />
+        <Route path="/leadership" element={<TeamPage />} />
+        <Route path="/team" element={<Navigate to="/leadership" replace />} />
         <Route path="/press" element={<PressPage />} />
         <Route path="/investors" element={<InvestorsPage />} />
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/news" element={<NewsIndexPage />} />
         <Route path="/news/:slug" element={<NewsPostPage />} />
+        <Route path="/research" element={<ResearchPage />} />
+        <Route path="/research/sa-texas-ai-visibility-report" element={<VisibilityReportPage />} />
         <Route path="/blog" element={<BlogIndexPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/terms" element={<TermsPage />} />

@@ -1,18 +1,22 @@
-import { useEffect, useId, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { applyLandingTheme, useLandingTheme } from '@/hooks/useLandingTheme';
 import {
+  ABOUT_PATH,
   AIWA_PATH,
   AIWEB_NETWORK_PATH,
   AIWH_PATH,
-  APP_PATH,
+  AIWIFI_PRODUCT_PATH,
+  APP_SIGN_IN_URL,
   BROWSER_DOWNLOAD_URL,
   BROWSER_PATH,
   GEEKDOM_PATH,
   HARNESS_PATH,
   HITS_PATH,
   HOME_PATH,
+  NEWS_PATH,
+  RESEARCH_PATH,
   PAGE_PATH,
   PHONE_ANDROID_PATH,
   PHONE_IOS_PATH,
@@ -49,6 +53,26 @@ export const OS_LOGIN_HREF = PHONE_SITE_URL;
 export const CHATGPT_AIWEB_PLUGIN_HREF =
   'https://chatgpt.com/plugins/plugin_asdk_app_6a8e85029ad08191b8cd1435be85f221?q=call';
 
+const PRODUCT_PATHS = [
+  AIWA_PATH,
+  BROWSER_PATH,
+  PHONE_PATH,
+  SEARCH_PATH,
+  PAGE_PATH,
+  HITS_PATH,
+  AIWH_PATH,
+  HARNESS_PATH,
+  PLUGIN_PATH,
+  PHONE_IOS_PATH,
+  PHONE_ANDROID_PATH,
+] as const;
+
+function NavCloudIcon() {
+  return (
+    <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
+  );
+}
+
 function NavAppleIcon() {
   return (
     <svg className="lv2p-nav-item-icon" viewBox="0 0 24 24" aria-hidden fill="currentColor">
@@ -83,10 +107,106 @@ function NavHitsIcon() {
   );
 }
 
+function ProductLinks({
+  onNavigate,
+  itemClassName = 'lv2p-nav-item',
+}: {
+  onNavigate?: () => void;
+  itemClassName?: string;
+}) {
+  return (
+    <>
+      <Link className={itemClassName} to={AIWA_PATH} onClick={onNavigate}>
+        <NavCloudIcon />
+        AI WEB APP
+      </Link>
+      <a className={itemClassName} href={APP_SIGN_IN_URL} onClick={onNavigate}>
+        <NavCloudIcon />
+        Sign in
+      </a>
+      <Link className={itemClassName} to={BROWSER_PATH} onClick={onNavigate}>
+        <NavCloudIcon />
+        Browser
+      </Link>
+      <Link className={itemClassName} to={PHONE_PATH} onClick={onNavigate}>
+        <NavCloudIcon />
+        Phone
+      </Link>
+      <Link className={itemClassName} to={SEARCH_PATH} onClick={onNavigate}>
+        <NavCloudIcon />
+        Search
+      </Link>
+      <Link className={itemClassName} to={PAGE_PATH} onClick={onNavigate}>
+        <NavCloudIcon />
+        Page
+      </Link>
+      <Link className={itemClassName} to={HITS_PATH} onClick={onNavigate}>
+        <NavHitsIcon />
+        HITS
+      </Link>
+      <Link className={itemClassName} to={AIWH_PATH} onClick={onNavigate}>
+        <AiWhMeterIcon className="lv2p-nav-item-icon" value={0.4} max={1} size={18} />
+        aiWh
+      </Link>
+      <Link className={itemClassName} to={HARNESS_PATH} onClick={onNavigate}>
+        <HarnessMark className="lv2p-nav-item-icon" size={17} />
+        Harness
+      </Link>
+      <Link className={itemClassName} to={PLUGIN_PATH} onClick={onNavigate}>
+        <NavCloudIcon />
+        Plugin
+      </Link>
+      <Link className={itemClassName} to={PHONE_IOS_PATH} onClick={onNavigate}>
+        <NavAppleIcon />
+        iOS
+      </Link>
+      <Link className={itemClassName} to={PHONE_ANDROID_PATH} onClick={onNavigate}>
+        <NavAndroidIcon />
+        Android
+      </Link>
+    </>
+  );
+}
+
+function PrimaryLinks({
+  onNavigate,
+  itemClassName = 'lv2p-nav-item',
+  products,
+}: {
+  onNavigate?: () => void;
+  itemClassName?: string;
+  products?: ReactNode;
+}) {
+  return (
+    <>
+      <Link className={itemClassName} to={AIWEB_NETWORK_PATH} onClick={onNavigate}>
+        <NavCloudIcon />
+        Ai-network
+      </Link>
+      {products}
+      <Link className={itemClassName} to={AIWIFI_PRODUCT_PATH} onClick={onNavigate}>
+        Ai-WiFi
+      </Link>
+      <Link className={itemClassName} to={ABOUT_PATH} onClick={onNavigate}>
+        About Us
+      </Link>
+      <Link className={itemClassName} to={NEWS_PATH} onClick={onNavigate}>
+        News
+      </Link>
+      <Link className={itemClassName} to={RESEARCH_PATH} onClick={onNavigate}>
+        Research
+      </Link>
+    </>
+  );
+}
+
 export function LandingNavV2() {
   const [open, setOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const location = useLocation();
   const drawerId = useId();
+  const productsMenuId = useId();
+  const productsRef = useRef<HTMLDivElement>(null);
   const { isLight, toggle } = useLandingTheme();
   const openBrowserWaitlist = useBrowserDownloadAction('nav-download');
   const [downloadHref, setDownloadHref] = useState(
@@ -103,6 +223,9 @@ export function LandingNavV2() {
     location.pathname === AIWEB_NETWORK_PATH ||
     location.pathname === HARNESS_PATH ||
     location.pathname === GEEKDOM_PATH;
+  const onProductPage = PRODUCT_PATHS.some(
+    (path) => location.pathname === path || location.pathname.startsWith(`${path}/`),
+  );
 
   useEffect(() => {
     if (!themeable) return;
@@ -127,21 +250,43 @@ export function LandingNavV2() {
 
   useEffect(() => {
     setOpen(false);
+    setProductsOpen(false);
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !productsOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        setProductsOpen(false);
+      }
     };
     document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, productsOpen]);
+
+  useEffect(() => {
+    if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previousOverflow;
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!productsOpen) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!productsRef.current?.contains(event.target as Node)) {
+        setProductsOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointer);
+    return () => document.removeEventListener('pointerdown', onPointer);
+  }, [productsOpen]);
+
+  const closeDrawer = () => setOpen(false);
+  const closeProducts = () => setProductsOpen(false);
 
   const menu = createPortal(
     <div className={`lv2p-nav-overlay${open ? ' is-open' : ''}${isLight ? ' lv2p-nav-overlay--light' : ''}`}>
@@ -150,7 +295,7 @@ export function LandingNavV2() {
         className="lv2p-nav-backdrop"
         aria-label="Close menu"
         tabIndex={open ? 0 : -1}
-        onClick={() => setOpen(false)}
+        onClick={closeDrawer}
       />
       <nav
         id={drawerId}
@@ -158,58 +303,9 @@ export function LandingNavV2() {
         aria-label="Menu"
         aria-hidden={!open}
       >
-        <Link className="lv2p-nav-item" to={AIWEB_NETWORK_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          AIWEB
-        </Link>
-        <Link className="lv2p-nav-item" to={AIWA_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          AI WEB APP
-        </Link>
-        <Link className="lv2p-nav-item" to={APP_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Sign in
-        </Link>
-        <Link className="lv2p-nav-item" to={BROWSER_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Browser
-        </Link>
-        <Link className="lv2p-nav-item" to={PHONE_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Phone
-        </Link>
-        <Link className="lv2p-nav-item" to={SEARCH_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Search
-        </Link>
-        <Link className="lv2p-nav-item" to={PAGE_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Page
-        </Link>
-        <Link className="lv2p-nav-item" to={HITS_PATH} onClick={() => setOpen(false)}>
-          <NavHitsIcon />
-          HITS
-        </Link>
-        <Link className="lv2p-nav-item" to={AIWH_PATH} onClick={() => setOpen(false)}>
-          <AiWhMeterIcon className="lv2p-nav-item-icon" value={0.4} max={1} size={18} />
-          aiWh
-        </Link>
-        <Link className="lv2p-nav-item" to={HARNESS_PATH} onClick={() => setOpen(false)}>
-          <HarnessMark className="lv2p-nav-item-icon" size={17} />
-          Harness
-        </Link>
-        <Link className="lv2p-nav-item" to={PLUGIN_PATH} onClick={() => setOpen(false)}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Plugin
-        </Link>
-        <Link className="lv2p-nav-item" to={PHONE_IOS_PATH} onClick={() => setOpen(false)}>
-          <NavAppleIcon />
-          iOS
-        </Link>
-        <Link className="lv2p-nav-item" to={PHONE_ANDROID_PATH} onClick={() => setOpen(false)}>
-          <NavAndroidIcon />
-          Android
-        </Link>
+        <PrimaryLinks onNavigate={closeDrawer} />
+        <p className="lv2p-nav-drawer-label">Products</p>
+        <ProductLinks onNavigate={closeDrawer} />
 
         {themeable ? (
           <div className="lv2p-nav-theme">
@@ -250,56 +346,42 @@ export function LandingNavV2() {
         />
       </Link>
       <nav className="lv2p-nav-links" aria-label="Landing">
-        <Link className="lv2p-nav-item" to={AIWEB_NETWORK_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          AIWEB
-        </Link>
-        <Link className="lv2p-nav-item" to={AIWA_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          AI WEB APP
-        </Link>
-        <Link className="lv2p-nav-item" to={BROWSER_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Browser
-        </Link>
-        <Link className="lv2p-nav-item" to={PHONE_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Phone
-        </Link>
-        <Link className="lv2p-nav-item" to={SEARCH_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Search
-        </Link>
-        <Link className="lv2p-nav-item" to={PAGE_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Page
-        </Link>
-        <Link className="lv2p-nav-item" to={HITS_PATH}>
-          <NavHitsIcon />
-          HITS
-        </Link>
-        <Link className="lv2p-nav-item" to={AIWH_PATH}>
-          <AiWhMeterIcon className="lv2p-nav-item-icon" value={0.4} max={1} size={18} />
-          aiWh
-        </Link>
-        <Link className="lv2p-nav-item" to={HARNESS_PATH}>
-          <HarnessMark className="lv2p-nav-item-icon" size={17} />
-          Harness
-        </Link>
-        <Link className="lv2p-nav-item" to={PLUGIN_PATH}>
-          <img className="lv2p-nav-item-icon lv2p-nav-item-icon--cloud" src="/brand/mail/aiweb-cloud.png" alt="" />
-          Plugin
-        </Link>
-        <Link className="lv2p-nav-item lv2p-nav-item--icon" to={PHONE_IOS_PATH} aria-label="iOS">
-          <NavAppleIcon />
-        </Link>
-        <Link
-          className="lv2p-nav-item lv2p-nav-item--icon"
-          to={PHONE_ANDROID_PATH}
-          aria-label="Android"
-        >
-          <NavAndroidIcon />
-        </Link>
+        <PrimaryLinks
+          products={
+            <div className={`lv2p-nav-products${productsOpen ? ' is-open' : ''}`} ref={productsRef}>
+              <button
+                type="button"
+                className={`lv2p-nav-item lv2p-nav-products-toggle${onProductPage ? ' is-current' : ''}`}
+                aria-expanded={productsOpen}
+                aria-controls={productsMenuId}
+                aria-haspopup="true"
+                onClick={() => setProductsOpen((value) => !value)}
+              >
+                Products
+                <svg className="lv2p-nav-products-chevron" viewBox="0 0 12 12" aria-hidden>
+                  <path
+                    d="M2.2 4.2 6 8l3.8-3.8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <div
+                id={productsMenuId}
+                className="lv2p-nav-products-menu"
+                hidden={!productsOpen}
+              >
+                <ProductLinks
+                  onNavigate={closeProducts}
+                  itemClassName="lv2p-nav-item lv2p-nav-products-item"
+                />
+              </div>
+            </div>
+          }
+        />
       </nav>
       <div className="lv2p-nav-actions">
         <a

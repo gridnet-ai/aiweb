@@ -118,6 +118,100 @@
   display: flex;
 }
 
+.lv2p-nav-drawer-label {
+  margin: 1.1rem 0 0.15rem;
+  padding: 0.55rem 0.15rem 0.2rem;
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.lv2p-nav-products {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lv2p-nav-products-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lv2p-nav-products-toggle.is-current,
+.lv2p-nav-products.is-open .lv2p-nav-products-toggle {
+  opacity: 0.78;
+}
+
+.lv2p-nav-products-chevron {
+  width: 0.7rem;
+  height: 0.7rem;
+  transition: transform 0.18s ease;
+}
+
+.lv2p-nav-products.is-open .lv2p-nav-products-chevron {
+  transform: rotate(180deg);
+}
+
+.lv2p-nav-products-menu {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 13.75rem;
+  padding: 0.45rem;
+  border: 1px solid rgba(10, 10, 11, 0.08);
+  border-radius: 14px;
+  background: #fff;
+  color: #0a0a0b;
+  box-shadow: 0 18px 44px rgba(10, 10, 11, 0.14);
+  transform: translateX(-50%);
+}
+
+.lv2p-nav-products-menu[hidden] {
+  display: none;
+}
+
+.lv2p-nav-products-item {
+  display: flex;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.lv2p-nav-products-item:hover,
+.lv2p-nav-products-item:focus-visible {
+  background: rgba(10, 10, 11, 0.06);
+}
+
+.landing-v2--dark .lv2p-nav-products-menu,
+.landing-v2:has(.aiwa-mkt) .lv2p-nav-products-menu {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #111;
+  color: #fff;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.landing-v2--dark .lv2p-nav-products-item:hover,
+.landing-v2--dark .lv2p-nav-products-item:focus-visible,
+.landing-v2:has(.aiwa-mkt) .lv2p-nav-products-item:hover,
+.landing-v2:has(.aiwa-mkt) .lv2p-nav-products-item:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .lv2p-nav-actions {
   display: flex;
   align-items: center;
@@ -370,7 +464,8 @@
 @media (prefers-reduced-motion: reduce) {
   .lv2p-nav-backdrop,
   .lv2p-nav-drawer,
-  .lv2p-nav-menu-icon span {
+  .lv2p-nav-menu-icon span,
+  .lv2p-nav-products-chevron {
     transition: none;
   }
 }
@@ -1359,6 +1454,190 @@
   padding-top: 0;
 }
 
+/* Ai-WiFi router — Apple-style product introduction */
+.ain-router {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(3.5rem, 8vh, 5.5rem) clamp(1.25rem, 4vw, 2.75rem) clamp(3rem, 7vh, 4.75rem);
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(30, 64, 110, 0.08), transparent 68%),
+    #f5f5f7;
+  color: #1d1d1f;
+  text-align: center;
+}
+
+.ain-router-copy {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+}
+
+.ain-router-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #1d1d1f;
+}
+
+.ain-router-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  color: #1d1d1f;
+}
+
+.ain-router-sub {
+  margin: 0.9rem auto 0;
+  max-width: 28rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: #6e6e73;
+}
+
+.ain-router-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1.15rem;
+  color: #0071e3;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ain-router-link:hover {
+  text-decoration: underline;
+}
+
+.ain-router-hero {
+  width: min(100%, 46rem);
+  margin: clamp(1.5rem, 4vh, 2.5rem) auto 0;
+}
+
+.ain-router-hero img,
+.ain-router-detail-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ain-router-hero img {
+  filter: drop-shadow(0 28px 40px rgba(15, 30, 55, 0.18));
+}
+
+.ain-router-detail {
+  width: min(100%, 58rem);
+  margin: clamp(2.25rem, 6vh, 3.5rem) auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  text-align: left;
+}
+
+.ain-router-detail-media {
+  margin: 0;
+}
+
+.ain-router-detail-media img {
+  filter: drop-shadow(0 18px 28px rgba(15, 30, 55, 0.14));
+}
+
+.ain-router-specs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.ain-router-specs li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ain-router-specs li:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ain-router-specs span {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #6e6e73;
+}
+
+.ain-router-specs strong {
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.ain-router-coming {
+  margin: clamp(2rem, 5vh, 3rem) 0 0;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  color: #1d1d1f;
+  text-align: center;
+}
+
+.landing-v2--dark .ain-router {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(70, 120, 180, 0.16), transparent 68%),
+    #000000;
+  color: #f5f5f7;
+}
+
+.landing-v2--dark .ain-router-kicker,
+.landing-v2--dark .ain-router-title,
+.landing-v2--dark .ain-router-coming,
+.landing-v2--dark .ain-router-specs strong {
+  color: #f5f5f7;
+}
+
+.landing-v2--dark .ain-router-sub,
+.landing-v2--dark .ain-router-specs span {
+  color: #a1a1a6;
+}
+
+.landing-v2--dark .ain-router-specs li {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.landing-v2--dark .ain-router-specs li:last-child {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.landing-v2--dark .ain-router-hero img,
+.landing-v2--dark .ain-router-detail-media img {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 900px) {
+  .ain-router-detail {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .ain-router-specs li {
+    justify-content: center;
+    gap: 0.75rem;
+  }
+}
+
 .ain-mkt-subnav {
   position: sticky;
   top: 3.25rem;
@@ -1527,6 +1806,29 @@
   color: var(--ain-mute);
 }
 
+.ain-mkt-providers {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.05rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.ain-mkt-provider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ain-mkt-provider img {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: contain;
+}
+
 .ain-mkt-tags {
   list-style: none;
   display: flex;
@@ -1577,6 +1879,10 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.ain-mkt-band-media img.ain-mkt-band-media-img--router {
+  object-position: 50% 28%;
 }
 
 .ain-mkt-products,
@@ -1880,6 +2186,11 @@
 .landing-v2--dark .ain-mkt-tags li {
   background: rgba(0, 122, 255, 0.18);
   color: #9cc7ff;
+}
+
+.landing-v2--dark .ain-mkt-provider img[src*='chatgpt'],
+.landing-v2--dark .ain-mkt-provider img[src*='grok'] {
+  filter: invert(1);
 }
 
 @media (max-width: 900px) {
@@ -5491,13 +5802,16 @@
     display: flex;
     flex: 1;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: flex-end;
+    gap: 1.35rem;
+    margin-right: 0.35rem;
     font-size: 0.95rem;
     font-weight: 650;
     color: var(--px-ink);
   }
 
-  .lv2p-nav-links a {
+  .lv2p-nav-links a,
+  .lv2p-nav-links .lv2p-nav-products-toggle {
     color: inherit;
     text-decoration: none;
   }
