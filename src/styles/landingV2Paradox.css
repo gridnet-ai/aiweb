@@ -130,6 +130,24 @@
   opacity: 0.62;
 }
 
+.lv2p-nav-drawer > .lv2p-nav-drawer-label:first-child {
+  margin-top: 0;
+}
+
+.lv2p-nav-drawer-sub {
+  display: grid;
+}
+
+.lv2p-nav-drawer-sub a.lv2p-nav-item {
+  padding-left: 0.85rem;
+  font-size: 1.02rem;
+  font-weight: 550;
+}
+
+.lv2p-nav-agents-menu {
+  min-width: 16.5rem;
+}
+
 .lv2p-nav-products {
   position: relative;
   display: inline-flex;
@@ -141,13 +159,17 @@
   border: 0;
   background: transparent;
   color: inherit;
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  opacity: 1;
   cursor: pointer;
 }
 
-.lv2p-nav-products-toggle.is-current,
 .lv2p-nav-products.is-open .lv2p-nav-products-toggle {
-  opacity: 0.78;
+  opacity: 1;
 }
 
 .lv2p-nav-products-chevron {
@@ -6510,6 +6532,12 @@
 
 .landing-v2:not(.landing-v2--dark) .lv2p-nav {
   background: transparent;
+}
+
+.landing-v2:not(.landing-v2--dark):has(.phizzy-page) .lv2p-nav {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: rgba(10, 10, 11, 0.08);
+  backdrop-filter: blur(14px);
 }
 
 .welcome-cloud-carousel {

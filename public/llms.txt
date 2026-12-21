@@ -36,6 +36,9 @@ Get AI Number. Share AI-. Prompt @AIWEB. Receive Calls in Phone.
 - Plugin: https://www.theaiwebcompany.com/plugin
 - AIWEB App: https://www.theaiwebcompany.com/aiwa
 - Managed networks: https://www.theaiwebcompany.com/aiweb
+- Phizzy G1: compact Ai-WiFi gateway and physical AI agent
+- Physical AI Agents for Advanced Manufacturing: https://www.theaiwebcompany.com/phizzy/advanced-manufacturing
+- Manufacturing one-pager: https://www.theaiwebcompany.com/corporate/phizzy/AIWEB-Manufacturing-One-Pager.pdf
 
 ## Addressing (first-time assistants)
 

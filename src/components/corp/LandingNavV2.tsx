@@ -29,6 +29,7 @@ import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
 import { useBrowserDownloadAction } from '@/components/corp/BrowserLaunchWaitlist';
 import { HarnessMark } from '@/components/corp/HarnessMark';
 import { BROWSER_DOWNLOAD_LIVE } from '@/lib/browserLaunchWaitlist';
+import { PHIZZY_FILMS, phizzyFilmPath } from '@/lib/phizzyFilms';
 import {
   detectPhonePlatform,
   phoneDownloadTarget,
@@ -168,6 +169,24 @@ function ProductLinks({
   );
 }
 
+function PhizzyAgentLinks({
+  onNavigate,
+  itemClassName = 'lv2p-nav-item',
+}: {
+  onNavigate?: () => void;
+  itemClassName?: string;
+}) {
+  return (
+    <>
+      {PHIZZY_FILMS.map((film) => (
+        <Link key={film.slug} className={itemClassName} to={phizzyFilmPath(film.slug)} onClick={onNavigate}>
+          {film.navLabel}
+        </Link>
+      ))}
+    </>
+  );
+}
+
 function PrimaryLinks({
   onNavigate,
   itemClassName = 'lv2p-nav-item',
@@ -203,10 +222,13 @@ function PrimaryLinks({
 export function LandingNavV2() {
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [agentsOpen, setAgentsOpen] = useState(false);
   const location = useLocation();
   const drawerId = useId();
   const productsMenuId = useId();
+  const agentsMenuId = useId();
   const productsRef = useRef<HTMLDivElement>(null);
+  const agentsRef = useRef<HTMLDivElement>(null);
   const { isLight, toggle } = useLandingTheme();
   const openBrowserWaitlist = useBrowserDownloadAction('nav-download');
   const [downloadHref, setDownloadHref] = useState(
@@ -251,19 +273,21 @@ export function LandingNavV2() {
   useEffect(() => {
     setOpen(false);
     setProductsOpen(false);
+    setAgentsOpen(false);
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    if (!open && !productsOpen) return;
+    if (!open && !productsOpen && !agentsOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpen(false);
         setProductsOpen(false);
+        setAgentsOpen(false);
       }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, productsOpen]);
+  }, [open, productsOpen, agentsOpen]);
 
   useEffect(() => {
     if (!open) return;
@@ -275,18 +299,23 @@ export function LandingNavV2() {
   }, [open]);
 
   useEffect(() => {
-    if (!productsOpen) return;
+    if (!productsOpen && !agentsOpen) return;
     const onPointer = (event: PointerEvent) => {
-      if (!productsRef.current?.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (productsOpen && !productsRef.current?.contains(target)) {
         setProductsOpen(false);
+      }
+      if (agentsOpen && !agentsRef.current?.contains(target)) {
+        setAgentsOpen(false);
       }
     };
     document.addEventListener('pointerdown', onPointer);
     return () => document.removeEventListener('pointerdown', onPointer);
-  }, [productsOpen]);
+  }, [productsOpen, agentsOpen]);
 
   const closeDrawer = () => setOpen(false);
   const closeProducts = () => setProductsOpen(false);
+  const closeAgents = () => setAgentsOpen(false);
 
   const menu = createPortal(
     <div className={`lv2p-nav-overlay${open ? ' is-open' : ''}${isLight ? ' lv2p-nav-overlay--light' : ''}`}>
@@ -303,6 +332,10 @@ export function LandingNavV2() {
         aria-label="Menu"
         aria-hidden={!open}
       >
+        <p className="lv2p-nav-drawer-label">Physical Ai Agents</p>
+        <div className="lv2p-nav-drawer-sub">
+          <PhizzyAgentLinks onNavigate={closeDrawer} />
+        </div>
         <PrimaryLinks onNavigate={closeDrawer} />
         <p className="lv2p-nav-drawer-label">Products</p>
         <ProductLinks onNavigate={closeDrawer} />
@@ -346,6 +379,37 @@ export function LandingNavV2() {
         />
       </Link>
       <nav className="lv2p-nav-links" aria-label="Landing">
+        <div className={`lv2p-nav-products${agentsOpen ? ' is-open' : ''}`} ref={agentsRef}>
+          <button
+            type="button"
+            className="lv2p-nav-item lv2p-nav-products-toggle"
+            aria-expanded={agentsOpen}
+            aria-controls={agentsMenuId}
+            aria-haspopup="true"
+            onClick={() => {
+              setAgentsOpen((value) => !value);
+              setProductsOpen(false);
+            }}
+          >
+            Physical Ai Agents
+            <svg className="lv2p-nav-products-chevron" viewBox="0 0 12 12" aria-hidden>
+              <path
+                d="M2.2 4.2 6 8l3.8-3.8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+          <div id={agentsMenuId} className="lv2p-nav-products-menu lv2p-nav-agents-menu" hidden={!agentsOpen}>
+            <PhizzyAgentLinks
+              onNavigate={closeAgents}
+              itemClassName="lv2p-nav-item lv2p-nav-products-item"
+            />
+          </div>
+        </div>
         <PrimaryLinks
           products={
             <div className={`lv2p-nav-products${productsOpen ? ' is-open' : ''}`} ref={productsRef}>
@@ -355,7 +419,10 @@ export function LandingNavV2() {
                 aria-expanded={productsOpen}
                 aria-controls={productsMenuId}
                 aria-haspopup="true"
-                onClick={() => setProductsOpen((value) => !value)}
+                onClick={() => {
+                  setProductsOpen((value) => !value);
+                  setAgentsOpen(false);
+                }}
               >
                 Products
                 <svg className="lv2p-nav-products-chevron" viewBox="0 0 12 12" aria-hidden>

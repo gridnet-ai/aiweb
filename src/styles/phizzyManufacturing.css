@@ -1,0 +1,362 @@
+.phizzy-mfg {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.75rem) clamp(2.5rem, 6vh, 4rem);
+  box-sizing: border-box;
+  color: #0a0a0b;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+
+.phizzy-mfg section,
+.phizzy-mfg [id] {
+  scroll-margin-top: 4.8rem;
+}
+
+.phizzy-mfg h2,
+.phizzy-mfg h3 {
+  margin: 0;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.phizzy-mfg p {
+  margin: 0.75rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.phizzy-mfg a {
+  color: #0071e3;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.phizzy-mfg a:hover {
+  text-decoration: underline;
+}
+
+.phizzy-mfg-kicker {
+  margin: 0 0 0.55rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0071e3;
+}
+
+.phizzy-mfg-intro {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.6rem, 4vh, 2.6rem) 0 clamp(1.8rem, 4.5vh, 2.8rem);
+  text-align: center;
+}
+
+.phizzy-mfg-intro h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+}
+
+.phizzy-mfg-features,
+.phizzy-mfg-hardware-grid,
+.phizzy-mfg-action-grid {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.phizzy-mfg-features {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.phizzy-mfg-card,
+.phizzy-mfg-hw,
+.phizzy-mfg-action-grid article,
+.phizzy-mfg-faq-item {
+  border: 1px solid rgba(10, 10, 11, 0.1);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.phizzy-mfg-card,
+.phizzy-mfg-hw {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 1.15rem;
+  overflow: hidden;
+}
+
+.phizzy-mfg-card figure,
+.phizzy-mfg-hw figure,
+.phizzy-mfg-split figure,
+.phizzy-mfg-onepager-preview {
+  margin: 0;
+  background: #0a0a0b;
+}
+
+.phizzy-mfg-card img,
+.phizzy-mfg-hw img,
+.phizzy-mfg-split img {
+  display: block;
+  width: 100%;
+  height: 12.5rem;
+  object-fit: cover;
+}
+
+.phizzy-mfg-hw img {
+  height: 11.5rem;
+  object-fit: contain;
+  background: #f5f5f7;
+}
+
+.phizzy-mfg-card h3,
+.phizzy-mfg-hw h3,
+.phizzy-mfg-card p,
+.phizzy-mfg-hw p,
+.phizzy-mfg-card a,
+.phizzy-mfg-hw .phizzy-mfg-pill {
+  margin-left: 1.05rem;
+  margin-right: 1.05rem;
+}
+
+.phizzy-mfg-card h3,
+.phizzy-mfg-hw h3 {
+  margin-top: 1rem;
+  font-size: 1.18rem;
+  font-weight: 750;
+}
+
+.phizzy-mfg-card a,
+.phizzy-mfg-hw .phizzy-mfg-pill {
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.phizzy-mfg-hardware,
+.phizzy-mfg-action,
+.phizzy-mfg-industries,
+.phizzy-mfg-faq {
+  padding: clamp(2.2rem, 5.5vh, 3.4rem) 0 0;
+  text-align: center;
+}
+
+.phizzy-mfg-hardware h2,
+.phizzy-mfg-action h2,
+.phizzy-mfg-industries h2,
+.phizzy-mfg-faq h2,
+.phizzy-mfg-onepager h2,
+.phizzy-mfg-split h2,
+.phizzy-mfg-report h2,
+.phizzy-mfg-worker h2,
+.phizzy-mfg-close h2 {
+  font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+}
+
+.phizzy-mfg-hardware-lede,
+.phizzy-mfg-action > p,
+.phizzy-mfg-industries > p {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.phizzy-mfg-hardware-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.phizzy-mfg-pill,
+.phizzy-mfg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: fit-content;
+  border-radius: 999px;
+  text-decoration: none !important;
+}
+
+.phizzy-mfg-pill {
+  border: 1px solid #0071e3;
+  padding: 0.48rem 0.9rem;
+  color: #0071e3;
+}
+
+.phizzy-mfg-btn {
+  margin-top: 1.15rem;
+  border: 0;
+  padding: 0.78rem 1.15rem;
+  background: #0071e3;
+  color: #fff !important;
+}
+
+.phizzy-mfg-btn:hover,
+.phizzy-mfg-pill:hover {
+  text-decoration: none !important;
+}
+
+.phizzy-mfg-split,
+.phizzy-mfg-onepager,
+.phizzy-mfg-close {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.4rem);
+  align-items: center;
+  padding: clamp(2.2rem, 5.5vh, 3.4rem) 0 0;
+}
+
+.phizzy-mfg-split img {
+  height: auto;
+  min-height: 16rem;
+  border-radius: 1rem;
+}
+
+.phizzy-mfg-action-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.phizzy-mfg-action-grid article {
+  padding: 1.2rem 1.1rem 1.3rem;
+}
+
+.phizzy-mfg-action-grid svg,
+.phizzy-mfg-report svg,
+.phizzy-mfg-worker svg {
+  color: #0071e3;
+}
+
+.phizzy-mfg-action-grid h3 {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+}
+
+.phizzy-mfg-report,
+.phizzy-mfg-worker > div {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.phizzy-mfg-report {
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-top: clamp(2.2rem, 5.5vh, 3.4rem);
+  padding: 1.25rem 1.3rem;
+  border: 1px solid #9ec9ff;
+  border-radius: 1rem;
+  background: #f4f9ff;
+}
+
+.phizzy-mfg-onepager {
+  margin-top: clamp(1.4rem, 3vh, 2rem);
+  padding: 1.2rem;
+  border: 1px solid #9ec9ff;
+  border-radius: 1.1rem;
+  background: #f8fbff;
+}
+
+.phizzy-mfg-onepager-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(15, 30, 55, 0.12);
+}
+
+.phizzy-mfg-industries ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phizzy-mfg-industries li {
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(10, 10, 11, 0.1);
+  border-radius: 0.85rem;
+  background: #f7f8fa;
+  font-weight: 650;
+}
+
+.phizzy-mfg-worker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem 0.95rem;
+  margin-top: clamp(2.2rem, 5.5vh, 3.4rem);
+}
+
+.phizzy-mfg-faq > div {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.3rem;
+  text-align: left;
+}
+
+.phizzy-mfg-faq-item button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 1rem 1.1rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.phizzy-mfg-faq-item p {
+  margin: 0;
+  padding: 0 1.1rem 1.05rem;
+}
+
+.phizzy-mfg-close {
+  margin-top: clamp(2.2rem, 5.5vh, 3.4rem);
+  padding: 1.4rem;
+  border-radius: 1.15rem;
+  background: #0b1f3a;
+  color: #fff;
+}
+
+.phizzy-mfg-close p,
+.phizzy-mfg-close h2,
+.phizzy-mfg-close .phizzy-waitlist h2,
+.phizzy-mfg-close .phizzy-waitlist-lede,
+.phizzy-mfg-close .phizzy-waitlist-done,
+.phizzy-mfg-close .phizzy-waitlist-note {
+  color: #fff;
+}
+
+.phizzy-mfg-close .phizzy-waitlist {
+  width: 100%;
+  padding: 0;
+}
+
+.phizzy-mfg-close .phizzy-waitlist-note a {
+  color: #9ec9ff;
+}
+
+.phizzy-mfg-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 1.3rem 0 0;
+  color: #5c616b;
+  font-size: 0.9rem !important;
+}
+
+@media (max-width: 980px) {
+  .phizzy-mfg-features,
+  .phizzy-mfg-hardware-grid,
+  .phizzy-mfg-action-grid,
+  .phizzy-mfg-industries ul,
+  .phizzy-mfg-split,
+  .phizzy-mfg-onepager,
+  .phizzy-mfg-close {
+    grid-template-columns: 1fr;
+  }
+}

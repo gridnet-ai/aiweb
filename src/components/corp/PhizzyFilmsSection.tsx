@@ -175,7 +175,7 @@ export function PhizzyFilmsSection() {
       {PHIZZY_FILMS.map((film, index) => (
         <div key={film.id} className="lv2p-phizzy-block">
           <figure className="lv2p-phizzy-film">
-            {film.id === 'gen1' ? null : <figcaption className="lv2p-phizzy-title">{film.title}</figcaption>}
+            {film.id === 'gen1' ? null : <figcaption className="lv2p-phizzy-title">{film.pageTitle}</figcaption>}
             <div className="lv2p-phizzy-stage">
               <video
                 className={film.id === 'gen1' ? 'lv2p-phizzy-video lv2p-phizzy-video--gen1' : 'lv2p-phizzy-video'}
@@ -207,7 +207,7 @@ export function PhizzyFilmsSection() {
             <Link
               className="lv2p-phizzy-link"
               to={phizzyFilmPath(film.slug)}
-              aria-label={`Learn more about ${film.title}`}
+              aria-label={`Learn more about ${film.pageTitle}`}
             >
               Learn more
               <ArrowRight size={16} strokeWidth={2.25} aria-hidden />

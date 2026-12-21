@@ -3,11 +3,13 @@ import { Navigate, useParams } from 'react-router-dom';
 import { Volume2, VolumeX } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
+import { PhizzyManufacturingSection } from '@/components/corp/PhizzyManufacturingSection';
 import { PhizzyWaitlistSection } from '@/components/corp/PhizzyWaitlist';
 import { getPhizzyFilm, phizzyFilmPath } from '@/lib/phizzyFilms';
 import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
+import '@/styles/phizzyManufacturing.css';
 
 export function PhizzyFilmPage() {
   const { slug } = useParams();
@@ -19,9 +21,11 @@ export function PhizzyFilmPage() {
   soundOnRef.current = soundOn;
 
   useMarketingPageSeo({
-    title: film ? `${film.title} · Phizzy · AI Web Company` : 'Phizzy · AI Web Company',
-    description: film?.description ?? 'Phizzy physical AI agents for desks and buildings.',
+    title: film ? `${film.pageTitle} · AI Web Company` : 'Phizzy · AI Web Company',
+    description: film?.description ?? 'Physical AI agents for desks, buildings, and industry sites.',
     canonicalPath: film ? phizzyFilmPath(film.slug) : '/phizzy',
+    keywords: film?.keywords,
+    image: film?.poster,
   });
 
   useEffect(() => {
@@ -97,6 +101,10 @@ export function PhizzyFilmPage() {
     return <Navigate to="/" replace />;
   }
 
+  if (slug && slug !== film.slug) {
+    return <Navigate to={phizzyFilmPath(film.slug)} replace />;
+  }
+
   const toggleSound = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -113,12 +121,14 @@ export function PhizzyFilmPage() {
     void video.play().catch(() => undefined);
   };
 
+  const isManufacturing = film.id === 'factory-campus';
+
   return (
     <div className="landing-v2">
       <LandingNavV2 />
       <main className="phizzy-page">
-        <section className="phizzy-page-hero" aria-label={film.title}>
-          <h1 className="phizzy-page-title">{film.title}</h1>
+        <section className="phizzy-page-hero" aria-label={film.pageTitle}>
+          <h1 className="phizzy-page-title">{film.pageTitle}</h1>
           <div className="phizzy-page-stage">
             <video
               ref={videoRef}
@@ -137,22 +147,28 @@ export function PhizzyFilmPage() {
               type="button"
               className="lv2p-phizzy-sound"
               aria-pressed={soundOn}
-              aria-label={soundOn ? `Mute ${film.title}` : `Play ${film.title} with sound`}
+              aria-label={soundOn ? `Mute ${film.pageTitle}` : `Play ${film.pageTitle} with sound`}
               onClick={toggleSound}
             >
               {soundOn ? <Volume2 size={18} strokeWidth={2.25} aria-hidden /> : <VolumeX size={18} strokeWidth={2.25} aria-hidden />}
             </button>
           </div>
         </section>
-        <PhizzyWaitlistSection
-          source={`phizzy-page-${film.slug}`}
-          lede={
-            film.id === 'gen1'
-              ? 'Be first in line for Phizzy Gen1. Leave your email and we’ll welcome you to the list.'
-              : `Join the Phizzy waitlist for ${film.title}. Leave your email and we’ll welcome you to the list.`
-          }
-        />
-        <AiWifiRouterSection />
+        {isManufacturing ? (
+          <PhizzyManufacturingSection />
+        ) : (
+          <>
+            <PhizzyWaitlistSection
+              source={`phizzy-page-${film.slug}`}
+              lede={
+                film.id === 'gen1'
+                  ? 'Be first in line for Phizzy Gen1. Leave your email and we’ll welcome you to the list.'
+                  : `Join the Phizzy waitlist for ${film.title}. Leave your email and we’ll welcome you to the list.`
+              }
+            />
+            <AiWifiRouterSection />
+          </>
+        )}
       </main>
     </div>
   );

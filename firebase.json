@@ -44,6 +44,14 @@
         ]
       },
       {
+        "source": "/corporate/phizzy/*.pdf",
+        "headers": [
+          { "key": "Content-Type", "value": "application/pdf" },
+          { "key": "Content-Disposition", "value": "attachment" },
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      },
+      {
         "source": "/downloads/*.zip",
         "headers": [
           {
