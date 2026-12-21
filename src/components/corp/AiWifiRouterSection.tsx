@@ -7,7 +7,7 @@ export function AiWifiRouterSection() {
     <section id="aiwifi-router" className="ain-router" aria-label="Ai-WiFi router">
       <div className="ain-router-copy">
         <p className="ain-router-kicker">Ai-WiFi</p>
-        <h2 className="ain-router-title">Meet the router.</h2>
+        <h2 className="ain-router-title">Meet Phizzy</h2>
         <p className="ain-router-sub">
           Compact hardware for the AI network. Set it down, connect, and take it with you.
         </p>

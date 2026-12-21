@@ -88,6 +88,19 @@ export const PHIZZY_FILMS = [
     keywords: 'physical AI agents, event venues, stadiums, Phizzy, Ai-WiFi',
   },
   {
+    id: 'law-firm',
+    slug: 'law',
+    title: 'Law',
+    navLabel: 'Law',
+    pageTitle: 'Physical AI Agents for Law',
+    src: '/corporate/network/videos/phizzy-law-firm.mp4',
+    poster: '/corporate/network/videos/phizzy-law-firm.jpg',
+    label: 'Phizzy at a law firm.',
+    description:
+      'Physical AI agents for law. Phizzy brings a managed Ai-WiFi network and a local AI agent to law firms and legal offices.',
+    keywords: 'physical AI agents, law, law firm, legal office, Phizzy, Ai-WiFi',
+  },
+  {
     id: 'defense',
     slug: 'defense',
     title: 'Defense',
