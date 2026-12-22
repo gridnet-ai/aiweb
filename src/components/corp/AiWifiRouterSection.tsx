@@ -8,8 +8,14 @@ export function AiWifiRouterSection() {
       <div className="ain-router-copy">
         <p className="ain-router-kicker">Ai-WiFi</p>
         <h2 className="ain-router-title">Meet Phizzy</h2>
-        <p className="ain-router-sub">
-          Compact hardware for the AI network. Set it down, connect, and take it with you.
+        <p className="ain-router-gen">Generation 1</p>
+        <p className="ain-router-sub ain-router-definition">
+          <span className="ain-router-definition-term">Physical AI agent</span>
+          <span className="ain-router-definition-pos">noun</span>
+          <span className="ain-router-definition-body">
+            an AI at the Edge solution that sits on your desk and connects you to a metered
+            artificial intelligence network.
+          </span>
         </p>
         <Link className="ain-router-link" to={AIWIFI_PRODUCT_PATH}>
           Learn more
