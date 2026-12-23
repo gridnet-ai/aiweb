@@ -140,7 +140,7 @@ export function SiteWelcomeGate({ children }: { children: ReactNode }) {
             </video>
           </div>
           <button type="button" className="site-welcome-enter" onClick={enterSite} autoFocus>
-            Enter
+            Get busy with Phizzy
           </button>
         </div>
       ) : null}

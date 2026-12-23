@@ -798,6 +798,10 @@
   gap: clamp(1.6rem, 4vh, 2.6rem);
 }
 
+.lv2p-phizzy > .lv2p-phizzy-block:has(.phizzy-waitlist) {
+  padding-bottom: clamp(3.25rem, 9vh, 6rem);
+}
+
 .lv2p-phizzy-film {
   margin: 0;
   text-align: center;

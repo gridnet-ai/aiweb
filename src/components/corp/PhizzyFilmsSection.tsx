@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import {
   PHIZZY_HOMEPAGE_FILMS,
+  PHIZZY_INDUSTRY_FILMS,
   phizzyFilmPath,
   usesGen1ProductFilm,
   type PhizzyFilm,
@@ -24,8 +25,11 @@ export function PhizzyFilmsSection({
   const soundOnRef = useRef(false);
   const activeIdRef = useRef<string | null>(null);
   const playFilmRef = useRef<(video: HTMLVideoElement, withSound: boolean) => void>(() => undefined);
+  const businessClipReadyRef = useRef(false);
   const [soundOn, setSoundOn] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [businessClipIndex, setBusinessClipIndex] = useState(0);
+  const businessClip = PHIZZY_INDUSTRY_FILMS[businessClipIndex] ?? PHIZZY_INDUSTRY_FILMS[0];
 
   soundOnRef.current = soundOn;
   activeIdRef.current = activeId;
@@ -168,6 +172,18 @@ export function PhizzyFilmsSection({
     };
   }, [films]);
 
+  useEffect(() => {
+    if (!businessClipReadyRef.current) {
+      businessClipReadyRef.current = true;
+      return;
+    }
+    const video = rootRef.current?.querySelector<HTMLVideoElement>('video[data-film-id="business"]');
+    if (!video) return;
+    video.load();
+    if (activeIdRef.current !== 'business') return;
+    playFilmRef.current(video, soundOnRef.current);
+  }, [businessClipIndex]);
+
   const toggleSound = (filmId: string) => {
     const root = rootRef.current;
     const video = root?.querySelector<HTMLVideoElement>(`video[data-film-id="${filmId}"]`);
@@ -185,7 +201,9 @@ export function PhizzyFilmsSection({
 
   return (
     <section ref={rootRef} className="lv2p-phizzy" aria-label={label}>
-      {films.map((film, index) => (
+      {films.map((film, index) => {
+        const playback = film.id === 'business' && businessClip ? businessClip : film;
+        return (
         <div key={film.id} className="lv2p-phizzy-block">
           <figure className="lv2p-phizzy-film">
             {film.id === 'gen1' ? null : (
@@ -195,17 +213,25 @@ export function PhizzyFilmsSection({
             )}
             <div className="lv2p-phizzy-stage">
               <video
-                className={usesGen1ProductFilm(film) ? 'lv2p-phizzy-video lv2p-phizzy-video--gen1' : 'lv2p-phizzy-video'}
+                className={usesGen1ProductFilm(playback) ? 'lv2p-phizzy-video lv2p-phizzy-video--gen1' : 'lv2p-phizzy-video'}
                 data-film-id={film.id}
                 muted={!(soundOn && activeId === film.id)}
-                loop
+                loop={film.id !== 'business'}
                 playsInline
                 preload="metadata"
-                poster={film.poster}
+                poster={playback.poster}
                 tabIndex={0}
-                aria-label={`${film.label} Tap to play with sound.`}
+                aria-label={`${playback.label} Tap to play with sound.`}
+                onEnded={
+                  film.id === 'business'
+                    ? () =>
+                        setBusinessClipIndex(
+                          (current) => (current + 1) % PHIZZY_INDUSTRY_FILMS.length,
+                        )
+                    : undefined
+                }
               >
-                <source src={film.src} type="video/mp4" />
+                <source src={playback.src} type="video/mp4" />
               </video>
               <button
                 type="button"
@@ -237,7 +263,8 @@ export function PhizzyFilmsSection({
             />
           ) : null}
         </div>
-      ))}
+        );
+      })}
     </section>
   );
 }
