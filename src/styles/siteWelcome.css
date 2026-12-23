@@ -1,0 +1,83 @@
+.site-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 0 max(1.75rem, env(safe-area-inset-bottom, 0px));
+  background: #fefefc;
+  opacity: 1;
+  transition: opacity 0.72s ease;
+}
+
+.site-welcome.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-welcome-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.site-welcome-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fefefc;
+}
+
+.site-welcome-enter {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  border-radius: 980px;
+  padding: 0.85rem 2.4rem;
+  background: #0a0a0b;
+  color: #ffffff;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.site-welcome-enter:hover,
+.site-welcome-enter:focus-visible {
+  background: #1d1d1f;
+}
+
+.site-welcome-enter:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 3px;
+}
+
+.site-welcome-page.is-entering {
+  animation: site-welcome-page-in 0.72s ease both;
+}
+
+@keyframes site-welcome-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-welcome,
+  .site-welcome-page.is-entering {
+    transition: none;
+    animation: none;
+  }
+}

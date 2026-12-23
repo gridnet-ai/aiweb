@@ -16,6 +16,7 @@ import {
 } from '@/lib/corpSiteRoutes';
 import { BrowserLaunchWaitlistProvider } from '@/components/corp/BrowserLaunchWaitlist';
 import { CorpSiteFooter } from '@/components/corp/CorpSiteFooter';
+import { SiteWelcomeGate } from '@/components/corp/SiteWelcomeScreen';
 import { applyLandingTheme, useLandingTheme } from '@/hooks/useLandingTheme';
 import '@/styles/marketing.css';
 import '@/styles/welcome.css';
@@ -64,24 +65,26 @@ export function CorpPublicSiteLayout({ children }: CorpPublicSiteLayoutProps) {
 
   return (
     <BrowserLaunchWaitlistProvider>
-      <div
-        className={[
-          'marketing-site flex flex-col font-marketing text-marketing-ink',
-          'min-h-screen',
-          isClassicHome
-            ? 'bg-[var(--pwa-stage-bg,#eceae6)]'
-            : isDarkHome
-              ? 'bg-black'
-              : 'bg-white',
-        ].join(' ')}
-      >
-        <main
-          className="flex min-w-0 flex-1 flex-col overflow-x-clip"
+      <SiteWelcomeGate>
+        <div
+          className={[
+            'marketing-site flex flex-col font-marketing text-marketing-ink',
+            'min-h-screen',
+            isClassicHome
+              ? 'bg-[var(--pwa-stage-bg,#eceae6)]'
+              : isDarkHome
+                ? 'bg-black'
+                : 'bg-white',
+          ].join(' ')}
         >
-          {children}
-        </main>
-        <CorpSiteFooter dark={isDarkHome} />
-      </div>
+          <main
+            className="flex min-w-0 flex-1 flex-col overflow-x-clip"
+          >
+            {children}
+          </main>
+          <CorpSiteFooter dark={isDarkHome} />
+        </div>
+      </SiteWelcomeGate>
     </BrowserLaunchWaitlistProvider>
   );
 }

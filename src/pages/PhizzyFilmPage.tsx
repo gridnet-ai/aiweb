@@ -84,6 +84,9 @@ export function PhizzyFilmPage() {
 
     video.muted = true;
     video.volume = 1;
+    if (film && !video.currentSrc.endsWith(film.src)) {
+      video.load();
+    }
     observer.observe(video);
     video.addEventListener('click', onTap);
     video.addEventListener('keydown', onKey);
@@ -95,7 +98,7 @@ export function PhizzyFilmPage() {
       video.removeEventListener('keydown', onKey);
       video.pause();
     };
-  }, [slug]);
+  }, [film, slug]);
 
   if (!film) {
     return <Navigate to="/" replace />;
@@ -131,6 +134,7 @@ export function PhizzyFilmPage() {
           <h1 className="phizzy-page-title">{film.pageTitle}</h1>
           <div className="phizzy-page-stage">
             <video
+              key={film.src}
               ref={videoRef}
               className={film.id === 'gen1' ? 'phizzy-page-video phizzy-page-video--gen1' : 'phizzy-page-video'}
               muted={!soundOn}
