@@ -12,6 +12,21 @@ import { PhizzyWaitlistSection } from '@/components/corp/PhizzyWaitlist';
 
 const IN_VIEW = 0.45;
 
+const GEN1_BANNERS = [
+  {
+    src: '/corporate/phizzy/phizzy-g1-fast-ai-wifi.jpg',
+    alt: 'Phizzy G1 Physical Ai Agent with fast Ai-WiFi for 70+ devices.',
+    width: 1024,
+    height: 419,
+  },
+  {
+    src: '/corporate/phizzy/phizzy-g1-ai-wifi-anywhere.webp',
+    alt: 'Phizzy G1 Physical Ai Agent travel router with Ai-WiFi anywhere.',
+    width: 1024,
+    height: 419,
+  },
+] as const;
+
 export function PhizzyFilmsSection({
   films = PHIZZY_HOMEPAGE_FILMS,
   showLeadWaitlist = true,
@@ -256,6 +271,20 @@ export function PhizzyFilmsSection({
               <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
             </Link>
           </figure>
+          {film.id === 'gen1' ? (
+            <div className="lv2p-phizzy-banners">
+              {GEN1_BANNERS.map((banner) => (
+                <img
+                  key={banner.src}
+                  className="lv2p-phizzy-banner"
+                  src={banner.src}
+                  alt={banner.alt}
+                  width={banner.width}
+                  height={banner.height}
+                />
+              ))}
+            </div>
+          ) : null}
           {showLeadWaitlist && index === 0 ? (
             <PhizzyWaitlistSection
               source="homepage-phizzy-gen1"

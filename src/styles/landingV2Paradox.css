@@ -1010,6 +1010,18 @@
   text-decoration: underline;
 }
 
+.lv2p-phizzy-banners {
+  display: grid;
+  gap: clamp(1rem, 2.5vh, 1.6rem);
+}
+
+.lv2p-phizzy-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.15rem;
+}
+
 .phizzy-page {
   background: #ffffff;
 }
