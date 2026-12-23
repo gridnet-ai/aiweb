@@ -135,7 +135,7 @@ export const AIWEB_ENTITIES = {
 } as const;
 
 /**
- * Network / positioning Q&A for AEO (visible on homepage FAQ + FAQPage schema).
+ * Network / positioning Q&A for AEO (visible on the About Us FAQ + FAQPage schema).
  * Answers must stay factual; FAQ markup does not guarantee Google rich results.
  */
 export const AIWEB_NETWORK_FAQS = [
@@ -197,7 +197,7 @@ export const AIWEB_NETWORK_FAQS = [
 ] as const;
 
 /**
- * Homepage FAQ answers for AEO (+ FAQPage schema).
+ * About Us FAQ answers for AEO (+ FAQPage schema).
  * Company positioning first; Phone addressing follows for assistants that Call.
  */
 export const AIWEB_CALL_FAQS = [
@@ -684,7 +684,7 @@ export function faqPageJsonLd(
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': `${SITE_ORIGIN}/#faq`,
+    '@id': `${SITE_ORIGIN}/about#faq`,
     mainEntity: faqs.map((item) => ({
       '@type': 'Question',
       name: item.question,
@@ -696,9 +696,9 @@ export function faqPageJsonLd(
   };
 }
 
-/** Homepage JSON-LD graph: Organization + WebSite + Service + products + HowTo + FAQ. */
-export function homePageJsonLd() {
-  return [
+/** Homepage JSON-LD graph: Organization + WebSite + Service + products + HowTo. */
+export function homePageJsonLd(options?: { faq?: boolean }) {
+  const graph: Record<string, unknown>[] = [
     organizationJsonLd(),
     websiteJsonLd(),
     managedNetworksServiceJsonLd(),
@@ -708,8 +708,9 @@ export function homePageJsonLd() {
     physicalAiAgentsItemListJsonLd(),
     phizzyProductJsonLd(),
     howToCallJsonLd(),
-    faqPageJsonLd(),
   ];
+  if (options?.faq) graph.push(faqPageJsonLd());
+  return graph;
 }
 
 /** Static machine surface path (also mirrored in public/vcap.json). */

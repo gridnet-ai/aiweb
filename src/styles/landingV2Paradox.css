@@ -5469,6 +5469,10 @@
   padding: 1rem 1rem 2.75rem;
 }
 
+.ed-page .lv2p-faq.lv2p-block {
+  padding: 0.35rem 1.15rem 3.25rem;
+}
+
 .lv2p-faq h2 {
   margin: 0;
   font-size: 1.2rem;

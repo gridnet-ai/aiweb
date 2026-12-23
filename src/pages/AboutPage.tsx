@@ -1,5 +1,7 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
+import { AiwebFaqSection } from '@/components/corp/AiwebFaqSection';
 import {
   AIWEB_NETWORK_PATH,
   COVERAGE_PATH,
@@ -7,7 +9,7 @@ import {
   TEAM_PATH,
 } from '@/lib/corpSiteRoutes';
 import { useJsonLd, useMarketingPageSeo, useScrollReveal } from '@/hooks/useScrollReveal';
-import { organizationJsonLd } from '@/lib/siteSeo';
+import { faqPageJsonLd, organizationJsonLd } from '@/lib/siteSeo';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
 import '@/styles/editorial.css';
@@ -31,6 +33,7 @@ const CARDS = [
 ] as const;
 
 export function AboutPage() {
+  const location = useLocation();
   useScrollReveal();
   useMarketingPageSeo({
     title: 'About · AI Web Company',
@@ -38,7 +41,15 @@ export function AboutPage() {
       'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI for the place you call home, metered in aiWh.',
     canonicalPath: '/about',
   });
-  useJsonLd(organizationJsonLd());
+  useJsonLd([organizationJsonLd(), faqPageJsonLd()]);
+
+  useEffect(() => {
+    if (location.hash === '#faq') {
+      document.getElementById('faq')?.scrollIntoView();
+      return;
+    }
+    window.scrollTo(0, 0);
+  }, [location.hash]);
 
   return (
     <div className="landing-v2 ed-page">
@@ -100,6 +111,9 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+      <div className="lv2p">
+        <AiwebFaqSection />
+      </div>
     </div>
   );
 }

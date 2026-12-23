@@ -29,7 +29,7 @@ export function PhonePage() {
     keywords: DEFAULT_KEYWORDS,
     canonicalPath: PHONE_PATH,
   });
-  useJsonLd(homePageJsonLd());
+  useJsonLd(homePageJsonLd({ faq: true }));
   useAiwebVcap();
 
   return (
