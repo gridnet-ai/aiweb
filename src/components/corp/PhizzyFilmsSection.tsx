@@ -1,12 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
-import { PHIZZY_FILMS, phizzyFilmPath } from '@/lib/phizzyFilms';
+import {
+  PHIZZY_HOMEPAGE_FILMS,
+  phizzyFilmPath,
+  usesGen1ProductFilm,
+  type PhizzyFilm,
+} from '@/lib/phizzyFilms';
 import { PhizzyWaitlistSection } from '@/components/corp/PhizzyWaitlist';
 
 const IN_VIEW = 0.45;
 
-export function PhizzyFilmsSection() {
+export function PhizzyFilmsSection({
+  films = PHIZZY_HOMEPAGE_FILMS,
+  showLeadWaitlist = true,
+  label = 'Phizzy films',
+}: {
+  films?: readonly PhizzyFilm[];
+  showLeadWaitlist?: boolean;
+  label?: string;
+}) {
   const rootRef = useRef<HTMLElement>(null);
   const soundOnRef = useRef(false);
   const activeIdRef = useRef<string | null>(null);
@@ -153,7 +166,7 @@ export function PhizzyFilmsSection() {
         hush(video);
       });
     };
-  }, []);
+  }, [films]);
 
   const toggleSound = (filmId: string) => {
     const root = rootRef.current;
@@ -171,14 +184,18 @@ export function PhizzyFilmsSection() {
   };
 
   return (
-    <section ref={rootRef} className="lv2p-phizzy" aria-label="Phizzy films">
-      {PHIZZY_FILMS.map((film, index) => (
+    <section ref={rootRef} className="lv2p-phizzy" aria-label={label}>
+      {films.map((film, index) => (
         <div key={film.id} className="lv2p-phizzy-block">
           <figure className="lv2p-phizzy-film">
-            {film.id === 'gen1' ? null : <figcaption className="lv2p-phizzy-title">{film.pageTitle}</figcaption>}
+            {film.id === 'gen1' ? null : (
+              <figcaption className="lv2p-phizzy-title">
+                <Link to={phizzyFilmPath(film.slug)}>{film.pageTitle}</Link>
+              </figcaption>
+            )}
             <div className="lv2p-phizzy-stage">
               <video
-                className={film.id === 'gen1' ? 'lv2p-phizzy-video lv2p-phizzy-video--gen1' : 'lv2p-phizzy-video'}
+                className={usesGen1ProductFilm(film) ? 'lv2p-phizzy-video lv2p-phizzy-video--gen1' : 'lv2p-phizzy-video'}
                 data-film-id={film.id}
                 muted={!(soundOn && activeId === film.id)}
                 loop
@@ -213,7 +230,7 @@ export function PhizzyFilmsSection() {
               <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
             </Link>
           </figure>
-          {index === 0 ? (
+          {showLeadWaitlist && index === 0 ? (
             <PhizzyWaitlistSection
               source="homepage-phizzy-gen1"
               lede="Be first in line for Phizzy Gen1. Leave your email and we’ll welcome you to the list."

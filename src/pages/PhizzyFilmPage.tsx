@@ -4,9 +4,17 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { LandingNavV2 } from '@/components/corp/LandingNavV2';
 import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
 import { PhizzyManufacturingSection } from '@/components/corp/PhizzyManufacturingSection';
+import { PhizzyFilmsSection } from '@/components/corp/PhizzyFilmsSection';
 import { PhizzyWaitlistSection } from '@/components/corp/PhizzyWaitlist';
-import { getPhizzyFilm, phizzyFilmPath } from '@/lib/phizzyFilms';
-import { useMarketingPageSeo } from '@/hooks/useScrollReveal';
+import {
+  getPhizzyFilm,
+  PHIZZY_INDUSTRY_FILMS,
+  PHYSICAL_AI_AGENT_DEFINITION,
+  phizzyFilmPath,
+  usesGen1ProductFilm,
+} from '@/lib/phizzyFilms';
+import { useAiwebVcap, useJsonLd, useMarketingPageSeo } from '@/hooks/useScrollReveal';
+import { AIWEB_ENTITIES, phizzyFilmPageJsonLd } from '@/lib/siteSeo';
 import '@/styles/landingV2.css';
 import '@/styles/landingV2Paradox.css';
 import '@/styles/phizzyManufacturing.css';
@@ -21,12 +29,16 @@ export function PhizzyFilmPage() {
   soundOnRef.current = soundOn;
 
   useMarketingPageSeo({
-    title: film ? `${film.pageTitle} · AI Web Company` : 'Phizzy · AI Web Company',
-    description: film?.description ?? 'Physical AI agents for desks, buildings, and industry sites.',
+    title: film ? `${film.pageTitle} · AI Web Company` : 'Physical AI Agents · AI Web Company',
+    description: film?.description ?? 'Physical AI agents for desks, buildings, home, business, and industry sites.',
     canonicalPath: film ? phizzyFilmPath(film.slug) : '/phizzy',
-    keywords: film?.keywords,
+    keywords: film
+      ? `Physical AI Agents, Phizzy, ${film.keywords}`
+      : 'Physical AI Agents, Phizzy, AIWEB',
     image: film?.poster,
   });
+  useJsonLd(film ? phizzyFilmPageJsonLd(film) : []);
+  useAiwebVcap();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -134,9 +146,9 @@ export function PhizzyFilmPage() {
           <h1 className="phizzy-page-title">{film.pageTitle}</h1>
           <div className="phizzy-page-stage">
             <video
-              key={film.src}
+              key={film.slug}
               ref={videoRef}
-              className={film.id === 'gen1' ? 'phizzy-page-video phizzy-page-video--gen1' : 'phizzy-page-video'}
+              className={usesGen1ProductFilm(film) ? 'phizzy-page-video phizzy-page-video--gen1' : 'phizzy-page-video'}
               muted={!soundOn}
               loop
               playsInline
@@ -157,6 +169,35 @@ export function PhizzyFilmPage() {
               {soundOn ? <Volume2 size={18} strokeWidth={2.25} aria-hidden /> : <VolumeX size={18} strokeWidth={2.25} aria-hidden />}
             </button>
           </div>
+        </section>
+        {film.id === 'business' ? (
+          <>
+            <section className="phizzy-page-categories" aria-label="Physical AI Agents for business categories">
+              <h2 className="phizzy-page-categories-title">Business categories</h2>
+              <p className="phizzy-page-categories-lede">
+                Physical AI Agents for business include remote work, advanced manufacturing, healthcare,
+                education, event venues, law, and defense. AIWEB Physical AI Agents are Phizzy.
+              </p>
+            </section>
+            <PhizzyFilmsSection
+              films={PHIZZY_INDUSTRY_FILMS}
+              showLeadWaitlist={false}
+              label="Physical AI Agents for business industries"
+            />
+          </>
+        ) : null}
+        <section className="phizzy-page-faq" aria-label={`${film.pageTitle} questions`}>
+          <h2 className="phizzy-page-faq-title">Questions</h2>
+          <details className="phizzy-page-faq-item">
+            <summary>What are {film.pageTitle}?</summary>
+            <p>
+              {film.description} {PHYSICAL_AI_AGENT_DEFINITION}
+            </p>
+          </details>
+          <details className="phizzy-page-faq-item">
+            <summary>What is Phizzy?</summary>
+            <p>{AIWEB_ENTITIES.phizzy}</p>
+          </details>
         </section>
         {isManufacturing ? (
           <PhizzyManufacturingSection />

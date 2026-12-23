@@ -32,6 +32,7 @@
 .landing-v2:has(.lv2p-cover) .lv2p-nav,
 .landing-v2:has(.lv2p-aiwa) .lv2p-nav,
 .landing-v2:has(.lv2p-network) .lv2p-nav,
+.landing-v2:has(.lv2p-phizzy) .lv2p-nav,
 .landing-v2:has(.ain-mkt) .lv2p-nav,
 .landing-v2:has(.phizzy-page) .lv2p-nav,
 .landing-v2:has(.aiwa-mkt) .lv2p-nav,
@@ -779,6 +780,10 @@
   padding: clamp(2rem, 5vh, 3.1rem) clamp(1.25rem, 4vw, 2.75rem) clamp(1.15rem, 2.8vh, 1.75rem);
 }
 
+.lv2p > .lv2p-network-tagline--lead:first-child {
+  padding-top: calc(3.25rem + clamp(1.1rem, 2.8vh, 2rem));
+}
+
 .lv2p-phizzy {
   display: grid;
   gap: clamp(1.6rem, 4vh, 2.6rem);
@@ -926,6 +931,16 @@
   color: var(--px-ink);
 }
 
+.lv2p-phizzy-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lv2p-phizzy-title a:hover,
+.lv2p-phizzy-title a:focus-visible {
+  text-decoration: underline;
+}
+
 .lv2p-phizzy-stage,
 .phizzy-page-stage {
   position: relative;
@@ -1013,6 +1028,76 @@
   color: var(--px-ink, #0a0a0b);
 }
 
+.phizzy-page-categories {
+  width: min(100%, 68rem);
+  margin: 0 auto;
+  padding: clamp(0.4rem, 2vh, 1.1rem) clamp(1.25rem, 4vw, 2.75rem) 0.35rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.phizzy-page-categories-title {
+  margin: 0;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--px-ink, #0a0a0b);
+}
+
+.phizzy-page-categories-lede {
+  margin: 0.7rem auto 0;
+  max-width: 38rem;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--px-ink, #0a0a0b);
+}
+
+.phizzy-page .lv2p-phizzy {
+  padding-top: clamp(1.1rem, 3vh, 1.8rem);
+}
+
+.phizzy-page-faq {
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding: clamp(1.1rem, 3vh, 1.8rem) clamp(1.25rem, 4vw, 2.75rem) clamp(1.4rem, 3.5vh, 2.2rem);
+  box-sizing: border-box;
+}
+
+.phizzy-page-faq-title {
+  margin: 0 0 0.85rem;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--px-ink, #0a0a0b);
+}
+
+.phizzy-page-faq-item {
+  border-top: 1px solid rgba(10, 10, 11, 0.1);
+  padding: 0.85rem 0;
+}
+
+.phizzy-page-faq-item summary {
+  cursor: pointer;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--px-ink, #0a0a0b);
+}
+
+.phizzy-page-faq-item p {
+  margin: 0.55rem 0 0;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--px-ink, #0a0a0b);
+}
+
 .phizzy-page-hero video {
   display: block;
   width: 100%;
@@ -1048,6 +1133,17 @@
   letter-spacing: -0.015em;
   line-height: 1.4;
   color: var(--px-ink);
+  white-space: nowrap;
+}
+
+.lv2p-network-tagline-sub a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lv2p-network-tagline-sub a:hover,
+.lv2p-network-tagline-sub a:focus-visible {
+  text-decoration: underline;
 }
 
 .lv2p-network-tagline-media {
@@ -1430,6 +1526,11 @@
   background: #000000;
 }
 
+.landing-v2--dark .phizzy-page-categories-title,
+.landing-v2--dark .phizzy-page-categories-lede,
+.landing-v2--dark .phizzy-page-faq-title,
+.landing-v2--dark .phizzy-page-faq-item summary,
+.landing-v2--dark .phizzy-page-faq-item p,
 .landing-v2--dark .phizzy-page-title {
   color: #f4f5f7;
 }

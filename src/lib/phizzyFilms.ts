@@ -22,6 +22,33 @@ export const PHIZZY_FILMS = [
     keywords: 'physical AI agents, Phizzy Gen1, desks, buildings, Ai-WiFi',
   },
   {
+    id: 'home',
+    slug: 'home',
+    title: 'Home',
+    navLabel: 'Home',
+    pageTitle: 'Physical AI Agents for Home',
+    src: '/corporate/network/videos/phizzy-gen1.mp4',
+    poster: '/corporate/network/videos/phizzy-gen1-poster.jpg',
+    label: 'Phizzy Gen1 product film for home.',
+    description:
+      'Physical AI agents for home. Phizzy brings a managed Ai-WiFi network and a local AI agent to the rooms and devices people live with.',
+    keywords: 'Physical AI Agents, physical AI agents for home, Phizzy, Ai-WiFi, household AI',
+  },
+  {
+    id: 'business',
+    slug: 'business',
+    title: 'Business',
+    navLabel: 'Business',
+    pageTitle: 'Physical AI Agents for Business',
+    src: '/corporate/network/videos/phizzy-gen1.mp4',
+    poster: '/corporate/network/videos/phizzy-gen1-poster.jpg',
+    label: 'Phizzy Gen1 product film for business.',
+    description:
+      'Physical AI agents for business. Phizzy brings a managed Ai-WiFi network and a local AI agent to offices, shops, workplaces, and industry sites.',
+    keywords:
+      'Physical AI Agents, physical AI agents for business, Phizzy, Ai-WiFi, workplace AI, remote work, advanced manufacturing, healthcare, education, event venues, law, defense',
+  },
+  {
     id: 'remote-work',
     slug: 'remote-work',
     title: 'Remote work',
@@ -130,3 +157,16 @@ export function getPhizzyFilm(slug: string | undefined): PhizzyFilm | undefined 
   const resolved = resolvePhizzySlug(slug);
   return PHIZZY_FILMS.find((film) => film.slug === resolved);
 }
+
+export function usesGen1ProductFilm(film: Pick<PhizzyFilm, 'src'>): boolean {
+  return film.src === PHIZZY_FILMS[0].src;
+}
+
+const PHIZZY_HOMEPAGE_IDS = new Set(['gen1', 'home', 'business']);
+
+export const PHIZZY_HOMEPAGE_FILMS = PHIZZY_FILMS.filter((film) => PHIZZY_HOMEPAGE_IDS.has(film.id));
+
+export const PHIZZY_INDUSTRY_FILMS = PHIZZY_FILMS.filter((film) => !PHIZZY_HOMEPAGE_IDS.has(film.id));
+
+export const PHYSICAL_AI_AGENT_DEFINITION =
+  'Physical AI agent: an AI at the Edge solution that sits on your desk and connects you to a metered artificial intelligence network. AIWEB Physical AI Agents are Phizzy.';

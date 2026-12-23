@@ -1,5 +1,12 @@
 import { AI_WEB_COMPANY_BRAND, SITE_ORIGIN } from '@/lib/aiWebCompanyBrand';
 import { PHONE_CHECKOUT_URL, PHONE_SITE_URL } from '@/lib/corpSiteRoutes';
+import {
+  PHIZZY_FILMS,
+  PHIZZY_INDUSTRY_FILMS,
+  PHYSICAL_AI_AGENT_DEFINITION,
+  phizzyFilmPath,
+  type PhizzyFilm,
+} from '@/lib/phizzyFilms';
 import { AIWEB_MCP_URL } from '@/lib/whitepaperMachine';
 
 export const OG_IMAGE_PATH = '/og-image.png?v=4';
@@ -38,14 +45,14 @@ export const SITE_OG_TITLE = 'AIWEB — Managed AI Networks for Cities and Enter
 
 /** Homepage meta description */
 export const SITE_SUBHEADLINE =
-  'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI for the place you call home, metered in aiWh. San Antonio node live.';
+  'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI for the place you call home, metered in aiWh. AIWEB Physical AI Agents are Phizzy. San Antonio node live.';
 
 /** VCAP short tagline */
 export const SITE_VCAP_TAGLINE = 'Managed AI networks for cities and enterprises';
 
 /** VCAP / machine summary */
 export const SITE_VCAP_SUMMARY =
-  'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI agents for the place you call home, metered in aiWh. AIWEB also provides a browser, Phone, Pages, HITS, Search, and Harness for the agentic web.';
+  'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI agents for the place you call home, metered in aiWh. AIWEB Physical AI Agents are Phizzy. AIWEB also provides a browser, Phone, Pages, HITS, Search, and Harness for the agentic web.';
 
 /** Website positioning — product loop on the company site */
 export const SITE_PRODUCT_LOOP =
@@ -77,6 +84,21 @@ export const DEFAULT_KEYWORDS = [
   'Harness',
   'agentic web',
   'ChatGPT',
+  'Physical AI Agents',
+  'Phizzy',
+  'Phizzy Gen1',
+  'physical AI agents for home',
+  'physical AI agents for business',
+  'Physical AI Agents for Desks and Buildings',
+  'Physical AI Agents for Home',
+  'Physical AI Agents for Business',
+  'Physical AI Agents for Remote Work',
+  'Physical AI Agents for Advanced Manufacturing',
+  'Physical AI Agents for Healthcare',
+  'Physical AI Agents for Education',
+  'Physical AI Agents for Event Venues',
+  'Physical AI Agents for Law',
+  'Physical AI Agents for Defense',
 ].join(', ');
 
 export const DEFAULT_ROBOTS =
@@ -107,6 +129,9 @@ export const AIWEB_ENTITIES = {
     'AI-WAN: wide-area network class for a connected network of cities and organizations; pool guideline above 50M aiWh across the network (sizing guideline)',
   streetSmartAgent:
     'Street-smart AI agent: locally grounded assistant that uses local context and reliable sources to help people find practical next steps',
+  physicalAiAgent: PHYSICAL_AI_AGENT_DEFINITION,
+  phizzy:
+    'Phizzy: AIWEB’s Physical AI Agent — the compact Ai-WiFi gateway and physical agent for desks, buildings, homes, businesses, and industry sites',
 } as const;
 
 /**
@@ -114,6 +139,21 @@ export const AIWEB_ENTITIES = {
  * Answers must stay factual; FAQ markup does not guarantee Google rich results.
  */
 export const AIWEB_NETWORK_FAQS = [
+  {
+    question: 'What are Physical AI Agents?',
+    answer:
+      'Physical AI Agents are AI at the Edge solutions that sit on a desk or live in a building and connect people to a metered artificial intelligence network. AIWEB’s Physical AI Agents are Phizzy. Phizzy is available for desks and buildings, home, business, and industry sites including remote work, manufacturing, healthcare, education, event venues, law, and defense.',
+  },
+  {
+    question: 'What is Phizzy?',
+    answer:
+      'Phizzy is AIWEB’s Physical AI Agent. Phizzy Gen1 is the compact Ai-WiFi gateway designed to sit on a desk or live in a building, bringing a managed, metered AI network to the place it is installed.',
+  },
+  {
+    question: 'Which Physical AI Agent categories does AIWEB offer?',
+    answer:
+      'AIWEB publishes Phizzy category pages for Physical AI Agents for Desks and Buildings, Home, Business, Remote Work, Advanced Manufacturing, Healthcare, Education, Event Venues, Law, and Defense.',
+  },
   {
     question: 'What does AIWEB deploy?',
     answer:
@@ -164,7 +204,7 @@ export const AIWEB_CALL_FAQS = [
   {
     question: 'What is AIWEB?',
     answer:
-      'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI for the place you call home, metered in aiWh. AIWEB also provides AIWEB Browser, Phone, Pages, HITS, Search, and Harness for the agentic web. AIWEB is an independent company, not a government service.',
+      'AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI for the place you call home, metered in aiWh. AIWEB Physical AI Agents are Phizzy. AIWEB also provides AIWEB Browser, Phone, Pages, HITS, Search, and Harness for the agentic web. AIWEB is an independent company, not a government service.',
   },
   {
     question: 'What is AIWEB Browser?',
@@ -242,7 +282,7 @@ export const AIWEB_NETWORKS_VCAP = {
 } as const;
 
 export const AIWEB_VCAP = {
-  version: '1.4',
+  version: '1.5',
   product: 'AIWEB',
   tagline: SITE_VCAP_TAGLINE,
   organization: SITE_NAME,
@@ -317,12 +357,27 @@ export const AIWEB_VCAP = {
     plugin: `${SITE_ORIGIN}/plugin`,
     aiweb: `${SITE_ORIGIN}/aiweb`,
     aiwa: `${SITE_ORIGIN}/aiwa`,
+    physicalAiAgents: `${SITE_ORIGIN}/phizzy/gen1`,
+    physicalAiAgentsHome: `${SITE_ORIGIN}/phizzy/home`,
+    physicalAiAgentsBusiness: `${SITE_ORIGIN}/phizzy/business`,
     phone: PHONE_SITE_URL,
     /** Parks to Phone; kept for older agents that still look for mail. */
     mail: PHONE_SITE_URL,
     pricing: `${SITE_ORIGIN}/pricing#phone`,
+    vcap: `${SITE_ORIGIN}/vcap.json`,
+    llms: `${SITE_ORIGIN}/llms.txt`,
   },
   entities: AIWEB_ENTITIES,
+  physicalAiAgents: {
+    name: 'Physical AI Agents',
+    brand: 'Phizzy',
+    definition: PHYSICAL_AI_AGENT_DEFINITION,
+    categories: PHIZZY_FILMS.map((film) => ({
+      name: film.pageTitle,
+      url: `${SITE_ORIGIN}${phizzyFilmPath(film.slug)}`,
+      description: film.description,
+    })),
+  },
 } as const;
 
 /** @deprecated Prefer AIWEB_VCAP.capabilities.call — kept for older imports. */
@@ -464,8 +519,117 @@ export function productSuiteJsonLd() {
       { '@type': 'ListItem', position: 8, name: 'aiWh', url: `${SITE_ORIGIN}/aiwh` },
       { '@type': 'ListItem', position: 9, name: 'Harness', url: `${SITE_ORIGIN}/harness` },
       { '@type': 'ListItem', position: 10, name: 'Plugin', url: `${SITE_ORIGIN}/plugin` },
+      { '@type': 'ListItem', position: 11, name: 'Physical AI Agents', url: `${SITE_ORIGIN}/phizzy/gen1` },
     ],
   };
+}
+
+export function physicalAiAgentsItemListJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${SITE_ORIGIN}/#physical-ai-agents`,
+    name: 'Physical AI Agents',
+    description: PHYSICAL_AI_AGENT_DEFINITION,
+    itemListElement: PHIZZY_FILMS.map((film, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: film.pageTitle,
+      url: `${SITE_ORIGIN}${phizzyFilmPath(film.slug)}`,
+      description: film.description,
+    })),
+  };
+}
+
+export function phizzyProductJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${SITE_ORIGIN}/#phizzy`,
+    name: 'Phizzy',
+    alternateName: ['Physical AI Agents', 'Phizzy Gen1', 'AIWEB Physical AI Agents'],
+    category: 'Physical AI Agents',
+    description: PHYSICAL_AI_AGENT_DEFINITION,
+    brand: { '@type': 'Brand', name: 'Phizzy' },
+    manufacturer: { '@id': `${SITE_ORIGIN}/#organization` },
+    url: `${SITE_ORIGIN}/phizzy/gen1`,
+    image: `${SITE_ORIGIN}/corporate/network/videos/phizzy-gen1-poster.jpg`,
+  };
+}
+
+export function phizzyFilmPageJsonLd(film: PhizzyFilm) {
+  const pageUrl = `${SITE_ORIGIN}${phizzyFilmPath(film.slug)}`;
+  const graph: Record<string, unknown>[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      name: film.pageTitle,
+      description: film.description,
+      url: pageUrl,
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+      about: { '@id': `${SITE_ORIGIN}/#phizzy` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'AIWEB', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Physical AI Agents', item: `${SITE_ORIGIN}/phizzy/gen1` },
+        { '@type': 'ListItem', position: 3, name: film.pageTitle, item: pageUrl },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: film.pageTitle,
+      description: film.description,
+      thumbnailUrl: `${SITE_ORIGIN}${film.poster}`,
+      contentUrl: `${SITE_ORIGIN}${film.src}`,
+      uploadDate: '2026-12-23',
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    },
+    phizzyProductJsonLd(),
+  ];
+
+  if (film.id === 'business') {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Physical AI Agents for business industries',
+      itemListElement: PHIZZY_INDUSTRY_FILMS.map((industry, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: industry.pageTitle,
+        url: `${SITE_ORIGIN}${phizzyFilmPath(industry.slug)}`,
+      })),
+    });
+  }
+
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `What are ${film.pageTitle}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${film.description} ${PHYSICAL_AI_AGENT_DEFINITION}`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is Phizzy?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: AIWEB_ENTITIES.phizzy,
+        },
+      },
+    ],
+  });
+
+  return graph;
 }
 
 /** HowTo for AEO / first-time assistants. */
@@ -541,6 +705,8 @@ export function homePageJsonLd() {
     softwareApplicationJsonLd(),
     phoneSoftwareApplicationJsonLd(),
     productSuiteJsonLd(),
+    physicalAiAgentsItemListJsonLd(),
+    phizzyProductJsonLd(),
     howToCallJsonLd(),
     faqPageJsonLd(),
   ];

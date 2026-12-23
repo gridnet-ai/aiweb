@@ -432,11 +432,11 @@ function HeroNetworkDeploy() {
   return (
     <section id="network" className="lv2p-network" aria-label="AIWEB managed AI networks">
       <div className="lv2p-network-copy">
-        <h1 className="lv2p-network-headline">
+        <h2 className="lv2p-network-headline">
           We deploy{' '}
           <span className="lv2p-network-headline-mark">Super Practical</span> managed AI
           networks for cities and enterprises.
-        </h1>
+        </h2>
         <p className="lv2p-network-support">
           Building America’s most secure AI network.
         </p>
@@ -973,6 +973,16 @@ function sectionHref(hash: string, page: LandingPage) {
 const PHONE_BOOK_HREF = 'https://os.theaiwebcompany.com/call';
 
 const ENTITY_FAQS = [
+  {
+    question: 'Physical AI Agents',
+    answer:
+      'AI at the Edge solutions that sit on a desk or live in a building and connect people to a metered artificial intelligence network. AIWEB Physical AI Agents are Phizzy.',
+  },
+  {
+    question: 'Phizzy',
+    answer:
+      'AIWEB’s Physical AI Agent for desks, buildings, homes, businesses, and industry sites.',
+  },
   {
     question: 'AIWEB Phone',
     answer:
@@ -1783,11 +1793,10 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
 
   return (
     <div className="lv2p">
-      <HeroNetworkDeploy />
       <section className="lv2p-network-tagline lv2p-network-tagline--lead" aria-label="Phizzy Gen1">
-        <h2 className="lv2p-network-tagline-text">Phizzy Gen1</h2>
+        <h1 className="lv2p-network-tagline-text">Phizzy Gen1</h1>
         <p className="lv2p-network-tagline-sub">
-          The physical AI agents designed to sit on your desk or live in your building.
+          <Link to="/phizzy/gen1">The physical Ai agent</Link>
         </p>
       </section>
       <PhizzyFilmsSection />
@@ -1802,6 +1811,7 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
           />
         </figure>
       </section>
+      <HeroNetworkDeploy />
       <NetworkEnterpriseBand />
       <NetworkCommunitiesBand />
       <NetworkScopesBand />
@@ -1811,9 +1821,6 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
       <LandingSolution />
       <LandingHitsProduct />
       <LandingAiWhProduct />
-      <section id="hero" className="lv2p-hero">
-        <HeroPhoneBrand />
-      </section>
       <section className="lv2p-plugin" aria-label="AIWEB Call">
         <CallPrompts />
       </section>

@@ -12,7 +12,7 @@ import {
   OG_IMAGE_HEIGHT,
   OG_IMAGE_URL,
   OG_IMAGE_WIDTH,
-  SITE_CANONICAL_DESCRIPTION,
+  SITE_VCAP_SUMMARY,
 } from '@/lib/siteSeo';
 import { AIWEB_MCP_URL } from '@/lib/whitepaperMachine';
 
@@ -172,7 +172,11 @@ export function useAiwebVcap(): void {
     };
 
     addMeta('aiweb:product', 'AIWEB Phone');
-    addMeta('aiweb:summary', SITE_CANONICAL_DESCRIPTION);
+    addMeta('aiweb:summary', SITE_VCAP_SUMMARY);
+    addMeta(
+      'aiweb:physical-ai-agents',
+      'Physical AI Agents are Phizzy. Categories: Desks and Buildings, Home, Business, Remote Work, Advanced Manufacturing, Healthcare, Education, Event Venues, Law, and Defense.',
+    );
     addMeta(
       'aiweb:addressing',
       `${AIWEB_AI_NUMBER_FORMAT}; mention @AIWEB; example ${AIWEB_PROMPT_EXAMPLE}; canonical /irl/{digits}`,

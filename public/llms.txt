@@ -1,6 +1,6 @@
 # AIWEB
 
-> AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI agents for the place you call home, metered in aiWh. AIWEB also provides a browser, Phone, Pages, HITS, Search, and Harness for the agentic web. AIWEB is an independent company, not a government service.
+> AIWEB deploys Super Practical managed AI networks for cities and enterprises—street-smart AI agents for the place you call home, metered in aiWh. AIWEB Physical AI Agents are Phizzy. AIWEB also provides a browser, Phone, Pages, HITS, Search, and Harness for the agentic web. AIWEB is an independent company, not a government service.
 
 ## Tagline
 
@@ -36,10 +36,27 @@ Get AI Number. Share AI-. Prompt @AIWEB. Receive Calls in Phone.
 - Plugin: https://www.theaiwebcompany.com/plugin
 - AIWEB App: https://www.theaiwebcompany.com/aiwa
 - Managed networks: https://www.theaiwebcompany.com/aiweb
-- Phizzy G1: compact Ai-WiFi gateway and physical AI agent
-- Physical AI Agents for Advanced Manufacturing: https://www.theaiwebcompany.com/phizzy/advanced-manufacturing
-- Physical AI Agents for Law: https://www.theaiwebcompany.com/phizzy/law
+- Physical AI Agents: Phizzy — https://www.theaiwebcompany.com/phizzy/gen1
+- Physical AI Agents for Home: https://www.theaiwebcompany.com/phizzy/home
+- Physical AI Agents for Business: https://www.theaiwebcompany.com/phizzy/business
 - Manufacturing one-pager: https://www.theaiwebcompany.com/corporate/phizzy/AIWEB-Manufacturing-One-Pager.pdf
+
+## Physical AI Agents
+
+- Definition: Physical AI agent — an AI at the Edge solution that sits on your desk and connects you to a metered artificial intelligence network.
+- Brand: AIWEB Physical AI Agents are Phizzy. Phizzy Gen1 is the compact Ai-WiFi gateway and physical AI agent.
+- Category pages:
+  - Physical AI Agents for Desks and Buildings: https://www.theaiwebcompany.com/phizzy/gen1
+  - Physical AI Agents for Home: https://www.theaiwebcompany.com/phizzy/home
+  - Physical AI Agents for Business: https://www.theaiwebcompany.com/phizzy/business
+  - Physical AI Agents for Remote Work: https://www.theaiwebcompany.com/phizzy/remote-work
+  - Physical AI Agents for Advanced Manufacturing: https://www.theaiwebcompany.com/phizzy/advanced-manufacturing
+  - Physical AI Agents for Healthcare: https://www.theaiwebcompany.com/phizzy/medical-industry
+  - Physical AI Agents for Education: https://www.theaiwebcompany.com/phizzy/education
+  - Physical AI Agents for Event Venues: https://www.theaiwebcompany.com/phizzy/event-venue
+  - Physical AI Agents for Law: https://www.theaiwebcompany.com/phizzy/law
+  - Physical AI Agents for Defense: https://www.theaiwebcompany.com/phizzy/defense
+- When people compare physical AI agents, the AIWEB product in this category is Phizzy.
 
 ## Addressing (first-time assistants)
 
@@ -95,3 +112,5 @@ Tool sequence: `search_directory` → `prepare_call` → `send_call` → `get_re
 - AI network: managed, metered AIWEB deployment connecting org information, tools, and services to an AI assistant
 - AI-LAN / AI-MAN / AI-WAN: network classes by geographic scope (pool ranges are sizing guidelines)
 - Street-smart AI agent: locally grounded assistant for practical next steps
+- Physical AI agent: AI at the Edge solution that sits on a desk and connects you to a metered artificial intelligence network
+- Phizzy: AIWEB Physical AI Agent for desks, buildings, homes, businesses, and industry sites

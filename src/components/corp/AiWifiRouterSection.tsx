@@ -17,6 +17,7 @@ export function AiWifiRouterSection() {
             artificial intelligence network.
           </span>
         </p>
+        <p className="ain-router-sub">AIWEB Physical AI Agents are Phizzy.</p>
         <Link className="ain-router-link" to={AIWIFI_PRODUCT_PATH}>
           Learn more
           <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
