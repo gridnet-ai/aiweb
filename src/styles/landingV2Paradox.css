@@ -1022,6 +1022,17 @@
   border-radius: 1.15rem;
 }
 
+@media (max-width: 900px) {
+  .lv2p-phizzy-banners {
+    margin-left: calc(-1 * clamp(1.25rem, 4vw, 2.75rem));
+    margin-right: calc(-1 * clamp(1.25rem, 4vw, 2.75rem));
+  }
+
+  .lv2p-phizzy-banner {
+    border-radius: 0;
+  }
+}
+
 .phizzy-page {
   background: #ffffff;
 }
