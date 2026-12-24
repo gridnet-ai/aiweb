@@ -925,6 +925,12 @@
   border: 0;
 }
 
+.lv2p-cover-waitlist {
+  width: 100%;
+  padding: clamp(2.75rem, 8vh, 5rem) clamp(1.25rem, 4vw, 2.75rem) clamp(3.25rem, 9vh, 6rem);
+  box-sizing: border-box;
+}
+
 .lv2p-phizzy-title {
   margin: 0 0 0.85rem;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;

@@ -35,6 +35,7 @@ import { HowItWorksLoopDiagram } from '@/components/HowItWorksLoopDiagram';
 import { AiWhMeterIcon } from '@/components/corp/AiWhMeterIcon';
 import { AiWifiRouterSection } from '@/components/corp/AiWifiRouterSection';
 import { PhizzyFilmsSection } from '@/components/corp/PhizzyFilmsSection';
+import { PhizzyWaitlistSection } from '@/components/corp/PhizzyWaitlist';
 import { NetworkCoverageMap } from '@/components/corp/NetworkCoverageMap';
 import '@/pitchdeck/prosper.css';
 
@@ -1747,6 +1748,12 @@ export function LandingParadoxV2({ page = 'home' }: { page?: LandingPage }) {
       <NetworkCommunitiesBand />
       <NetworkScopesBand />
       <HeroCoverBrand />
+      <div className="lv2p-cover-waitlist">
+        <PhizzyWaitlistSection
+          source="homepage-browser-cover"
+          lede="Be first in line for Phizzy Gen1. Leave your email and we’ll welcome you to the list."
+        />
+      </div>
       <HeroAiwaBrand />
       <LandingDiffusionGap />
       <LandingSolution />
